@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
-  <title>XRechnung 3.0 in Jira & Jira Service Management prüfen und freigeben (§ 14 UStG 2027)</title>
-  <meta name="description" content="Eingehende XRechnung 3.0 (UBL 2.1 & UN/CEFACT CII) Dateien inkl. Leitweg-ID direkt in Jira & JSM lesbar darstellen, nach EN 16931 validieren und ohne Datentransfer freigeben." />
+  <title>XRechnung 3.0 in Jira &amp; Jira Service Management prüfen und freigeben (§ 14 UStG 2027)</title>
+  <meta name="description" content="Eingehende XRechnung 3.0 (UBL 2.1 &amp; UN/CEFACT CII) Dateien inkl. Leitweg-ID direkt in Jira &amp; JSM lesbar darstellen, nach EN 16931 validieren und ohne Datentransfer freigeben." />
   <link rel="canonical" href="https://belegsight.github.io/xrechnung-jira-freigabe.html" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="XRechnung 3.0 in Jira & Jira Service Management prüfen und freigeben (§ 14 UStG 2027)" />
-  <meta property="og:description" content="Eingehende XRechnung 3.0 (UBL 2.1 & UN/CEFACT CII) Dateien inkl. Leitweg-ID direkt in Jira & JSM lesbar darstellen, nach EN 16931 validieren und ohne Datentransfer freigeben." />
+  <meta property="og:title" content="XRechnung 3.0 in Jira &amp; Jira Service Management prüfen und freigeben (§ 14 UStG 2027)" />
+  <meta property="og:description" content="Eingehende XRechnung 3.0 (UBL 2.1 &amp; UN/CEFACT CII) Dateien inkl. Leitweg-ID direkt in Jira &amp; JSM lesbar darstellen, nach EN 16931 validieren und ohne Datentransfer freigeben." />
   <meta property="og:url" content="https://belegsight.github.io/xrechnung-jira-freigabe.html" />
   <link rel="stylesheet" href="/styles.css" />
   
+  <script src="/search.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -23,11 +24,16 @@
         <span>BelegSight</span>
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
-        <a href="/docs.html">Documentation</a>
-        <a href="/security.html">Runs on Atlassian Security</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
         <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
         <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
-        <a href="/support.html">Support</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -45,10 +51,19 @@
         <h2>Die Lösung mit BelegSight (100 % Runs on Atlassian)</h2>
         <ul>
           <li><strong>Sofort lesbare Belegansicht (DE / EN / FR):</strong> Rendert sowohl <code>UBL 2.1</code> (Invoice &amp; CreditNote) als auch <code>UN/CEFACT CII</code> direkt im Jira-Vorgang.</li>
-          <li><strong>Deterministische EN 16931 &amp; KoSIT-Regelprüfung:</strong> Prüft centgenau <code>BR-CO-10</code> bis <code>BR-CO-17</code>, Pflichtfelder <code>BR-DE-2</code> (Verkäuferkontakt), <code>BR-DE-15</code> (Käuferreferenz), <code>BR-DE-16</code> sowie die <strong>MOD 97-10 Prüfziffer deutscher Leitweg-IDs</strong> und <strong>IBAN MOD-97</strong>.</li>
+          <li><strong>Deterministische EN 16931 &amp; KoSIT-Regelprüfung:</strong> Prüft centgenau <a href="/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html"><code>BR-CO-10</code> bis <code>BR-CO-17</code></a>, Pflichtfelder <a href="/fehlercode-br-de-2-verkaeuferkontakt-bg-6-xrechnung.html"><code>BR-DE-2</code></a> (Verkäuferkontakt), <a href="/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html"><code>BR-DE-15</code></a> (Käuferreferenz), <a href="/fehlercode-br-de-16-ust-idnr-steuernummer-bt-31-bt-32.html"><code>BR-DE-16</code></a> sowie die <a href="/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html"><strong>MOD 97-10 Prüfziffer deutscher Leitweg-IDs</strong></a> und <strong>IBAN MOD-97</strong>.</li>
           <li><strong>Automatische JSM-Freigabe-Steuerung:</strong> Befüllt Jira Custom Fields automatisch beim Hochladen des Anhangs, sodass JSM-Genehmigungsstufen (z. B. Abteilungsleiter ab 1.000 €, CFO ab 5.000 €) ohne manuelles Abtippen starten.</li>
         </ul>
-        <p><a class="btn btn-primary" href="/docs.html">Zur Einrichtungsdokumentation →</a></p>
+
+        <div class="callout-cta">
+          <div>
+            <strong>XRechnung 3.0 jetzt sofort ohne Datei-Upload im Browser testen</strong>
+            <p>Prüfen Sie eigene UBL/CII-XML-Dateien oder unsere synthetischen Musterdateien zu 100 % lokal im Browser.</p>
+          </div>
+          <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&amp;sample=xrechnung">Zum Live-Validator →</a>
+        </div>
+
+        <p><a class="btn btn-primary" href="/docs.html">Zur Jira-Einrichtungsdokumentation →</a></p>
       </article>
     
     </div>
@@ -60,6 +75,8 @@
         <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
       </div>
       <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
         <a href="/docs.html">Docs</a>
         <a href="/security.html">Security &amp; Trust</a>
         <a href="/privacy.html">Privacy Policy</a>

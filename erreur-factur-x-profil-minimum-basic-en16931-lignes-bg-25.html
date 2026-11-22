@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Erreur Factur-X 1.07 (Profil MINIMUM / BASIC WL vs EN 16931) : Lignes BG-25 obligatoires</title>
+  <meta name="description" content="Pourquoi les profils Factur-X MINIMUM et BASIC WL sont insuffisants pour la réforme de la facturation électronique B2B (norme XP Z12-012 / EN 16931, règle BR-16 / BG-25)." />
+  <link rel="canonical" href="https://belegsight.github.io/erreur-factur-x-profil-minimum-basic-en16931-lignes-bg-25.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Erreur Factur-X 1.07 (Profil MINIMUM / BASIC WL vs EN 16931) : Lignes BG-25 obligatoires" />
+  <meta property="og:description" content="Pourquoi les profils Factur-X MINIMUM et BASIC WL sont insuffisants pour la réforme de la facturation électronique B2B (norme XP Z12-012 / EN 16931, règle BR-16 / BG-25)." />
+  <meta property="og:url" content="https://belegsight.github.io/erreur-factur-x-profil-minimum-basic-en16931-lignes-bg-25.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Erreur Factur-X 1.07 (Profil MINIMUM / BASIC WL vs EN 16931) : Lignes BG-25 obligatoires","description":"Pourquoi les profils Factur-X MINIMUM et BASIC WL sont insuffisants pour la réforme de la facturation électronique B2B (norme XP Z12-012 / EN 16931, règle BR-16 / BG-25).","inLanguage":"fr","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/erreur-factur-x-profil-minimum-basic-en16931-lignes-bg-25.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Le profil Factur-X BASIC (avec lignes) est-il conforme à EN 16931 ?","acceptedAnswer":{"@type":"Answer","text":"Oui, le profil BASIC (urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:basic) est une CIUS conforme à EN 16931 qui inclut les lignes BG-25, contrairement à BASIC WL."}},{"@type":"Question","name":"Comment savoir si un PDF reçu par e-mail ou dans Jira est un vrai PDF hybride Factur-X ?","acceptedAnswer":{"@type":"Answer","text":"Glissez le fichier PDF dans notre validateur local en navigateur (0 octet transféré) ou ouvrez le ticket dans BelegSight pour Jira Service Management : la présence et le profil de factur-x.xml sont détectés immédiatement."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Accueil</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Référentiel Erreurs EN 16931 / Factur-X</a>
+        <span>›</span>
+        <span>USTG-14-PROFILE</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">USTG-14-PROFILE</span><span class="bs-code-tag">BR-16</span><span class="bs-code-tag">BG-25</span><span class="bs-code-tag">Factur-X MINIMUM</span><span class="bs-code-tag">BASIC WL</span><span class="bs-code-tag">XP Z12-012</span></div>
+      <h1>Erreur Factur-X 1.07 (Profil MINIMUM / BASIC WL vs EN 16931) : Lignes BG-25 obligatoires</h1>
+      <p style="font-size:17px;color:var(--muted);">Dans le cadre du socle minimal de la réforme française B2B (DGFiP / XP Z12-012), les factures électroniques doivent respecter la norme EN 16931 incluant les lignes de détail (BG-25).</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Norme / Profil</th>
+            <td>FNFE-MPE Factur-X 1.07 / Norme AFNOR XP Z12-012 / EN 16931</td>
+          </tr>
+          <tr>
+            <th>Codes Règles</th>
+            <td><code>USTG-14-PROFILE, BR-16, BG-25, Factur-X MINIMUM, BASIC WL, XP Z12-012</code></td>
+          </tr>
+          <tr>
+            <th>Champs Métier (BT / BG)</th>
+            <td><code>BT-24 (Identifiant de spécification), BG-25 (Lignes de facture)</code></td>
+          </tr>
+          <tr>
+            <th>XPath UBL 2.1</th>
+            <td><code>/ubl:Invoice/cac:InvoiceLine</code></td>
+          </tr>
+          <tr>
+            <th>XPath UN/CEFACT CII (Factur-X / ZUGFeRD)</th>
+            <td><code>/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Pourquoi cette erreur se produit-elle ?</h2>
+      
+      <p>La norme franco-allemande <strong>Factur-X 1.07</strong> définit cinq profils de données XML : <code>MINIMUM</code>, <code>BASIC WL</code> (<em>Without Lines</em>), <code>BASIC</code>, <code>EN 16931</code> (<em>COMFORT</em>) et <code>EXTENDED</code>.</p>
+      <div class="callout callout-warn">
+        <strong>Vigilance Réforme B2B 2026 / 2027 :</strong> Les profils <code>MINIMUM</code> et <code>BASIC WL</code> ne comportent <strong>aucune ligne de facture (<code>BG-25</code>)</strong>. Or, les spécifications externes de la DGFiP (norme <code>XP Z12-012</code>) exigent les données structurées de niveau <strong>EN 16931</strong> pour la transmission inter-entreprises via les Plateformes Agréées (PA / ex-PDP). Une facture <code>MINIMUM</code> déclenche l'alerte <code>USTG-14-PROFILE</code> / <code>BR-16</code>.
+      </div>
+    
+
+      <h2>2. Exemple XML erroné vs conforme (UBL &amp; CII)</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Profil MINIMUM (sans lignes de facture BG-25 — non conforme EN 16931)</div>
+          <pre><code>&lt;rsm:ExchangedDocumentContext&gt;
+  &lt;ram:GuidelineSpecifiedDocumentContextParameter&gt;
+    &lt;ram:ID&gt;urn:factur-x.eu:1p0:minimum&lt;/ram:ID&gt;
+  &lt;/ram:GuidelineSpecifiedDocumentContextParameter&gt;
+&lt;/rsm:ExchangedDocumentContext&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Profil Factur-X 1.07 EN 16931 conforme avec lignes détaillées (BG-25)</div>
+          <pre><code>&lt;rsm:ExchangedDocumentContext&gt;
+  &lt;ram:GuidelineSpecifiedDocumentContextParameter&gt;
+    &lt;ram:ID&gt;urn:cen.eu:en16931:2017&lt;/ram:ID&gt;
+  &lt;/ram:GuidelineSpecifiedDocumentContextParameter&gt;
+&lt;/rsm:ExchangedDocumentContext&gt;
+...
+&lt;rsm:SupplyChainTradeTransaction&gt;
+  &lt;ram:IncludedSupplyChainTradeLineItem&gt;
+    &lt;ram:AssociatedDocumentLineDocument&gt;&lt;ram:LineID&gt;1&lt;/ram:LineID&gt;&lt;/ram:AssociatedDocumentLineDocument&gt;
+    &lt;ram:SpecifiedTradeProduct&gt;&lt;ram:Name&gt;Maintenance Applicative Annuelle&lt;/ram:Name&gt;&lt;/ram:SpecifiedTradeProduct&gt;
+    ...
+  &lt;/ram:IncludedSupplyChainTradeLineItem&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Correction ERP, Comptabilité &amp; Jira Service Management</h2>
+      
+      <p>Paramétrez votre logiciel de facturation (Sage, Cegid, Odoo, Pennylane, SAP) sur le profil <strong>Factur-X <code>EN 16931</code></strong> ou <strong><code>EXTENDED</code></strong>. Vous pouvez vérifier instantanément le profil embarqué dans n'importe quel PDF Factur-X grâce à notre validateur local ci-dessous.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Testez votre fichier Factur-X ou XML immédiatement (0 octet envoyé)</strong>
+          <p>Glissez votre PDF/A-3 ou votre XML dans notre validateur 100 % local navigateur, ou automatisez la validation dans Jira &amp; JSM avec BelegSight.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+      </div>
+
+      <h2>4. Questions fréquentes (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Le profil Factur-X BASIC (avec lignes) est-il conforme à EN 16931 ?</h3>
+          <p>Oui, le profil BASIC (urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:basic) est une CIUS conforme à EN 16931 qui inclut les lignes BG-25, contrairement à BASIC WL.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Comment savoir si un PDF reçu par e-mail ou dans Jira est un vrai PDF hybride Factur-X ?</h3>
+          <p>Glissez le fichier PDF dans notre validateur local en navigateur (0 octet transféré) ou ouvrez le ticket dans BelegSight pour Jira Service Management : la présence et le profil de factur-x.xml sont détectés immédiatement.</p>
+        </div>
+
+      <h2>Guides et règles associés</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">PDF_CORRUPT</span><span class="bs-code-tag">factur-x.xml</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-factur-x-pdf-a3-piece-jointe-factur-x-xml-xmp.html">Erreur PDF/A-3 Factur-X : Pièce jointe factur-x.xml introuvable ou illisible</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">Factur-X 1.07</span><span class="bs-code-tag">JSM</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/factur-x-jira-service-management.html">Factur-X 1.07 dans Jira &amp; Jira Service Management — Réforme Facturation Électronique 2026/2027</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">BR-CO-10</span><span class="bs-code-tag">BR-CO-13</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-en16931-br-co-10-br-co-15-ecart-arrondi-tva-factur-x.html">BR-CO-10 à BR-CO-17 : Rejets d’arrondis HT, TVA et TTC en Factur-X / UBL</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

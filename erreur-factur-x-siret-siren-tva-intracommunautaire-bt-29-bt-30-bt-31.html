@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Erreur Factur-X SIREN / SIRET (BT-30 schemeID 0002) &amp; N° TVA (BT-31) — Règles XP Z12-012</title>
+  <meta name="description" content="Comment renseigner correctement le numéro SIREN (BT-30, schemeID=&quot;0002&quot;), le SIRET (BT-29, schemeID=&quot;0009&quot;) et le numéro de TVA intracommunautaire français (BT-31) dans Factur-X 1.07 et UBL." />
+  <link rel="canonical" href="https://belegsight.github.io/erreur-factur-x-siret-siren-tva-intracommunautaire-bt-29-bt-30-bt-31.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Erreur Factur-X SIREN / SIRET (BT-30 schemeID 0002) &amp; N° TVA (BT-31) — Règles XP Z12-012" />
+  <meta property="og:description" content="Comment renseigner correctement le numéro SIREN (BT-30, schemeID=&quot;0002&quot;), le SIRET (BT-29, schemeID=&quot;0009&quot;) et le numéro de TVA intracommunautaire français (BT-31) dans Factur-X 1.07 et UBL." />
+  <meta property="og:url" content="https://belegsight.github.io/erreur-factur-x-siret-siren-tva-intracommunautaire-bt-29-bt-30-bt-31.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Erreur Factur-X SIREN / SIRET (BT-30 schemeID 0002) & N° TVA (BT-31) — Règles XP Z12-012","description":"Comment renseigner correctement le numéro SIREN (BT-30, schemeID=\"0002\"), le SIRET (BT-29, schemeID=\"0009\") et le numéro de TVA intracommunautaire français (BT-31) dans Factur-X 1.07 et UBL.","inLanguage":"fr","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/erreur-factur-x-siret-siren-tva-intracommunautaire-bt-29-bt-30-bt-31.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle est la différence entre schemeID=\"0002\" et schemeID=\"0009\" ?","acceptedAnswer":{"@type":"Answer","text":"Dans le registre international ISO/IEC 6523 (ICD) et CEF EAS, 0002 identifie le numéro SIREN (9 chiffres de l’entité légale, utilisé dans BT-30/BT-47), tandis que 0009 identifie le numéro SIRET d’un établissement (14 chiffres, utilisé dans BT-29/BT-46 ou EndpointID)."}},{"@type":"Question","name":"Comment coder la mention PME / capital social (BR-FR-01 / BR-FR-02) ?","acceptedAnswer":{"@type":"Answer","text":"Dans Factur-X / XP Z12-012, les mentions légales d’en-tête (forme juridique, capital social, RCS, pénalités de retard et indemnité forfaitaire de recouvrement de 40 € — PMD/PMT/AAB) sont portées par les blocs IncludedNote (BG-1) avec leurs SubjectCode dédiés."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Accueil</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Référentiel Erreurs EN 16931 / Factur-X</a>
+        <span>›</span>
+        <span>BR-FR-04</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-FR-04</span><span class="bs-code-tag">BR-FR-10</span><span class="bs-code-tag">VAT-ID-SELLER</span><span class="bs-code-tag">BT-29</span><span class="bs-code-tag">BT-30</span><span class="bs-code-tag">BT-31</span><span class="bs-code-tag">schemeID=&quot;0002&quot;</span></div>
+      <h1>Erreur Factur-X SIREN / SIRET (BT-30 schemeID 0002) &amp; N° TVA (BT-31) — Règles XP Z12-012</h1>
+      <p style="font-size:17px;color:var(--muted);">La réglementation française (décret n° 2022-1299 et norme XP Z12-012) rend obligatoires le numéro SIREN du vendeur et du client domestique (schemeID=&quot;0002&quot;) ainsi que le N° de TVA (BT-31).</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Norme / Profil</th>
+            <td>AFNOR XP Z12-012 (BR-FR-10 / BR-FR-04) / Factur-X 1.07</td>
+          </tr>
+          <tr>
+            <th>Codes Règles</th>
+            <td><code>BR-FR-04, BR-FR-10, VAT-ID-SELLER, BT-29, BT-30, BT-31, schemeID=&quot;0002&quot;</code></td>
+          </tr>
+          <tr>
+            <th>Champs Métier (BT / BG)</th>
+            <td><code>BT-30 / BT-47 (SIREN schemeID=0002), BT-29 / BT-46 (SIRET schemeID=0009), BT-31 (TVA FR)</code></td>
+          </tr>
+          <tr>
+            <th>XPath UBL 2.1</th>
+            <td><code>/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID[@schemeID=&quot;0002&quot;]</code></td>
+          </tr>
+          <tr>
+            <th>XPath UN/CEFACT CII (Factur-X / ZUGFeRD)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:SellerTradeParty/ram:SpecifiedLegalOrganization/ram:ID[@schemeID=&quot;0002&quot;]</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Pourquoi cette erreur se produit-elle ?</h2>
+      
+      <p>En France, l'annuaire central du Portail Public de Facturation (PPF) et les Plateformes Agréées routent les factures B2B domestiques grâce au <strong>SIREN (9 chiffres)</strong> et au <strong>SIRET (14 chiffres)</strong>. Trois erreurs bloquent fréquemment les flux :</p>
+      <ul>
+        <li><strong>Oubli du <code>schemeID="0002"</code> sur <code>BT-30</code> / <code>BT-47</code> :</strong> Le code ISO 6523 <code>0002</code> désigne officiellement le numéro SIREN français (9 chiffres sans espaces). Pour un SIRET (14 chiffres) dans <code>BT-29</code> / <code>BT-46</code>, le code ISO 6523 est <strong><code>0009</code></strong>.</li>
+        <li><strong>Espaces dans le SIREN ou le numéro de TVA :</strong> Un numéro de TVA français (<code>BT-31</code>) doit respecter le format strict <code>FR</code> + 2 caractères clé (chiffres ou lettres hors O et I) + 9 chiffres SIREN (ex. <code>FR40123456789</code>).</li>
+        <li><strong>Écart entre le N° de TVA du XML et celui imprimé sur le PDF :</strong> Détecté par BelegSight comme une anomalie critique <code>VAT_ID_MISMATCH</code>.</li>
+      </ul>
+    
+
+      <h2>2. Exemple XML erroné vs conforme (UBL &amp; CII)</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Exemple CII erroné : SIRET de 14 chiffres placé avec schemeID=&quot;0002&quot; ou TVA mal formatée</div>
+          <pre><code>&lt;ram:SpecifiedLegalOrganization&gt;
+  &lt;!-- ERREUR : schemeID 0002 attend un SIREN à 9 chiffres, pas un SIRET avec espaces --&gt;
+  &lt;ram:ID schemeID=&quot;0002&quot;&gt;123 456 789 00012&lt;/ram:ID&gt;
+&lt;/ram:SpecifiedLegalOrganization&gt;
+&lt;ram:SpecifiedTaxRegistration&gt;
+  &lt;ram:ID schemeID=&quot;VA&quot;&gt;123456789&lt;/ram:ID&gt;
+&lt;/ram:SpecifiedTaxRegistration&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Identification légale et fiscale conforme XP Z12-012 en CII (Factur-X) et UBL</div>
+          <pre><code>&lt;!-- UN/CEFACT CII (Factur-X 1.07) --&gt;
+&lt;ram:SellerTradeParty&gt;
+  &lt;ram:ID schemeID=&quot;0009&quot;&gt;12345678900012&lt;/ram:ID&gt;
+  &lt;ram:Name&gt;Lumière Logiciels SAS&lt;/ram:Name&gt;
+  &lt;ram:SpecifiedLegalOrganization&gt;
+    &lt;ram:ID schemeID=&quot;0002&quot;&gt;123456789&lt;/ram:ID&gt;
+  &lt;/ram:SpecifiedLegalOrganization&gt;
+  ...
+  &lt;ram:SpecifiedTaxRegistration&gt;
+    &lt;ram:ID schemeID=&quot;VA&quot;&gt;FR40123456789&lt;/ram:ID&gt;
+  &lt;/ram:SpecifiedTaxRegistration&gt;
+&lt;/ram:SellerTradeParty&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Correction ERP, Comptabilité &amp; Jira Service Management</h2>
+      
+      <p>Pensez également à renseigner le <strong>SIREN de votre client français (<code>BT-47</code> avec <code>schemeID="0002"</code>)</strong> dans <code>BuyerTradeParty/SpecifiedLegalOrganization</code> : c'est une mention légale obligatoire en France depuis la réforme B2B.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Testez votre fichier Factur-X ou XML immédiatement (0 octet envoyé)</strong>
+          <p>Glissez votre PDF/A-3 ou votre XML dans notre validateur 100 % local navigateur, ou automatisez la validation dans Jira &amp; JSM avec BelegSight.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+      </div>
+
+      <h2>4. Questions fréquentes (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Quelle est la différence entre schemeID=&quot;0002&quot; et schemeID=&quot;0009&quot; ?</h3>
+          <p>Dans le registre international ISO/IEC 6523 (ICD) et CEF EAS, 0002 identifie le numéro SIREN (9 chiffres de l’entité légale, utilisé dans BT-30/BT-47), tandis que 0009 identifie le numéro SIRET d’un établissement (14 chiffres, utilisé dans BT-29/BT-46 ou EndpointID).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Comment coder la mention PME / capital social (BR-FR-01 / BR-FR-02) ?</h3>
+          <p>Dans Factur-X / XP Z12-012, les mentions légales d’en-tête (forme juridique, capital social, RCS, pénalités de retard et indemnité forfaitaire de recouvrement de 40 € — PMD/PMT/AAB) sont portées par les blocs IncludedNote (BG-1) avec leurs SubjectCode dédiés.</p>
+        </div>
+
+      <h2>Guides et règles associés</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">Chorus Pro</span><span class="bs-code-tag">BT-10</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-chorus-pro-factur-x-engagement-ej-code-service-bt-10-bt-13.html">Chorus Pro &amp; Factur-X : Code Service (BT-10) et Engagement Juridique (BT-13)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">PEPPOL-EN16931-R001</span><span class="bs-code-tag">PEPPOL-EN16931-R010</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html">Peppol BIS Billing 3.0 : Erreurs R001 (BT-23) &amp; R010/R020 (EndpointID France / Belgique)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">Factur-X 1.07</span><span class="bs-code-tag">JSM</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/factur-x-jira-service-management.html">Factur-X 1.07 dans Jira &amp; Jira Service Management — Réforme Facturation Électronique 2026/2027</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

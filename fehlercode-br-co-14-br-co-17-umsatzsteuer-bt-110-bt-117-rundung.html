@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>EN 16931 Fehler BR-CO-14 &amp; BR-CO-17: Umsatzsteuer-Rundungsfehler (BT-110 / BT-117)</title>
+  <meta name="description" content="Warum zeilenweise MwSt-Berechnung bei B2C/POS-Systemen in B2B E-Rechnungen (XRechnung &amp; ZUGFeRD) zu BR-CO-17 und BR-CO-14 führt und wie EN 16931 korrekt rundet." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-co-14-br-co-17-umsatzsteuer-bt-110-bt-117-rundung.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EN 16931 Fehler BR-CO-14 &amp; BR-CO-17: Umsatzsteuer-Rundungsfehler (BT-110 / BT-117)" />
+  <meta property="og:description" content="Warum zeilenweise MwSt-Berechnung bei B2C/POS-Systemen in B2B E-Rechnungen (XRechnung &amp; ZUGFeRD) zu BR-CO-17 und BR-CO-14 führt und wie EN 16931 korrekt rundet." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-co-14-br-co-17-umsatzsteuer-bt-110-bt-117-rundung.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"EN 16931 Fehler BR-CO-14 & BR-CO-17: Umsatzsteuer-Rundungsfehler (BT-110 / BT-117)","description":"Warum zeilenweise MwSt-Berechnung bei B2C/POS-Systemen in B2B E-Rechnungen (XRechnung & ZUGFeRD) zu BR-CO-17 und BR-CO-14 führt und wie EN 16931 korrekt rundet.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-co-14-br-co-17-umsatzsteuer-bt-110-bt-117-rundung.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Warum verlangt UN/CEFACT CII bei TaxTotalAmount zwingend das Attribut currencyID?","acceptedAnswer":{"@type":"Answer","text":"Weil CII theoretisch ein zweites TaxTotalAmount-Element in abweichender nationaler Steuerberichtswährung (BT-111) erlaubt. Ohne currencyID=\"EUR\" schlagen CII-Schema- und KoSIT-Prüfungen fehl."}},{"@type":"Question","name":"Wie viele Nachkommastellen darf der Steuersatz (BT-119) haben?","acceptedAnswer":{"@type":"Answer","text":"Üblich sind 19.00, 7.00 oder 0.00 (auch 19 oder 7 ohne Nachkommastellen ist schema-valide)."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-CO-14</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-CO-14</span><span class="bs-code-tag">BR-CO-17</span><span class="bs-code-tag">BT-110</span><span class="bs-code-tag">BT-116</span><span class="bs-code-tag">BT-117</span><span class="bs-code-tag">BG-23</span></div>
+      <h1>EN 16931 Fehler BR-CO-14 &amp; BR-CO-17: Umsatzsteuer-Rundungsfehler (BT-110 / BT-117)</h1>
+      <p style="font-size:17px;color:var(--muted);">EN 16931 berechnet die Umsatzsteuer nicht pro Einzelzeile, sondern pro Steuerkategorie auf die summierte Bemessungsgrundlage (BT-117 = BT-116 × Steuersatz) und addiert diese zu BT-110.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>CEN EN 16931 (BR-CO-14 &amp; BR-CO-17)</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-CO-14, BR-CO-17, BT-110, BT-116, BT-117, BG-23</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-110 (Invoice total VAT), BG-23: BT-116 (Taxable amount), BT-117 (Tax amount)</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cac:TaxTotal/cbc:TaxAmount &amp; cac:TaxSubtotal</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:ApplicableTradeTax &amp; ram:TaxTotalAmount</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Der mit Abstand häufigste Fehler beim Export von Kassen-, E-Commerce- oder Brutto-Preislisten-Daten in <code>XRechnung</code> oder <code>ZUGFeRD 2.3</code> betrifft die Umsatzsteuerberechnung:</p>
+      <ul>
+        <li><strong><code>BR-CO-17</code>:</strong> Für jeden Steuersatzblock in <code>BG-23</code> gilt <code>BT-117 = round_half_up(BT-116 × (BT-119 / 100), 2)</code>.</li>
+        <li><strong><code>BR-CO-14</code>:</strong> Der Gesamtsteuerbetrag <code>BT-110</code> muss exakt der Summe aller <code>BT-117</code> entsprechen (<code>BT-110 = ∑ BT-117</code>).</li>
+      </ul>
+      <p>Rechnet ein System die 19 % MwSt. stattdessen für 20 Positionen einzeln aus und addiert die 20 einzeln gerundeten Steuerbeträge, entsteht schnell eine Abweichung von <code>0,03 EUR</code> bis <code>0,08 EUR</code> gegenüber <code>Summe_Netto × 19 %</code> — die Rechnung fällt durch <code>BR-CO-17</code>!</p>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhaft: Zeilenweise addierte Steuer (19.04) widerspricht 100.00 × 19 % = 19.00</div>
+          <pre><code>&lt;cac:TaxTotal&gt;
+  &lt;cbc:TaxAmount currencyID=&quot;EUR&quot;&gt;19.04&lt;/cbc:TaxAmount&gt;
+  &lt;cac:TaxSubtotal&gt;
+    &lt;cbc:TaxableAmount currencyID=&quot;EUR&quot;&gt;100.00&lt;/cbc:TaxableAmount&gt;
+    &lt;!-- FEHLER BR-CO-17: 100.00 * 19% ergibt 19.00, nicht 19.04 --&gt;
+    &lt;cbc:TaxAmount currencyID=&quot;EUR&quot;&gt;19.04&lt;/cbc:TaxAmount&gt;
+    &lt;cac:TaxCategory&gt;
+      &lt;cbc:ID&gt;S&lt;/cbc:ID&gt;
+      &lt;cbc:Percent&gt;19.00&lt;/cbc:Percent&gt;
+      &lt;cac:TaxScheme&gt;&lt;cbc:ID&gt;VAT&lt;/cbc:ID&gt;&lt;/cac:TaxScheme&gt;
+    &lt;/cac:TaxCategory&gt;
+  &lt;/cac:TaxSubtotal&gt;
+&lt;/cac:TaxTotal&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Korrekte Gruppenbesteuerung auf Steuersatzebene (BG-23) + CII currencyID Pflichtattribut</div>
+          <pre><code>&lt;!-- UBL 2.1 --&gt;
+&lt;cac:TaxTotal&gt;
+  &lt;cbc:TaxAmount currencyID=&quot;EUR&quot;&gt;19.00&lt;/cbc:TaxAmount&gt;
+  &lt;cac:TaxSubtotal&gt;
+    &lt;cbc:TaxableAmount currencyID=&quot;EUR&quot;&gt;100.00&lt;/cbc:TaxableAmount&gt;
+    &lt;cbc:TaxAmount currencyID=&quot;EUR&quot;&gt;19.00&lt;/cbc:TaxAmount&gt;
+    &lt;cac:TaxCategory&gt;
+      &lt;cbc:ID&gt;S&lt;/cbc:ID&gt;
+      &lt;cbc:Percent&gt;19.00&lt;/cbc:Percent&gt;
+      &lt;cac:TaxScheme&gt;&lt;cbc:ID&gt;VAT&lt;/cbc:ID&gt;&lt;/cac:TaxScheme&gt;
+    &lt;/cac:TaxCategory&gt;
+  &lt;/cac:TaxSubtotal&gt;
+&lt;/cac:TaxTotal&gt;
+
+&lt;!-- Wichtig in UN/CEFACT CII: currencyID an ram:TaxTotalAmount nicht vergessen! --&gt;
+&lt;ram:TaxTotalAmount currencyID=&quot;EUR&quot;&gt;19.00&lt;/ram:TaxTotalAmount&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>Falls Sie mit einem Kunden vertraglich einen glatten Brutto-Endbetrag vereinbart haben, der sich über <code>Netto + 19 %</code> um 1 Cent nicht darstellen lässt, bietet EN 16931 das dedizierte Feld <strong>RoundingAmount (<code>BT-114</code>)</strong> für den Übergang auf den Zahlbetrag <code>BT-115</code> an — niemals jedoch durch Verbiegen von <code>BT-117</code>!</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Warum verlangt UN/CEFACT CII bei TaxTotalAmount zwingend das Attribut currencyID?</h3>
+          <p>Weil CII theoretisch ein zweites TaxTotalAmount-Element in abweichender nationaler Steuerberichtswährung (BT-111) erlaubt. Ohne currencyID=&quot;EUR&quot; schlagen CII-Schema- und KoSIT-Prüfungen fehl.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Wie viele Nachkommastellen darf der Steuersatz (BT-119) haben?</h3>
+          <p>Üblich sind 19.00, 7.00 oder 0.00 (auch 19 oder 7 ohne Nachkommastellen ist schema-valide).</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-CO-15</span><span class="bs-code-tag">BR-CO-16</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-co-15-br-co-16-bruttobetrag-zahlbetrag-bt-112-bt-115.html">BR-CO-15 &amp; BR-CO-16: Bruttobetrag (BT-112) &amp; Zahlbetrag (BT-115) falsch</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">ZUGFeRD 2.3</span><span class="bs-code-tag">PDF ≠ XML</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD 2.3 Hybrid-PDF vs. XML Abweichung: 19% Vorsteuerabzug (§ 15 UStG) &amp; IBAN-Betrug schützen</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">DATEV EXTF 700</span><span class="bs-code-tag">Format 13</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/datev-extf-fehler-bu-schluessel-9-8-94-sachkontenlaenge-skr03-skr04.html">DATEV EXTF Buchungsstapel Fehler: Header, BU-Schlüssel &amp; Sachkontenlänge</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

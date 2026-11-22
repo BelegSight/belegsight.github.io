@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>XRechnung Fehler BR-DE-15 beheben: Käuferreferenz / Leitweg-ID (BT-10) fehlt</title>
+  <meta name="description" content="Ursache und XML-Lösung für den KoSIT XRechnung 3.0 Validierungsfehler BR-DE-15 (Element BuyerReference / BT-10 fehlt in UBL 2.1 oder UN/CEFACT CII)." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="XRechnung Fehler BR-DE-15 beheben: Käuferreferenz / Leitweg-ID (BT-10) fehlt" />
+  <meta property="og:description" content="Ursache und XML-Lösung für den KoSIT XRechnung 3.0 Validierungsfehler BR-DE-15 (Element BuyerReference / BT-10 fehlt in UBL 2.1 oder UN/CEFACT CII)." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"XRechnung Fehler BR-DE-15 beheben: Käuferreferenz / Leitweg-ID (BT-10) fehlt","description":"Ursache und XML-Lösung für den KoSIT XRechnung 3.0 Validierungsfehler BR-DE-15 (Element BuyerReference / BT-10 fehlt in UBL 2.1 oder UN/CEFACT CII).","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist BT-10 (BuyerReference) auch bei B2B-XRechnungen ohne Behördenbezug Pflicht?","acceptedAnswer":{"@type":"Answer","text":"Ja. Sofern im XML die XRechnung-3.0-CustomizationID angegeben ist, gilt die deutsche CIUS-Regel BR-DE-15 uneingeschränkt. Im B2B-Bereich wird dort üblicherweise die Kostenstelle, Abteilungsnummer oder Bestellerreferenz übergeben."}},{"@type":"Question","name":"Was ist der Unterschied zwischen BT-10 (Käuferreferenz) und BT-13 (Bestellnummer)?","acceptedAnswer":{"@type":"Answer","text":"BT-10 dient dem internen Routing der Rechnung beim Empfänger (z. B. Leitweg-ID oder Kostenstelle für Jira Service Management Freigaben), während BT-13 (OrderReference) auf die konkrete Einkaufsbestellung (Purchase Order) verweist."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-DE-15</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-DE-15</span><span class="bs-code-tag">BT-10</span><span class="bs-code-tag">BuyerReference</span></div>
+      <h1>XRechnung Fehler BR-DE-15 beheben: Käuferreferenz / Leitweg-ID (BT-10) fehlt</h1>
+      <p style="font-size:17px;color:var(--muted);">In XRechnung 3.0 ist das Feld BT-10 (Käuferreferenz bzw. Leitweg-ID im B2G-Verkehr) ein zwingendes Pflichtfeld gemäß Geschäftsregel BR-DE-15.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>KoSIT XRechnung 3.0 (CIUS DE)</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-DE-15, BT-10, BuyerReference</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-10 (Buyer reference)</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cbc:BuyerReference</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerReference</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Der KoSIT-Validator (sowie Eingangsrechnungsportale des Bundes ZRE/OZG-RE und Unternehmens-Workflows ab dem <strong>1. Januar 2027</strong>) lehnt eine <code>XRechnung 3.0</code> mit dem Fehlercode <code>[BR-DE-15]</code> ab, sobald das Element <strong>Käuferreferenz (<code>BT-10</code>)</strong> leer ist oder komplett im XML fehlt.</p>
+      <ul>
+        <li><strong>Öffentliche Auftraggeber (B2G):</strong> In <code>BT-10</code> muss zwingend die vom Auftraggeber mitgeteilte <strong>Leitweg-ID</strong> (inkl. gültiger MOD-97-10-Prüfziffer) eingetragen werden.</li>
+        <li><strong>B2B-Geschäftsverkehr (§ 14 UStG):</strong> Auch im reinen B2B-Einsatz verlangt das CIUS-Profil <code>XRechnung 3.0</code> einen nicht-leeren Wert in <code>BT-10</code> (z. B. Kostenstelle <code>KST-4200</code>, Bestellerkürzel, Projektnummer oder – falls nichts vereinbart wurde – einen abgestimmten Platzhalter wie <code>KEINE-REFERENZ</code>).</li>
+      </ul>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhaftes UBL 2.1 XML (löst BR-DE-15 aus)</div>
+          <pre><code>&lt;cbc:InvoiceTypeCode&gt;380&lt;/cbc:InvoiceTypeCode&gt;
+&lt;cbc:DocumentCurrencyCode&gt;EUR&lt;/cbc:DocumentCurrencyCode&gt;
+&lt;!-- FEHLER: cbc:BuyerReference (BT-10) fehlt vollständig --&gt;
+&lt;cac:AccountingSupplierParty&gt;...&lt;/cac:AccountingSupplierParty&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Korrektes XRechnung 3.0 XML (UBL 2.1 &amp; UN/CEFACT CII)</div>
+          <pre><code>&lt;!-- UBL 2.1 Invoice / CreditNote --&gt;
+&lt;cbc:DocumentCurrencyCode&gt;EUR&lt;/cbc:DocumentCurrencyCode&gt;
+&lt;cbc:BuyerReference&gt;04011000-1234512345-06&lt;/cbc:BuyerReference&gt;
+
+&lt;!-- UN/CEFACT CII (CrossIndustryInvoice) --&gt;
+&lt;ram:ApplicableHeaderTradeAgreement&gt;
+  &lt;ram:BuyerReference&gt;04011000-1234512345-06&lt;/ram:BuyerReference&gt;
+  &lt;ram:SellerTradeParty&gt;...&lt;/ram:SellerTradeParty&gt;
+&lt;/ram:ApplicableHeaderTradeAgreement&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>Prüfen Sie im ERP-/Fakturierungssystem (SAP SD, Microsoft Dynamics, Odoo, Lexware, SevDesk, DATEV Auftragswesen), ob das Feld <em>Leitweg-ID / Ihre Zeichen / Käuferreferenz</em> am Debitor oder im Kundenauftrag gepflegt ist. Viele ERP-Exporte unterdrücken das leere XML-Tag <code>&lt;cbc:BuyerReference/&gt;</code> beim Serialisieren komplett, was sofort <code>BR-DE-15</code> auslöst.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Ist BT-10 (BuyerReference) auch bei B2B-XRechnungen ohne Behördenbezug Pflicht?</h3>
+          <p>Ja. Sofern im XML die XRechnung-3.0-CustomizationID angegeben ist, gilt die deutsche CIUS-Regel BR-DE-15 uneingeschränkt. Im B2B-Bereich wird dort üblicherweise die Kostenstelle, Abteilungsnummer oder Bestellerreferenz übergeben.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Was ist der Unterschied zwischen BT-10 (Käuferreferenz) und BT-13 (Bestellnummer)?</h3>
+          <p>BT-10 dient dem internen Routing der Rechnung beim Empfänger (z. B. Leitweg-ID oder Kostenstelle für Jira Service Management Freigaben), während BT-13 (OrderReference) auf die konkrete Einkaufsbestellung (Purchase Order) verweist.</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-LEITWEG-CHECKSUM</span><span class="bs-code-tag">BT-10</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html">Leitweg-ID Prüfziffer (ISO 7064 MOD 97-10) ungültig</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-21</span><span class="bs-code-tag">BR-01</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-21-customization-id-bt-24-xrechnung-3-0.html">BR-DE-21 / BR-01: Falsche oder veraltete CustomizationID (BT-24)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">XRechnung 3.0</span><span class="bs-code-tag">§ 14 UStG</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 in Jira &amp; Jira Service Management prüfen und freigeben (§ 14 UStG 2027)</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>EN 16931, XRechnung 3.0, ZUGFeRD 2.3 &amp; Factur-X Fehlercodes — Komplette XML-Lösungsreferenz (DE / FR)</title>
+  <meta name="description" content="Nachschlagewerk mit UBL 2.1 &amp; UN/CEFACT CII XML-Beispielen für 32 häufige Validierungsfehler: BR-DE-1 bis BR-DE-26, Leitweg-ID MOD 97-10, BR-CO-10..17, § 13b AE, Factur-X XP Z12-012, DATEV EXTF &amp; SEPA pain.001." />
+  <link rel="canonical" href="https://belegsight.github.io/en16931-xrechnung-factur-x-fehlercodes.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EN 16931, XRechnung 3.0, ZUGFeRD 2.3 &amp; Factur-X Fehlercodes — Komplette XML-Lösungsreferenz (DE / FR)" />
+  <meta property="og:description" content="Nachschlagewerk mit UBL 2.1 &amp; UN/CEFACT CII XML-Beispielen für 32 häufige Validierungsfehler: BR-DE-1 bis BR-DE-26, Leitweg-ID MOD 97-10, BR-CO-10..17, § 13b AE, Factur-X XP Z12-012, DATEV EXTF &amp; SEPA pain.001." />
+  <meta property="og:url" content="https://belegsight.github.io/en16931-xrechnung-factur-x-fehlercodes.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"EN 16931, XRechnung 3.0, ZUGFeRD 2.3 & Factur-X Error-Code Reference (DE / FR)","url":"https://belegsight.github.io/en16931-xrechnung-factur-x-fehlercodes.html"}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <div style="margin-bottom:24px;">
+      <h1 style="color:var(--navy);margin:0 0 8px;">EN 16931, XRechnung 3.0 &amp; Factur-X Fehlercode-Verzeichnis (DE / FR)</h1>
+      <p style="color:var(--muted);margin:0;">
+        Sofortlösungen mit kopierfertigen <code>UBL 2.1</code>- und <code>UN/CEFACT CII</code>-Beispielen für die E-Rechnungspflicht 2026 / 1. Januar 2027 — oder prüfen Sie Ihre Datei direkt im <a href="/xrechnung-zugferd-factur-x-validator.html"><strong>lokalen Browser-Validator (0 Byte Upload)</strong></a>.
+      </p>
+    </div>
+
+    <div class="hub-controls">
+      <input
+        type="search"
+        id="hub-filter-input"
+        class="hub-search-input"
+        placeholder="Fehlercode, BT-Feld oder Stichwort filtern (z. B. BR-DE-15, BT-10, BR-CO-17, § 13b, SIREN, 0208, BU 94, pain.001)…"
+        aria-label="Filter error codes"
+      />
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div class="hub-chips" role="group" aria-label="Categories">
+          <button type="button" class="hub-chip active" data-hub-cat="all">Alle (<span id="hub-visible-count">32</span>)</button>
+          <button type="button" class="hub-chip" data-hub-cat="xrechnung-de">XRechnung 3.0 (BR-DE)</button>
+          <button type="button" class="hub-chip" data-hub-cat="en16931-math">EN 16931 Summen &amp; Stammdaten</button>
+          <button type="button" class="hub-chip" data-hub-cat="facturx-fr">Factur-X &amp; Chorus Pro (FR)</button>
+          <button type="button" class="hub-chip" data-hub-cat="vat-categories">Steuerkategorien (§ 13b AE / K)</button>
+          <button type="button" class="hub-chip" data-hub-cat="zugferd-pdf">ZUGFeRD &amp; XML-Sicherheit</button>
+          <button type="button" class="hub-chip" data-hub-cat="peppol">Peppol BIS 3.0</button>
+          <button type="button" class="hub-chip" data-hub-cat="datev-sepa">DATEV EXTF &amp; SEPA pain.001</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      
+      <div class="card" data-hub-card data-cat="xrechnung-de" data-search-hay="fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html BR-DE-15: Käuferreferenz / Leitweg-ID (BT-10) fehlt XRechnung Fehler BR-DE-15 beheben: Käuferreferenz / Leitweg-ID (BT-10) fehlt In XRechnung 3.0 ist das Feld BT-10 (Käuferreferenz bzw. Leitweg-ID im B2G-Verkehr) ein zwingendes Pflichtfeld gemäß Geschäftsregel BR-DE-15. BT-10 (Buyer reference) BR-DE-15 BT-10 BuyerReference">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-DE-15</span><span class="bs-code-tag">BT-10</span><span class="bs-code-tag">BuyerReference</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html">BR-DE-15: Käuferreferenz / Leitweg-ID (BT-10) fehlt</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">In XRechnung 3.0 ist das Feld BT-10 (Käuferreferenz bzw. Leitweg-ID im B2G-Verkehr) ein zwingendes Pflichtfeld gemäß Geschäftsregel BR-DE-15.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="xrechnung-de" data-search-hay="leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html Leitweg-ID Prüfziffer (ISO 7064 MOD 97-10) ungültig Leitweg-ID Prüfziffer ungültig (MOD 97-10 Berechnung &amp; XRechnung BT-10 Fehler) Jede deutsche Leitweg-ID endet mit einem Bindestrich und einer zweistelligen Prüfziffer nach ISO/IEC 7064 MOD 97-10. Zahlendreher führen zur sofortigen Portal-Ablehnung. BT-10 (cbc:BuyerReference / ram:BuyerReference) BR-DE-LEITWEG-CHECKSUM BT-10 MOD 97-10 Leitweg-ID">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-DE-LEITWEG-CHECKSUM</span><span class="bs-code-tag">BT-10</span><span class="bs-code-tag">MOD 97-10</span><span class="bs-code-tag">Leitweg-ID</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html">Leitweg-ID Prüfziffer (ISO 7064 MOD 97-10) ungültig</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Jede deutsche Leitweg-ID endet mit einem Bindestrich und einer zweistelligen Prüfziffer nach ISO/IEC 7064 MOD 97-10. Zahlendreher führen zur sofortigen Portal-Ablehnung.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="xrechnung-de" data-search-hay="fehlercode-br-de-1-zahlungsbedingungen-bt-20-bt-9.html BR-DE-1: Zahlungsbedingungen (BT-20) oder Fälligkeitsdatum (BT-9) fehlt XRechnung Fehler BR-DE-1 beheben: Zahlungsbedingungen (BT-20) / Fälligkeit (BT-9) Eine XRechnung mit positivem Zahlbetrag benötigt zwingend entweder ein Fälligkeitsdatum (BT-9) oder textuelle Zahlungsbedingungen (BT-20). BT-9 (Due date), BT-20 (Payment terms) BR-DE-1 BT-20 BT-9 PaymentTerms">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-DE-1</span><span class="bs-code-tag">BT-20</span><span class="bs-code-tag">BT-9</span><span class="bs-code-tag">PaymentTerms</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-de-1-zahlungsbedingungen-bt-20-bt-9.html">BR-DE-1: Zahlungsbedingungen (BT-20) oder Fälligkeitsdatum (BT-9) fehlt</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Eine XRechnung mit positivem Zahlbetrag benötigt zwingend entweder ein Fälligkeitsdatum (BT-9) oder textuelle Zahlungsbedingungen (BT-20).</p>
+      </div>
+      <div class="card" data-hub-card data-cat="xrechnung-de" data-search-hay="fehlercode-br-de-2-verkaeuferkontakt-bg-6-xrechnung.html BR-DE-2 / BR-DE-5..7: Verkäuferkontakt (BG-6) unvollständig XRechnung Fehler BR-DE-2, BR-DE-5, BR-DE-6, BR-DE-7: Verkäuferkontakt (BG-6) fehlt Während die EU-Grundnorm EN 16931 die Gruppe BG-6 optional lässt, macht XRechnung 3.0 Name, Telefonnummer und E-Mail-Adresse des Ansprechpartners zur Pflicht. BG-6: BT-41 (Contact point), BT-42 (Telephone), BT-43 (Email) BR-DE-2 BR-DE-5 BR-DE-6 BR-DE-7 BG-6 BT-41 BT-42 BT-43">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-DE-2</span><span class="bs-code-tag">BR-DE-5</span><span class="bs-code-tag">BR-DE-6</span><span class="bs-code-tag">BR-DE-7</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-de-2-verkaeuferkontakt-bg-6-xrechnung.html">BR-DE-2 / BR-DE-5..7: Verkäuferkontakt (BG-6) unvollständig</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Während die EU-Grundnorm EN 16931 die Gruppe BG-6 optional lässt, macht XRechnung 3.0 Name, Telefonnummer und E-Mail-Adresse des Ansprechpartners zur Pflicht.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="xrechnung-de" data-search-hay="fehlercode-br-de-16-ust-idnr-steuernummer-bt-31-bt-32.html BR-DE-16: Verkäufer USt-IdNr. (BT-31) oder Steuernummer (BT-32) fehlt XRechnung Fehler BR-DE-16 &amp; § 14 Abs. 4 UStG: USt-IdNr. (BT-31) / Steuernummer (BT-32) Ohne gültige Verkäufer-USt-IdNr. (BT-31) oder Steuernummer (BT-32) verletzt eine Rechnung sowohl BR-DE-16 als auch § 14 Abs. 4 Nr. 2 UStG — der Vorsteuerabzug beim Empfänger ist gefährdet. BT-31 (Seller VAT identifier), BT-32 (Seller tax registration identifier) BR-DE-16 VAT-ID-SELLER BT-31 BT-32 USt-IdNr">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-DE-16</span><span class="bs-code-tag">VAT-ID-SELLER</span><span class="bs-code-tag">BT-31</span><span class="bs-code-tag">BT-32</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-de-16-ust-idnr-steuernummer-bt-31-bt-32.html">BR-DE-16: Verkäufer USt-IdNr. (BT-31) oder Steuernummer (BT-32) fehlt</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Ohne gültige Verkäufer-USt-IdNr. (BT-31) oder Steuernummer (BT-32) verletzt eine Rechnung sowohl BR-DE-16 als auch § 14 Abs. 4 Nr. 2 UStG — der Vorsteuerabzug beim Empfänger ist gefährdet.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="xrechnung-de" data-search-hay="fehlercode-br-de-17-rechnungsart-bt-3-typecode-380-381-384-875.html BR-DE-17: Nicht zulässiger InvoiceTypeCode (BT-3) in XRechnung XRechnung Fehler BR-DE-17: Zulässige Rechnungsarten (BT-3: 380, 381, 384, 389, 875–877) XRechnung 3.0 schränkt die UNTDID-1001-Codeliste in BT-3 über BR-DE-17 auf sieben exakt definierte Dokumententypen für Handelsrechnungen, Korrekturen und Bau-Abschlagsrechnungen ein. BT-3 (Invoice type code) BR-DE-17 BT-3 380 381 384 389 875 876 877">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-DE-17</span><span class="bs-code-tag">BT-3</span><span class="bs-code-tag">380</span><span class="bs-code-tag">381</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-de-17-rechnungsart-bt-3-typecode-380-381-384-875.html">BR-DE-17: Nicht zulässiger InvoiceTypeCode (BT-3) in XRechnung</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">XRechnung 3.0 schränkt die UNTDID-1001-Codeliste in BT-3 über BR-DE-17 auf sieben exakt definierte Dokumententypen für Handelsrechnungen, Korrekturen und Bau-Abschlagsrechnungen ein.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="xrechnung-de" data-search-hay="fehlercode-br-de-21-customization-id-bt-24-xrechnung-3-0.html BR-DE-21 / BR-01: Falsche oder veraltete CustomizationID (BT-24) XRechnung 3.0 &amp; ZUGFeRD 2.3 CustomizationID (BT-24): Fehler BR-DE-21 &amp; BR-01 lösen Veraltete XRechnung-2.2/2.3-Kennungen oder Tippfehler in der URN von BT-24 führen zur sofortigen Ablehnung durch aktuelle KoSIT-Schematron-Prüfregeln (BR-DE-21 / BR-01). BT-24 (Specification identifier) BR-DE-21 BR-01 BT-24 CustomizationID">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-DE-21</span><span class="bs-code-tag">BR-01</span><span class="bs-code-tag">BT-24</span><span class="bs-code-tag">CustomizationID</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-de-21-customization-id-bt-24-xrechnung-3-0.html">BR-DE-21 / BR-01: Falsche oder veraltete CustomizationID (BT-24)</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Veraltete XRechnung-2.2/2.3-Kennungen oder Tippfehler in der URN von BT-24 führen zur sofortigen Ablehnung durch aktuelle KoSIT-Schematron-Prüfregeln (BR-DE-21 / BR-01).</p>
+      </div>
+      <div class="card" data-hub-card data-cat="xrechnung-de" data-search-hay="fehlercode-br-de-23-zahlungsart-bt-81-iban-bt-84-sepa.html BR-DE-23 &amp; IBAN-MOD97: SEPA-Überweisung (BT-81=58) &amp; IBAN (BT-84) Fehler XRechnung Fehler BR-DE-23 &amp; IBAN-MOD97: Zahlungsart (BT-81) &amp; Empfänger-IBAN (BT-84) Bei Zahlungsart SEPA Credit Transfer (Code 58) muss zwingend die Gruppe BG-17 mit einer nach ISO 13616 MOD-97 gültigen Empfänger-IBAN (BT-84) übergeben werden. BT-81 (Payment means type code), BT-84 (Payee IBAN), BT-86 (BIC) BR-DE-23 IBAN-MOD97 BIC-ISO9362 BT-81 BT-84 BT-86">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-DE-23</span><span class="bs-code-tag">IBAN-MOD97</span><span class="bs-code-tag">BIC-ISO9362</span><span class="bs-code-tag">BT-81</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-de-23-zahlungsart-bt-81-iban-bt-84-sepa.html">BR-DE-23 &amp; IBAN-MOD97: SEPA-Überweisung (BT-81=58) &amp; IBAN (BT-84) Fehler</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Bei Zahlungsart SEPA Credit Transfer (Code 58) muss zwingend die Gruppe BG-17 mit einer nach ISO 13616 MOD-97 gültigen Empfänger-IBAN (BT-84) übergeben werden.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="xrechnung-de" data-search-hay="fehlercode-br-de-26-elektronische-adresse-bt-34-bt-49-eas.html BR-DE-26 / BT-34 &amp; BT-49: Elektronische Adresse (EndpointID / EAS) fehlt XRechnung 3.0 Fehler BR-DE-26 (BT-34 / BT-49): Elektronische Adresse &amp; EAS schemeID Mit XRechnung 3.0 wurden Verkäufer-EndpointID (BT-34) und Käufer-EndpointID (BT-49) zur Angleichung an Peppol BIS 3.0 zu zwingenden Pflichtfeldern erhoben. BT-34 (Seller electronic address), BT-49 (Buyer electronic address) BR-DE-26 BR-DE-27 BT-34 BT-49 EndpointID EAS">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-DE-26</span><span class="bs-code-tag">BR-DE-27</span><span class="bs-code-tag">BT-34</span><span class="bs-code-tag">BT-49</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-de-26-elektronische-adresse-bt-34-bt-49-eas.html">BR-DE-26 / BT-34 &amp; BT-49: Elektronische Adresse (EndpointID / EAS) fehlt</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Mit XRechnung 3.0 wurden Verkäufer-EndpointID (BT-34) und Käufer-EndpointID (BT-49) zur Angleichung an Peppol BIS 3.0 zu zwingenden Pflichtfeldern erhoben.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="en16931-math" data-search-hay="fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html BR-CO-10: Summe der Positionsnettobeträge ≠ BT-106 EN 16931 Fehler BR-CO-10 beheben: Summe der Rechnungspositionen (BT-131) ≠ BT-106 BR-CO-10 fordert centgenau: BT-106 (Summe der Positionsnettobeträge) muss exakt der Summe aller einzelnen Positionsnettobeträge (BT-131) entsprechen (0,00 EUR Toleranz). BT-106 (Sum of Invoice line net amount), BT-131 (Invoice line net amount) BR-CO-10 BR-LINE-CALC BT-106 BT-131">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-CO-10</span><span class="bs-code-tag">BR-LINE-CALC</span><span class="bs-code-tag">BT-106</span><span class="bs-code-tag">BT-131</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html">BR-CO-10: Summe der Positionsnettobeträge ≠ BT-106</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">BR-CO-10 fordert centgenau: BT-106 (Summe der Positionsnettobeträge) muss exakt der Summe aller einzelnen Positionsnettobeträge (BT-131) entsprechen (0,00 EUR Toleranz).</p>
+      </div>
+      <div class="card" data-hub-card data-cat="en16931-math" data-search-hay="fehlercode-br-co-13-gesamtnettobetrag-bt-109-nachlaesse-zuschlaege.html BR-CO-13: Gesamtnettobetrag BT-109 ≠ BT-106 − BT-107 + BT-108 EN 16931 Fehler BR-CO-13 beheben: Gesamtnettobetrag (BT-109), Rabatte &amp; Zuschläge Wenn Kopfrabatte (BT-107) oder Versand-/Nebenkostenzuschläge (BT-108) gewährt werden, muss BT-109 centgenau BT-106 − BT-107 + BT-108 ergeben. BT-106, BT-107 (Allowances), BT-108 (Charges), BT-109 (TaxExclusiveAmount) BR-CO-13 BT-109 BT-107 BT-108 AllowanceTotalAmount">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-CO-13</span><span class="bs-code-tag">BT-109</span><span class="bs-code-tag">BT-107</span><span class="bs-code-tag">BT-108</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-co-13-gesamtnettobetrag-bt-109-nachlaesse-zuschlaege.html">BR-CO-13: Gesamtnettobetrag BT-109 ≠ BT-106 − BT-107 + BT-108</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Wenn Kopfrabatte (BT-107) oder Versand-/Nebenkostenzuschläge (BT-108) gewährt werden, muss BT-109 centgenau BT-106 − BT-107 + BT-108 ergeben.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="en16931-math" data-search-hay="fehlercode-br-co-14-br-co-17-umsatzsteuer-bt-110-bt-117-rundung.html BR-CO-14 &amp; BR-CO-17: Umsatzsteuer-Rundung (BT-110 vs. BG-23) EN 16931 Fehler BR-CO-14 &amp; BR-CO-17: Umsatzsteuer-Rundungsfehler (BT-110 / BT-117) EN 16931 berechnet die Umsatzsteuer nicht pro Einzelzeile, sondern pro Steuerkategorie auf die summierte Bemessungsgrundlage (BT-117 = BT-116 × Steuersatz) und addiert diese zu BT-110. BT-110 (Invoice total VAT), BG-23: BT-116 (Taxable amount), BT-117 (Tax amount) BR-CO-14 BR-CO-17 BT-110 BT-116 BT-117 BG-23">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-CO-14</span><span class="bs-code-tag">BR-CO-17</span><span class="bs-code-tag">BT-110</span><span class="bs-code-tag">BT-116</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-co-14-br-co-17-umsatzsteuer-bt-110-bt-117-rundung.html">BR-CO-14 &amp; BR-CO-17: Umsatzsteuer-Rundung (BT-110 vs. BG-23)</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">EN 16931 berechnet die Umsatzsteuer nicht pro Einzelzeile, sondern pro Steuerkategorie auf die summierte Bemessungsgrundlage (BT-117 = BT-116 × Steuersatz) und addiert diese zu BT-110.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="en16931-math" data-search-hay="fehlercode-br-co-15-br-co-16-bruttobetrag-zahlbetrag-bt-112-bt-115.html BR-CO-15 &amp; BR-CO-16: Bruttobetrag (BT-112) &amp; Zahlbetrag (BT-115) falsch EN 16931 Fehler BR-CO-15 &amp; BR-CO-16: Bruttogesamt (BT-112), Anzahlungen &amp; Zahlbetrag (BT-115) BR-CO-15 prüft Brutto = Netto + Umsatzsteuer (BT-112 = BT-109 + BT-110); BR-CO-16 prüft Zahlbetrag = Brutto − Vorauszahlung + Rundung (BT-115 = BT-112 − BT-113 + BT-114). BT-112 (TaxInclusiveAmount), BT-113 (PrepaidAmount), BT-114 (PayableRoundingAmount), BT-115 (PayableAmount) BR-CO-15 BR-CO-16 BT-112 BT-113 BT-114 BT-115">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-CO-15</span><span class="bs-code-tag">BR-CO-16</span><span class="bs-code-tag">BT-112</span><span class="bs-code-tag">BT-113</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-co-15-br-co-16-bruttobetrag-zahlbetrag-bt-112-bt-115.html">BR-CO-15 &amp; BR-CO-16: Bruttobetrag (BT-112) &amp; Zahlbetrag (BT-115) falsch</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">BR-CO-15 prüft Brutto = Netto + Umsatzsteuer (BT-112 = BT-109 + BT-110); BR-CO-16 prüft Zahlbetrag = Brutto − Vorauszahlung + Rundung (BT-115 = BT-112 − BT-113 + BT-114).</p>
+      </div>
+      <div class="card" data-hub-card data-cat="vat-categories" data-search-hay="fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html BR-AE-01..10: § 13b UStG Reverse Charge (Steuerkategorie AE) § 13b UStG Reverse Charge in XRechnung &amp; ZUGFeRD 2.3: Fehler BR-AE-01 bis BR-AE-10 lösen Bei § 13b UStG (Reverse Charge) verlangt EN 16931 den Steuerkategoriecode AE, exakt 0,00 % Steuersatz, 0,00 EUR Steuerbetrag, beide Steuernummern/USt-IdNr. sowie einen Befreiungstext in BT-120. BT-118 = AE, BT-119 = 0, BT-117 = 0.00, BT-120 / BT-121, BT-31 &amp; BT-48 BR-AE-01 BR-AE-05 BR-AE-09 BR-AE-10 Category AE § 13b UStG BU 94">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-AE-01</span><span class="bs-code-tag">BR-AE-05</span><span class="bs-code-tag">BR-AE-09</span><span class="bs-code-tag">BR-AE-10</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html">BR-AE-01..10: § 13b UStG Reverse Charge (Steuerkategorie AE)</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Bei § 13b UStG (Reverse Charge) verlangt EN 16931 den Steuerkategoriecode AE, exakt 0,00 % Steuersatz, 0,00 EUR Steuerbetrag, beide Steuernummern/USt-IdNr. sowie einen Befreiungstext in BT-120.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="vat-categories" data-search-hay="fehlercode-br-ic-innergemeinschaftliche-lieferung-steuerkategorie-k.html BR-IC-01..12: Innergemeinschaftliche Lieferung (Steuerkategorie K) Innergemeinschaftliche Lieferung in XRechnung &amp; ZUGFeRD: Fehler BR-IC (Kategorie K) lösen Für innergemeinschaftliche Warenlieferungen innerhalb der EU ist Kategorie K vorgeschrieben — inklusive zwingender EU-USt-IdNr. für Verkäufer (BT-31), Käufer (BT-48) und Lieferdatum (BT-72 / BG-14). BT-118 = K, BT-31, BT-48, BT-72 / BT-73 / BT-74, BT-120 / BT-121 BR-IC-01 BR-IC-02 BR-IC-03 BR-IC-11 Category K VATEX-EU-IC">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-IC-01</span><span class="bs-code-tag">BR-IC-02</span><span class="bs-code-tag">BR-IC-03</span><span class="bs-code-tag">BR-IC-11</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-ic-innergemeinschaftliche-lieferung-steuerkategorie-k.html">BR-IC-01..12: Innergemeinschaftliche Lieferung (Steuerkategorie K)</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Für innergemeinschaftliche Warenlieferungen innerhalb der EU ist Kategorie K vorgeschrieben — inklusive zwingender EU-USt-IdNr. für Verkäufer (BT-31), Käufer (BT-48) und Lieferdatum (BT-72 / BG-14).</p>
+      </div>
+      <div class="card" data-hub-card data-cat="zugferd-pdf" data-search-hay="zugferd-2-3-minimum-basic-wl-fehler-br-16-vorsteuerabzug-ustg-14.html ZUGFeRD 2.3 MINIMUM / BASIC WL: Keine gültige E-Rechnung nach § 14 UStG ZUGFeRD 2.3 Profil MINIMUM &amp; BASIC WL Warnung: Warum BR-16 &amp; § 14 UStG Rechnungspositionen fordern Die Profile MINIMUM und BASIC WL enthalten im XML keinerlei Rechnungspositionen (BG-25) und erfüllen die CEN-Norm EN 16931 sowie § 14 Abs. 1 &amp; 4 UStG ausdrücklich NICHT. BT-24 (Guideline ID), BG-25 (Invoice Lines) USTG-14-PROFILE BR-16 BG-25 ZUGFeRD MINIMUM BASIC WL">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">USTG-14-PROFILE</span><span class="bs-code-tag">BR-16</span><span class="bs-code-tag">BG-25</span><span class="bs-code-tag">ZUGFeRD MINIMUM</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/zugferd-2-3-minimum-basic-wl-fehler-br-16-vorsteuerabzug-ustg-14.html">ZUGFeRD 2.3 MINIMUM / BASIC WL: Keine gültige E-Rechnung nach § 14 UStG</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Die Profile MINIMUM und BASIC WL enthalten im XML keinerlei Rechnungspositionen (BG-25) und erfüllen die CEN-Norm EN 16931 sowie § 14 Abs. 1 &amp; 4 UStG ausdrücklich NICHT.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="datev-sepa" data-search-hay="datev-extf-fehler-bu-schluessel-9-8-94-sachkontenlaenge-skr03-skr04.html DATEV EXTF Buchungsstapel Fehler: Header, BU-Schlüssel &amp; Sachkontenlänge DATEV EXTF Buchungsstapel (v700 / Format 13) Importfehler lösen: BU-Schlüssel &amp; SKR03/SKR04 Beim Import von Eingangsrechnungen in DATEV Rechnungswesen führen falsche Spaltenanzahl (≠ 125), Punkt- statt Kommadezimalzeichen oder unzulässige Zeichen in Belegfeld 1 zu harten Abbrüchen. Zeile 1 (31 Metadatenfelder), Zeile 2 (125 Spaltenüberschriften), ab Zeile 3 Buchungssätze DATEV EXTF 700 Format 13 BU 9 BU 8 BU 94 SKR03 SKR04">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">DATEV EXTF 700</span><span class="bs-code-tag">Format 13</span><span class="bs-code-tag">BU 9</span><span class="bs-code-tag">BU 8</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/datev-extf-fehler-bu-schluessel-9-8-94-sachkontenlaenge-skr03-skr04.html">DATEV EXTF Buchungsstapel Fehler: Header, BU-Schlüssel &amp; Sachkontenlänge</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Beim Import von Eingangsrechnungen in DATEV Rechnungswesen führen falsche Spaltenanzahl (≠ 125), Punkt- statt Kommadezimalzeichen oder unzulässige Zeichen in Belegfeld 1 zu harten Abbrüchen.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="datev-sepa" data-search-hay="sepa-pain-001-001-09-fehler-ctrlsum-endtoendid-sonderzeichen-dk.html SEPA pain.001.001.09 XML Fehler: CtrlSum, &lt;BICFI&gt; &amp; Sonderzeichen (DK) SEPA pain.001.001.09 XML Bank-Ablehnung beheben: CtrlSum, &lt;ReqdExctnDt&gt;&lt;Dt&gt;, &lt;BICFI&gt; &amp; Umlaute Beim Wechsel von pain.001.001.03 auf den aktuellen DK-Standard pain.001.001.09 haben sich &lt;ReqdExctnDt&gt;&lt;Dt&gt; und &lt;BICFI&gt; geändert; zudem lehnen Banken Umlaute und &amp;-Zeichen ohne korrekte Transliteration ab. GrpHdr/CtrlSum, PmtInf/ReqdExctnDt/Dt, FinInstnId/BICFI, Cdtr/Nm, RmtInf/Ustrd pain.001.001.09 CtrlSum NbOfTxs BICFI ReqdExctnDt EPC Zeichensatz">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">pain.001.001.09</span><span class="bs-code-tag">CtrlSum</span><span class="bs-code-tag">NbOfTxs</span><span class="bs-code-tag">BICFI</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/sepa-pain-001-001-09-fehler-ctrlsum-endtoendid-sonderzeichen-dk.html">SEPA pain.001.001.09 XML Fehler: CtrlSum, &lt;BICFI&gt; &amp; Sonderzeichen (DK)</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Beim Wechsel von pain.001.001.03 auf den aktuellen DK-Standard pain.001.001.09 haben sich &lt;ReqdExctnDt&gt;&lt;Dt&gt; und &lt;BICFI&gt; geändert; zudem lehnen Banken Umlaute und &amp;-Zeichen ohne korrekte Transliteration ab.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="en16931-math" data-search-hay="fehlercode-br-02-br-03-rechnungsnummer-bt-1-rechnungsdatum-bt-2.html BR-02 &amp; BR-03: Rechnungsnummer (BT-1) oder Datum (BT-2 / Format 102) ungültig EN 16931 Fehler BR-02 &amp; BR-03 lösen: Rechnungsnummer (BT-1) &amp; Rechnungsdatum (BT-2) Während UBL 2.1 Bindestrich-Daten (YYYY-MM-DD) erwartet, nutzt UN/CEFACT CII (ZUGFeRD/Factur-X) zwingend das achtstellige Format YYYYMMDD mit Attribut format=&quot;102&quot;. BT-1 (Invoice number), BT-2 (Invoice issue date) BR-02 BR-03 BT-1 BT-2 format=&quot;102&quot;">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-02</span><span class="bs-code-tag">BR-03</span><span class="bs-code-tag">BT-1</span><span class="bs-code-tag">BT-2</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-02-br-03-rechnungsnummer-bt-1-rechnungsdatum-bt-2.html">BR-02 &amp; BR-03: Rechnungsnummer (BT-1) oder Datum (BT-2 / Format 102) ungültig</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Während UBL 2.1 Bindestrich-Daten (YYYY-MM-DD) erwartet, nutzt UN/CEFACT CII (ZUGFeRD/Factur-X) zwingend das achtstellige Format YYYYMMDD mit Attribut format=&quot;102&quot;.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="en16931-math" data-search-hay="fehlercode-br-05-br-06-br-07-br-09-br-11-stammdaten-laendercode-waehrung.html BR-05..BR-11: Währungscode (BT-5), Firmenname &amp; ISO-Ländercodes (BT-40 / BT-55) EN 16931 Stammdaten-Fehler BR-05, BR-06, BR-07, BR-09 &amp; BR-11 lösen (Währung &amp; Ländercode) In EN 16931 müssen Währungscodes dreistellig nach ISO 4217 (EUR) und Ländercodes zweistellig nach ISO 3166-1 alpha-2 (DE, AT, CH, FR) in Großbuchstaben übergeben werden. BT-5 (Currency), BT-27 (Seller name), BT-40 (Seller country), BT-44 (Buyer name), BT-55 (Buyer country) BR-05 BR-06 BR-07 BR-09 BR-11 BT-5 BT-27 BT-40 BT-44 BT-55">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-05</span><span class="bs-code-tag">BR-06</span><span class="bs-code-tag">BR-07</span><span class="bs-code-tag">BR-09</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-br-05-br-06-br-07-br-09-br-11-stammdaten-laendercode-waehrung.html">BR-05..BR-11: Währungscode (BT-5), Firmenname &amp; ISO-Ländercodes (BT-40 / BT-55)</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">In EN 16931 müssen Währungscodes dreistellig nach ISO 4217 (EUR) und Ländercodes zweistellig nach ISO 3166-1 alpha-2 (DE, AT, CH, FR) in Großbuchstaben übergeben werden.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="zugferd-pdf" data-search-hay="xml-sicherheit-xxe-doctype-entity-bom-fehler-xrechnung-zugferd.html XML-Sicherheit &amp; Encoding: DOCTYPE / XXE-Blockade &amp; UTF-16 BOM in E-Rechnungen E-Rechnung XML Fehler beheben: DOCTYPE / XXE-Blockade, UTF-16 BOM &amp; nicht-escaptes &amp;-Zeichen Ein einziges unmaskiertes kaufmännisches Und-Zeichen (&amp;) im Firmennamen macht eine komplette XRechnung unlesbar (XML_MALFORMED); DOCTYPE/ENTITY-Deklarationen werden aus Sicherheitsgründen blockiert. Gesamter XML-Payload / PDF EmbeddedFile-Stream XML_XXE_BLOCKED XML_MALFORMED UTF-8 BOM UTF-16BE PDF_DECOMPRESS_LIMIT">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">XML_XXE_BLOCKED</span><span class="bs-code-tag">XML_MALFORMED</span><span class="bs-code-tag">UTF-8 BOM</span><span class="bs-code-tag">UTF-16BE</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/xml-sicherheit-xxe-doctype-entity-bom-fehler-xrechnung-zugferd.html">XML-Sicherheit &amp; Encoding: DOCTYPE / XXE-Blockade &amp; UTF-16 BOM in E-Rechnungen</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Ein einziges unmaskiertes kaufmännisches Und-Zeichen (&amp;) im Firmennamen macht eine komplette XRechnung unlesbar (XML_MALFORMED); DOCTYPE/ENTITY-Deklarationen werden aus Sicherheitsgründen blockiert.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="xrechnung-de" data-search-hay="fehlercode-untdid-4461-unitcode-mengeneinheiten-c62-hur-xpp-xrechnung.html BT-130 unitCode Fehler: UN/ECE Rec 20 Mengeneinheiten (C62 statt „Stk“) XRechnung &amp; ZUGFeRD Mengeneinheit-Fehler (BT-130 unitCode): C62, H87, HUR, DAY &amp; MON Deutsche Freitext-Einheiten wie „Stk.“, „Std.“ oder „Pauschal“ im Attribut unitCode (BT-130) führen in EN 16931 sofort zu Codelisten-Validierungsfehlern. BT-129 (Invoiced quantity), BT-130 (Invoiced quantity unit of measure code) BR-23 BT-130 unitCode C62 H87 HUR DAY MON">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">DE</span>
+          <span class="bs-code-tag">BR-23</span><span class="bs-code-tag">BT-130</span><span class="bs-code-tag">unitCode</span><span class="bs-code-tag">C62</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/fehlercode-untdid-4461-unitcode-mengeneinheiten-c62-hur-xpp-xrechnung.html">BT-130 unitCode Fehler: UN/ECE Rec 20 Mengeneinheiten (C62 statt „Stk“)</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Deutsche Freitext-Einheiten wie „Stk.“, „Std.“ oder „Pauschal“ im Attribut unitCode (BT-130) führen in EN 16931 sofort zu Codelisten-Validierungsfehlern.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="facturx-fr" data-search-hay="erreur-factur-x-profil-minimum-basic-en16931-lignes-bg-25.html Factur-X 1.07 : Rejet des profils MINIMUM &amp; BASIC WL sans lignes (BG-25) Erreur Factur-X 1.07 (Profil MINIMUM / BASIC WL vs EN 16931) : Lignes BG-25 obligatoires Dans le cadre du socle minimal de la réforme française B2B (DGFiP / XP Z12-012), les factures électroniques doivent respecter la norme EN 16931 incluant les lignes de détail (BG-25). BT-24 (Identifiant de spécification), BG-25 (Lignes de facture) USTG-14-PROFILE BR-16 BG-25 Factur-X MINIMUM BASIC WL XP Z12-012">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">FR</span>
+          <span class="bs-code-tag">USTG-14-PROFILE</span><span class="bs-code-tag">BR-16</span><span class="bs-code-tag">BG-25</span><span class="bs-code-tag">Factur-X MINIMUM</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/erreur-factur-x-profil-minimum-basic-en16931-lignes-bg-25.html">Factur-X 1.07 : Rejet des profils MINIMUM &amp; BASIC WL sans lignes (BG-25)</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Dans le cadre du socle minimal de la réforme française B2B (DGFiP / XP Z12-012), les factures électroniques doivent respecter la norme EN 16931 incluant les lignes de détail (BG-25).</p>
+      </div>
+      <div class="card" data-hub-card data-cat="facturx-fr" data-search-hay="erreur-en16931-br-co-10-br-co-15-ecart-arrondi-tva-factur-x.html BR-CO-10 à BR-CO-17 : Rejets d’arrondis HT, TVA et TTC en Factur-X / UBL Erreur EN 16931 BR-CO-10, BR-CO-14, BR-CO-15 &amp; BR-CO-17 : Corriger les écarts d’arrondis TVA La norme EN 16931 impose des contrôles arithmétiques au centime exact entre les lignes HT (BT-131), la ventilation de TVA par taux (BG-23) et le net à payer (BT-115). BT-106, BT-109, BT-110, BT-112, BT-115, BT-116, BT-117 BR-CO-10 BR-CO-13 BR-CO-14 BR-CO-15 BR-CO-16 BR-CO-17">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">FR</span>
+          <span class="bs-code-tag">BR-CO-10</span><span class="bs-code-tag">BR-CO-13</span><span class="bs-code-tag">BR-CO-14</span><span class="bs-code-tag">BR-CO-15</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/erreur-en16931-br-co-10-br-co-15-ecart-arrondi-tva-factur-x.html">BR-CO-10 à BR-CO-17 : Rejets d’arrondis HT, TVA et TTC en Factur-X / UBL</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">La norme EN 16931 impose des contrôles arithmétiques au centime exact entre les lignes HT (BT-131), la ventilation de TVA par taux (BG-23) et le net à payer (BT-115).</p>
+      </div>
+      <div class="card" data-hub-card data-cat="facturx-fr" data-search-hay="erreur-factur-x-pdf-a3-piece-jointe-factur-x-xml-xmp.html Erreur PDF/A-3 Factur-X : Pièce jointe factur-x.xml introuvable ou illisible Erreur PDF/A-3 Factur-X : Nommage factur-x.xml, dictionnaire /AF et flux FlateDecode Pour qu’un fichier PDF soit reconnu comme une facture hybride Factur-X valide, le flux XML doit être attaché au catalogue PDF/A-3 sous le nom exact factur-x.xml (en minuscules). Catalogue PDF : /Names -&gt; /EmbeddedFiles &amp; /AF (Associated Files) PDF_CORRUPT factur-x.xml PDF/A-3 ISO 19005-3 EmbeddedFiles /AF">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">FR</span>
+          <span class="bs-code-tag">PDF_CORRUPT</span><span class="bs-code-tag">factur-x.xml</span><span class="bs-code-tag">PDF/A-3</span><span class="bs-code-tag">ISO 19005-3</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/erreur-factur-x-pdf-a3-piece-jointe-factur-x-xml-xmp.html">Erreur PDF/A-3 Factur-X : Pièce jointe factur-x.xml introuvable ou illisible</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Pour qu’un fichier PDF soit reconnu comme une facture hybride Factur-X valide, le flux XML doit être attaché au catalogue PDF/A-3 sous le nom exact factur-x.xml (en minuscules).</p>
+      </div>
+      <div class="card" data-hub-card data-cat="facturx-fr" data-search-hay="erreur-factur-x-siret-siren-tva-intracommunautaire-bt-29-bt-30-bt-31.html SIREN / SIRET (BT-30 / 0002) &amp; N° TVA Intracommunautaire (BT-31) en Factur-X Erreur Factur-X SIREN / SIRET (BT-30 schemeID 0002) &amp; N° TVA (BT-31) — Règles XP Z12-012 La réglementation française (décret n° 2022-1299 et norme XP Z12-012) rend obligatoires le numéro SIREN du vendeur et du client domestique (schemeID=&quot;0002&quot;) ainsi que le N° de TVA (BT-31). BT-30 / BT-47 (SIREN schemeID=0002), BT-29 / BT-46 (SIRET schemeID=0009), BT-31 (TVA FR) BR-FR-04 BR-FR-10 VAT-ID-SELLER BT-29 BT-30 BT-31 schemeID=&quot;0002&quot;">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">FR</span>
+          <span class="bs-code-tag">BR-FR-04</span><span class="bs-code-tag">BR-FR-10</span><span class="bs-code-tag">VAT-ID-SELLER</span><span class="bs-code-tag">BT-29</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/erreur-factur-x-siret-siren-tva-intracommunautaire-bt-29-bt-30-bt-31.html">SIREN / SIRET (BT-30 / 0002) &amp; N° TVA Intracommunautaire (BT-31) en Factur-X</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">La réglementation française (décret n° 2022-1299 et norme XP Z12-012) rend obligatoires le numéro SIREN du vendeur et du client domestique (schemeID=&quot;0002&quot;) ainsi que le N° de TVA (BT-31).</p>
+      </div>
+      <div class="card" data-hub-card data-cat="facturx-fr" data-search-hay="erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html Fraude au faux fournisseur (FOVI) &amp; Écart IBAN PDF ≠ XML en Factur-X Fraude à l’IBAN en Factur-X &amp; ZUGFeRD : Détecter un écart PDF ≠ XML (BT-84 &amp; MOD-97) Dans une facture hybride Factur-X, les humains valident le visuel PDF tandis que l’outil de paiement SEPA lit le fichier XML embarqué — un vecteur critique de fraude au changement de RIB (FOVI). BT-84 (IBAN du bénéficiaire), BT-110 (TVA), BT-112 (Total TTC) IBAN-MOD97 IBAN_MISMATCH GROSS_TOTAL_MISMATCH BT-84 Fraude FOVI">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">FR</span>
+          <span class="bs-code-tag">IBAN-MOD97</span><span class="bs-code-tag">IBAN_MISMATCH</span><span class="bs-code-tag">GROSS_TOTAL_MISMATCH</span><span class="bs-code-tag">BT-84</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html">Fraude au faux fournisseur (FOVI) &amp; Écart IBAN PDF ≠ XML en Factur-X</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Dans une facture hybride Factur-X, les humains valident le visuel PDF tandis que l’outil de paiement SEPA lit le fichier XML embarqué — un vecteur critique de fraude au changement de RIB (FOVI).</p>
+      </div>
+      <div class="card" data-hub-card data-cat="vat-categories" data-search-hay="erreur-factur-x-autoliquidation-tva-ae-intracommunautaire-k.html Autoliquidation de TVA (AE) &amp; Livraison intracommunautaire (K) en Factur-X Erreur TVA Factur-X : Coder l’Autoliquidation (Catégorie AE) et l’Intracommunautaire (Catégorie K) Utiliser le code de catégorie S (taux standard) avec un taux de 0 % déclenche immédiatement une erreur bloquante EN 16931 : chaque exonération possède son propre code (AE, K, G, E, Z). BT-118 / BT-151 (Code catégorie TVA), BT-120 (Motif d’exonération), BT-121 (Code VATEX) BR-AE-01 BR-IC-01 Catégorie AE Catégorie K Autoliquidation TVA">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">FR</span>
+          <span class="bs-code-tag">BR-AE-01</span><span class="bs-code-tag">BR-IC-01</span><span class="bs-code-tag">Catégorie AE</span><span class="bs-code-tag">Catégorie K</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/erreur-factur-x-autoliquidation-tva-ae-intracommunautaire-k.html">Autoliquidation de TVA (AE) &amp; Livraison intracommunautaire (K) en Factur-X</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Utiliser le code de catégorie S (taux standard) avec un taux de 0 % déclenche immédiatement une erreur bloquante EN 16931 : chaque exonération possède son propre code (AE, K, G, E, Z).</p>
+      </div>
+      <div class="card" data-hub-card data-cat="facturx-fr" data-search-hay="erreur-chorus-pro-factur-x-engagement-ej-code-service-bt-10-bt-13.html Chorus Pro &amp; Factur-X : Code Service (BT-10) et Engagement Juridique (BT-13) Rejet Chorus Pro Factur-X / UBL : Renseigner le Code Service (BT-10) et le N° d’Engagement (BT-13) Sur Chorus Pro comme dans les workflows d’approbation B2B Jira Service Management, les balises BT-10 (Code service / Référence acheteur) et BT-13 (Engagement / Commande) pilotent l’aiguillage comptable. BT-10 (BuyerReference / Code Service), BT-13 (BuyerOrderReferencedDocument / Engagement) Chorus Pro BT-10 BT-13 Code Service Engagement Juridique">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">FR</span>
+          <span class="bs-code-tag">Chorus Pro</span><span class="bs-code-tag">BT-10</span><span class="bs-code-tag">BT-13</span><span class="bs-code-tag">Code Service</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/erreur-chorus-pro-factur-x-engagement-ej-code-service-bt-10-bt-13.html">Chorus Pro &amp; Factur-X : Code Service (BT-10) et Engagement Juridique (BT-13)</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Sur Chorus Pro comme dans les workflows d’approbation B2B Jira Service Management, les balises BT-10 (Code service / Référence acheteur) et BT-13 (Engagement / Commande) pilotent l’aiguillage comptable.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="peppol" data-search-hay="erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html Peppol BIS Billing 3.0 : Erreurs R001 (BT-23) &amp; R010/R020 (EndpointID France / Belgique) Erreur Peppol BIS Billing 3.0 (R001, R010, R020) : ProfileID (BT-23) &amp; EndpointID (0208 / 0009) Depuis le 1er janvier 2026 en Belgique (et pour tous les flux transfrontaliers Peppol), toute facture Peppol BIS 3.0 exige un ProfileID (BT-23) et deux adresses électroniques EndpointID (BT-34 &amp; BT-49). BT-23 (ProfileID), BT-24 (CustomizationID), BT-34 (Seller EndpointID), BT-49 (Buyer EndpointID) PEPPOL-EN16931-R001 PEPPOL-EN16931-R010 PEPPOL-EN16931-R020 BT-23 BT-34 BT-49 0208">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">FR</span>
+          <span class="bs-code-tag">PEPPOL-EN16931-R001</span><span class="bs-code-tag">PEPPOL-EN16931-R010</span><span class="bs-code-tag">PEPPOL-EN16931-R020</span><span class="bs-code-tag">BT-23</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html">Peppol BIS Billing 3.0 : Erreurs R001 (BT-23) &amp; R010/R020 (EndpointID France / Belgique)</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Depuis le 1er janvier 2026 en Belgique (et pour tous les flux transfrontaliers Peppol), toute facture Peppol BIS 3.0 exige un ProfileID (BT-23) et deux adresses électroniques EndpointID (BT-34 &amp; BT-49).</p>
+      </div>
+      <div class="card" data-hub-card data-cat="datev-sepa" data-search-hay="erreur-sepa-pain-001-001-09-virement-xml-accents-iban-bicfi.html Virement SEPA pain.001.001.09 rejeté : Accents français, &lt;BICFI&gt; &amp; CtrlSum Rejet bancaire SEPA XML pain.001.001.09 (France / CFONB / EPC) : Accents, &lt;BICFI&gt; &amp; &lt;ReqdExctnDt&gt; Les passerelles EBICS et banques d’entreprise rejettent fréquemment les virements groupés pain.001 contenant des caractères accentués français (é, è, ê, ç, œ, ’) ou des balises héritées de la v03. GrpHdr/CtrlSum, ReqdExctnDt/Dt, FinInstnId/BICFI, Cdtr/Nm, RmtInf/Ustrd pain.001.001.09 CFONB EPC BICFI ReqdExctnDt Caractères accentués">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">FR</span>
+          <span class="bs-code-tag">pain.001.001.09</span><span class="bs-code-tag">CFONB</span><span class="bs-code-tag">EPC</span><span class="bs-code-tag">BICFI</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/erreur-sepa-pain-001-001-09-virement-xml-accents-iban-bicfi.html">Virement SEPA pain.001.001.09 rejeté : Accents français, &lt;BICFI&gt; &amp; CtrlSum</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Les passerelles EBICS et banques d’entreprise rejettent fréquemment les virements groupés pain.001 contenant des caractères accentués français (é, è, ê, ç, œ, ’) ou des balises héritées de la v03.</p>
+      </div>
+      <div class="card" data-hub-card data-cat="facturx-fr" data-search-hay="erreur-factur-x-avoir-bt-3-381-facture-rectificative-384-acompte-386.html Factur-X Codes Types (BT-3) : Avoir (381), Facture d’acompte (386) &amp; Référence (BT-25) Erreur Factur-X TypeCode (BT-3) : Avoir (381), Facture rectificative (384), Acompte (386) &amp; BT-25 En France, la réforme B2B distingue strictement les factures commerciales (380), les factures d’acompte (386) et les avoirs (381) qui doivent référencer la facture initiale dans BT-25. BT-3 (Code type de document), BT-25 (Référence à la facture antérieure) BT-3 380 381 384 386 BT-25 BR-FR-CO-05">
+        <div style="margin-bottom:8px;">
+          <span class="bs-lang-pill">FR</span>
+          <span class="bs-code-tag">BT-3</span><span class="bs-code-tag">380</span><span class="bs-code-tag">381</span><span class="bs-code-tag">384</span>
+        </div>
+        <h3 style="margin-bottom:8px;"><a href="/erreur-factur-x-avoir-bt-3-381-facture-rectificative-384-acompte-386.html">Factur-X Codes Types (BT-3) : Avoir (381), Facture d’acompte (386) &amp; Référence (BT-25)</a></h3>
+        <p style="margin:0;font-size:14px;color:var(--muted);">En France, la réforme B2B distingue strictement les factures commerciales (380), les factures d’acompte (386) et les avoirs (381) qui doivent référencer la facture initiale dans BT-25.</p>
+      </div>
+    </div>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

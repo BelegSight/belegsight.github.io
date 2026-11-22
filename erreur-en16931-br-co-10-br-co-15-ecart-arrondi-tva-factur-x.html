@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Erreur EN 16931 BR-CO-10, BR-CO-14, BR-CO-15 &amp; BR-CO-17 : Corriger les écarts d’arrondis TVA</title>
+  <meta name="description" content="Résoudre les rejets mathématiques de 0,01 € sur les totaux Factur-X 1.07, CII et UBL (BT-106, BT-109, BT-110, BT-112, BT-115 et sous-totaux de TVA BG-23)." />
+  <link rel="canonical" href="https://belegsight.github.io/erreur-en16931-br-co-10-br-co-15-ecart-arrondi-tva-factur-x.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Erreur EN 16931 BR-CO-10, BR-CO-14, BR-CO-15 &amp; BR-CO-17 : Corriger les écarts d’arrondis TVA" />
+  <meta property="og:description" content="Résoudre les rejets mathématiques de 0,01 € sur les totaux Factur-X 1.07, CII et UBL (BT-106, BT-109, BT-110, BT-112, BT-115 et sous-totaux de TVA BG-23)." />
+  <meta property="og:url" content="https://belegsight.github.io/erreur-en16931-br-co-10-br-co-15-ecart-arrondi-tva-factur-x.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Erreur EN 16931 BR-CO-10, BR-CO-14, BR-CO-15 & BR-CO-17 : Corriger les écarts d’arrondis TVA","description":"Résoudre les rejets mathématiques de 0,01 € sur les totaux Factur-X 1.07, CII et UBL (BT-106, BT-109, BT-110, BT-112, BT-115 et sous-totaux de TVA BG-23).","inLanguage":"fr","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/erreur-en16931-br-co-10-br-co-15-ecart-arrondi-tva-factur-x.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment gérer un acompte déjà versé sur une facture Factur-X ?","acceptedAnswer":{"@type":"Answer","text":"Le total TTC (BT-112 / GrandTotalAmount) doit rester le montant total de la prestation (HT + TVA). L’acompte déjà réglé est renseigné dans TotalPrepaidAmount (BT-113), ce qui réduit uniquement le net à payer DuePayableAmount (BT-115)."}},{"@type":"Question","name":"Les prix unitaires HT (BT-146) peuvent-ils comporter 4 décimales ?","acceptedAnswer":{"@type":"Answer","text":"Oui, un prix unitaire net peut comporter plus de 2 décimales, mais le montant net de la ligne (BT-131 / LineTotalAmount) doit impérativement être arrondi à 2 décimales maximum."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Accueil</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Référentiel Erreurs EN 16931 / Factur-X</a>
+        <span>›</span>
+        <span>BR-CO-10</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-CO-10</span><span class="bs-code-tag">BR-CO-13</span><span class="bs-code-tag">BR-CO-14</span><span class="bs-code-tag">BR-CO-15</span><span class="bs-code-tag">BR-CO-16</span><span class="bs-code-tag">BR-CO-17</span></div>
+      <h1>Erreur EN 16931 BR-CO-10, BR-CO-14, BR-CO-15 &amp; BR-CO-17 : Corriger les écarts d’arrondis TVA</h1>
+      <p style="font-size:17px;color:var(--muted);">La norme EN 16931 impose des contrôles arithmétiques au centime exact entre les lignes HT (BT-131), la ventilation de TVA par taux (BG-23) et le net à payer (BT-115).</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Norme / Profil</th>
+            <td>CEN EN 16931 / Factur-X 1.07 / Chorus Pro</td>
+          </tr>
+          <tr>
+            <th>Codes Règles</th>
+            <td><code>BR-CO-10, BR-CO-13, BR-CO-14, BR-CO-15, BR-CO-16, BR-CO-17</code></td>
+          </tr>
+          <tr>
+            <th>Champs Métier (BT / BG)</th>
+            <td><code>BT-106, BT-109, BT-110, BT-112, BT-115, BT-116, BT-117</code></td>
+          </tr>
+          <tr>
+            <th>XPath UBL 2.1</th>
+            <td><code>/ubl:Invoice/cac:LegalMonetaryTotal &amp; cac:TaxTotal</code></td>
+          </tr>
+          <tr>
+            <th>XPath UN/CEFACT CII (Factur-X / ZUGFeRD)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:SpecifiedTradeSettlementHeaderMonetarySummation</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Pourquoi cette erreur se produit-elle ?</h2>
+      
+      <p>Les plateformes agréées (PA / PDP) et Chorus Pro rejettent toute facture dont les sommes d'en-tête s'écartent ne serait-ce que d'<strong>un centime (0,01 €)</strong> des formules officielles EN 16931 :</p>
+      <ul>
+        <li><code>BR-CO-10</code> : <code>BT-106 (LineTotalAmount) = ∑ BT-131</code> (somme des montants nets de chaque ligne déjà arrondis à 2 décimales).</li>
+        <li><code>BR-CO-13</code> : <code>BT-109 (TaxBasisTotalAmount) = BT-106 − BT-107 (remises) + BT-108 (frais)</code>.</li>
+        <li><code>BR-CO-17</code> : Pour chaque taux de TVA dans <code>BG-23</code>, <code>BT-117 = arrondi_2_dec(BT-116 × taux / 100)</code> (calcul de la TVA <strong>par taux global</strong> et non ligne par ligne !).</li>
+        <li><code>BR-CO-14</code> : <code>BT-110 (TaxTotalAmount) = ∑ BT-117</code>.</li>
+        <li><code>BR-CO-15 &amp; BR-CO-16</code> : <code>BT-112 (GrandTotalAmount) = BT-109 + BT-110</code> et <code>BT-115 (DuePayableAmount) = BT-112 − BT-113 (acomptes) + BT-114 (arrondi)</code>.</li>
+      </ul>
+    
+
+      <h2>2. Exemple XML erroné vs conforme (UBL &amp; CII)</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Exemple CII erroné : TVA calculée ligne par ligne provoquant un écart de 0,02 € (BR-CO-17)</div>
+          <pre><code>&lt;ram:ApplicableTradeTax&gt;
+  &lt;ram:CalculatedAmount&gt;20.02&lt;/ram:CalculatedAmount&gt;
+  &lt;ram:TypeCode&gt;VAT&lt;/ram:TypeCode&gt;
+  &lt;ram:BasisAmount&gt;100.00&lt;/ram:BasisAmount&gt;
+  &lt;ram:CategoryCode&gt;S&lt;/ram:CategoryCode&gt;
+  &lt;ram:RateApplicablePercent&gt;20.00&lt;/ram:RateApplicablePercent&gt;
+&lt;/ram:ApplicableTradeTax&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Sommation monétaire CII exacte au centime (Factur-X 1.07 EN 16931)</div>
+          <pre><code>&lt;ram:ApplicableTradeTax&gt;
+  &lt;ram:CalculatedAmount&gt;20.00&lt;/ram:CalculatedAmount&gt;
+  &lt;ram:TypeCode&gt;VAT&lt;/ram:TypeCode&gt;
+  &lt;ram:BasisAmount&gt;100.00&lt;/ram:BasisAmount&gt;
+  &lt;ram:CategoryCode&gt;S&lt;/ram:CategoryCode&gt;
+  &lt;ram:RateApplicablePercent&gt;20.00&lt;/ram:RateApplicablePercent&gt;
+&lt;/ram:ApplicableTradeTax&gt;
+...
+&lt;ram:SpecifiedTradeSettlementHeaderMonetarySummation&gt;
+  &lt;ram:LineTotalAmount&gt;100.00&lt;/ram:LineTotalAmount&gt;
+  &lt;ram:TaxBasisTotalAmount&gt;100.00&lt;/ram:TaxBasisTotalAmount&gt;
+  &lt;ram:TaxTotalAmount currencyID=&quot;EUR&quot;&gt;20.00&lt;/ram:TaxTotalAmount&gt;
+  &lt;ram:GrandTotalAmount&gt;120.00&lt;/ram:GrandTotalAmount&gt;
+  &lt;ram:DuePayableAmount&gt;120.00&lt;/ram:DuePayableAmount&gt;
+&lt;/ram:SpecifiedTradeSettlementHeaderMonetarySummation&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Correction ERP, Comptabilité &amp; Jira Service Management</h2>
+      
+      <p>N'oubliez jamais l'attribut obligatoire <code>currencyID="EUR"</code> sur la balise CII <code>&lt;ram:TaxTotalAmount currencyID="EUR"&gt;</code> : son oubli est l'une des causes majeures de rejet XSD sur Factur-X.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Testez votre fichier Factur-X ou XML immédiatement (0 octet envoyé)</strong>
+          <p>Glissez votre PDF/A-3 ou votre XML dans notre validateur 100 % local navigateur, ou automatisez la validation dans Jira &amp; JSM avec BelegSight.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+      </div>
+
+      <h2>4. Questions fréquentes (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Comment gérer un acompte déjà versé sur une facture Factur-X ?</h3>
+          <p>Le total TTC (BT-112 / GrandTotalAmount) doit rester le montant total de la prestation (HT + TVA). L’acompte déjà réglé est renseigné dans TotalPrepaidAmount (BT-113), ce qui réduit uniquement le net à payer DuePayableAmount (BT-115).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Les prix unitaires HT (BT-146) peuvent-ils comporter 4 décimales ?</h3>
+          <p>Oui, un prix unitaire net peut comporter plus de 2 décimales, mais le montant net de la ligne (BT-131 / LineTotalAmount) doit impérativement être arrondi à 2 décimales maximum.</p>
+        </div>
+
+      <h2>Guides et règles associés</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">USTG-14-PROFILE</span><span class="bs-code-tag">BR-16</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-factur-x-profil-minimum-basic-en16931-lignes-bg-25.html">Factur-X 1.07 : Rejet des profils MINIMUM &amp; BASIC WL sans lignes (BG-25)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-CO-14</span><span class="bs-code-tag">BR-CO-17</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-co-14-br-co-17-umsatzsteuer-bt-110-bt-117-rundung.html">BR-CO-14 &amp; BR-CO-17: Umsatzsteuer-Rundung (BT-110 vs. BG-23)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">Factur-X 1.07</span><span class="bs-code-tag">JSM</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/factur-x-jira-service-management.html">Factur-X 1.07 dans Jira &amp; Jira Service Management — Réforme Facturation Électronique 2026/2027</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

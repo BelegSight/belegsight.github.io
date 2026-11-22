@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>DATEV EXTF Buchungsstapel (v700 / Format 13) Importfehler lösen: BU-Schlüssel &amp; SKR03/SKR04</title>
+  <meta name="description" content="Technische Referenz zum 125-spaltigen DATEV EXTF v700 Buchungsstapel: Häufige Importfehler in DATEV Rechnungswesen bei Metadaten-Zeile 1, Sachkontenlänge, Belegfeld 1 und BU-Schlüsseln 9, 8, 94." />
+  <link rel="canonical" href="https://belegsight.github.io/datev-extf-fehler-bu-schluessel-9-8-94-sachkontenlaenge-skr03-skr04.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DATEV EXTF Buchungsstapel (v700 / Format 13) Importfehler lösen: BU-Schlüssel &amp; SKR03/SKR04" />
+  <meta property="og:description" content="Technische Referenz zum 125-spaltigen DATEV EXTF v700 Buchungsstapel: Häufige Importfehler in DATEV Rechnungswesen bei Metadaten-Zeile 1, Sachkontenlänge, Belegfeld 1 und BU-Schlüsseln 9, 8, 94." />
+  <meta property="og:url" content="https://belegsight.github.io/datev-extf-fehler-bu-schluessel-9-8-94-sachkontenlaenge-skr03-skr04.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"DATEV EXTF Buchungsstapel (v700 / Format 13) Importfehler lösen: BU-Schlüssel & SKR03/SKR04","description":"Technische Referenz zum 125-spaltigen DATEV EXTF v700 Buchungsstapel: Häufige Importfehler in DATEV Rechnungswesen bei Metadaten-Zeile 1, Sachkontenlänge, Belegfeld 1 und BU-Schlüsseln 9, 8, 94.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/datev-extf-fehler-bu-schluessel-9-8-94-sachkontenlaenge-skr03-skr04.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welches Datumsformat erwartet DATEV EXTF im Feld Belegdatum (Spalte 10)?","acceptedAnswer":{"@type":"Answer","text":"Exakt vier Ziffern TTMM ohne Punkte (z. B. 1611 für den 16. November); das Wirtschaftsjahr ergibt sich aus dem Header-Zeitraum."}},{"@type":"Question","name":"Kann ich die DATEV-EXTF-Ausgabe vorab im Browser testen?","acceptedAnswer":{"@type":"Answer","text":"Ja! Klicken Sie in unserem kostenlosen Browser-Validator auf der Startseite nach Prüfung einer Belegdatei einfach auf „DATEV EXTF Vorschau“, um den exakten 125-spaltigen Datensatz lokal einzusehen."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>DATEV EXTF 700</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">DATEV EXTF 700</span><span class="bs-code-tag">Format 13</span><span class="bs-code-tag">BU 9</span><span class="bs-code-tag">BU 8</span><span class="bs-code-tag">BU 94</span><span class="bs-code-tag">SKR03</span><span class="bs-code-tag">SKR04</span></div>
+      <h1>DATEV EXTF Buchungsstapel (v700 / Format 13) Importfehler lösen: BU-Schlüssel &amp; SKR03/SKR04</h1>
+      <p style="font-size:17px;color:var(--muted);">Beim Import von Eingangsrechnungen in DATEV Rechnungswesen führen falsche Spaltenanzahl (≠ 125), Punkt- statt Kommadezimalzeichen oder unzulässige Zeichen in Belegfeld 1 zu harten Abbrüchen.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>DATEV-Format EXTF Version 700, Datenkategorie 21, Formatversion 13</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>DATEV EXTF 700, Format 13, BU 9, BU 8, BU 94, SKR03, SKR04</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>Zeile 1 (31 Metadatenfelder), Zeile 2 (125 Spaltenüberschriften), ab Zeile 3 Buchungssätze</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>Export aus geprüften EN 16931 / XRechnung / ZUGFeRD Belegen</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>Export aus geprüften EN 16931 / XRechnung / ZUGFeRD Belegen</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Selbstgebaute CSV-Skripte scheitern beim Einlesen in <strong>DATEV Kanzlei-Rechnungswesen</strong> fast immer an fünf strikten Formatregeln des offiziellen <code>EXTF</code>-Standards:</p>
+      <ol>
+        <li><strong>Metadaten-Header (Zeile 1):</strong> Muss mit <code>"EXTF";700;21;"Buchungsstapel";13;...</code> beginnen und gültige Werte für <code>Beraternummer</code> (4–7 Ziffern, ab <code>1001</code>), <code>Mandantennummer</code> (1–5 Ziffern), <code>WJ-Beginn</code> (<code>YYYYMMDD</code>) und <code>Sachkontenlänge</code> (z. B. <code>4</code>) enthalten.</li>
+        <li><strong>Umsatz &amp; Soll/Haben:</strong> Spalte 1 (<em>Umsatz</em>) ist <strong>immer vorzeichenlos positiv mit deutschem Dezimalkomma</strong> (z. B. <code>1190,00</code>, ohne Tausenderpunkt!). Gutschriften (<code>BT-3 = 381</code>) werden ausschließlich über Spalte 2 (<code>"H"</code> statt <code>"S"</code>) gesteuert.</li>
+        <li><strong>Sachkontenlänge vs. Personenkonten:</strong> Bei <code>Sachkontenlänge = 4</code> sind Sachkonten 4-stellig (z. B. <code>3400</code> SKR03 / <code>5400</code> SKR04), Kreditorenkonten hingegen <strong>5-stellig</strong> (<code>70000</code>–<code>99999</code>)!</li>
+        <li><strong>BU-Schlüssel vs. Automatikkonten:</strong> Bei nicht-automatischen Aufwandskonten steuert Spalte 9 den Vorsteuerabzug: <code>"9"</code> (19 % Vorsteuer), <code>"8"</code> (7 % Vorsteuer), <code>"94"</code> (§ 13b UStG 19 %).</li>
+        <li><strong>Belegfeld 1 (Rechnungsnummer, Spalte 11):</strong> Maximal 36 Zeichen, ausschließlich <code>A-Z</code>, <code>a-z</code>, <code>0-9</code> sowie <code>$ / _ -</code> (Leerzeichen oder Umlaute führen zu DATEV-Prüffehlern!).</li>
+      </ol>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhafte CSV-Zeile (Punkt-Dezimal, negatives Vorzeichen, Leerzeichen in Belegfeld 1)</div>
+          <pre><code>&quot;EXTF&quot;;700;21;&quot;Buchungsstapel&quot;;13;...
+Umsatz (ohne Soll/Haben-Kz);Soll/Haben-Kennzeichen;...
+-1190.00;&quot;S&quot;;&quot;EUR&quot;;;;;&quot;3400&quot;;&quot;7000&quot;;9;2026-11-16;&quot;RE 2026/1042 Ä&quot;;...</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Korrekter DATEV EXTF v700 Satz (BelegSight Advanced Generator)</div>
+          <pre><code>&quot;EXTF&quot;;700;21;&quot;Buchungsstapel&quot;;13;20261122120000000;;&quot;BS&quot;;&quot;BelegSight&quot;;&quot;&quot;;1001;1;20260101;4;20261116;20261116;&quot;Jira Eingangsrechnungen&quot;;&quot;&quot;;1;0;0;&quot;EUR&quot;;;;;&quot;&quot;;;;&quot;&quot;;&quot;&quot;;&quot;&quot;
+Umsatz (ohne Soll/Haben-Kz);Soll/Haben-Kennzeichen;WKZ Umsatz;... (125 Spalten)
+1190,00;&quot;S&quot;;&quot;EUR&quot;;;;;3400;70000;&quot;9&quot;;1611;&quot;RE2026/1042&quot;;&quot;161226&quot;;;&quot;Nordlicht GmbH [JSM-42]&quot;;...</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>Zusätzlich schützt <strong>BelegSight</strong> Ihren Steuerberater vor <strong>CSV-Formula-Injection</strong> (führende Zeichen <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> in Lieferantennamen werden neutralisiert) und spaltet gemischte Rechnungen (19 % + 7 % Bewirtung/Hotel) automatisch in getrennte Buchungszeilen auf!</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Welches Datumsformat erwartet DATEV EXTF im Feld Belegdatum (Spalte 10)?</h3>
+          <p>Exakt vier Ziffern TTMM ohne Punkte (z. B. 1611 für den 16. November); das Wirtschaftsjahr ergibt sich aus dem Header-Zeitraum.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Kann ich die DATEV-EXTF-Ausgabe vorab im Browser testen?</h3>
+          <p>Ja! Klicken Sie in unserem kostenlosen Browser-Validator auf der Startseite nach Prüfung einer Belegdatei einfach auf „DATEV EXTF Vorschau“, um den exakten 125-spaltigen Datensatz lokal einzusehen.</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">DATEV EXTF</span><span class="bs-code-tag">v700</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/datev-extf-buchungsstapel-jira-export.html">DATEV EXTF Buchungsstapel (SKR03 / SKR04) aus Jira &amp; JSM exportieren — BelegSight</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-AE-01</span><span class="bs-code-tag">BR-AE-05</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html">BR-AE-01..10: § 13b UStG Reverse Charge (Steuerkategorie AE)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">pain.001.001.09</span><span class="bs-code-tag">CtrlSum</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/sepa-pain-001-001-09-fehler-ctrlsum-endtoendid-sonderzeichen-dk.html">SEPA pain.001.001.09 XML Fehler: CtrlSum, &lt;BICFI&gt; &amp; Sonderzeichen (DK)</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
-  <title>ZUGFeRD 2.3 Hybrid-PDF vs. XML Abweichung: 19% Vorsteuerabzug (§ 15 UStG) & IBAN-Betrug schützen</title>
+  <title>ZUGFeRD 2.3 Hybrid-PDF vs. XML Abweichung: 19% Vorsteuerabzug (§ 15 UStG) &amp; IBAN-Betrug schützen</title>
   <meta name="description" content="Warum bei ZUGFeRD 2.3 und Factur-X Hybrid-Rechnungen nur der eingebettete XML-Datensatz steuerrechtlich maßgeblich ist und wie BelegSight PDF-XML-Abweichungen in Jira erkennt." />
   <link rel="canonical" href="https://belegsight.github.io/zugferd-pdf-xml-abweichung-vorsteuerabzug.html" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ZUGFeRD 2.3 Hybrid-PDF vs. XML Abweichung: 19% Vorsteuerabzug (§ 15 UStG) & IBAN-Betrug schützen" />
+  <meta property="og:title" content="ZUGFeRD 2.3 Hybrid-PDF vs. XML Abweichung: 19% Vorsteuerabzug (§ 15 UStG) &amp; IBAN-Betrug schützen" />
   <meta property="og:description" content="Warum bei ZUGFeRD 2.3 und Factur-X Hybrid-Rechnungen nur der eingebettete XML-Datensatz steuerrechtlich maßgeblich ist und wie BelegSight PDF-XML-Abweichungen in Jira erkennt." />
   <meta property="og:url" content="https://belegsight.github.io/zugferd-pdf-xml-abweichung-vorsteuerabzug.html" />
   <link rel="stylesheet" href="/styles.css" />
   
+  <script src="/search.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -23,11 +24,16 @@
         <span>BelegSight</span>
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
-        <a href="/docs.html">Documentation</a>
-        <a href="/security.html">Runs on Atlassian Security</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
         <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
         <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
-        <a href="/support.html">Support</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -57,6 +63,14 @@
           <li>Abgleich der <strong>Verkäufer-USt-IdNr. (BT-31)</strong> unter sauberem Ausschluss der eigenen Käufer-USt-IdNr.</li>
         </ul>
         <p>Bei einer kritischen Abweichung setzt BelegSight das Prüfergebnis sofort auf <code>DISCREPANCY_BLOCKED</code> und verhindert sowohl die JSM-Freigabe als auch den SEPA-/DATEV-Export.</p>
+
+        <div class="callout-cta">
+          <div>
+            <strong>Live-Demo: Manipulierte Hybrid-PDF (PDF ≠ XML IBAN) im Browser erleben</strong>
+            <p>Starten Sie mit einem Klick unser synthetisches Betrugs-Testmuster direkt im Browser (0 Byte Upload).</p>
+          </div>
+          <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&amp;sample=facturx-fraud">Betrugs-Demo starten →</a>
+        </div>
       </article>
     
     </div>
@@ -68,6 +82,8 @@
         <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
       </div>
       <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
         <a href="/docs.html">Docs</a>
         <a href="/security.html">Security &amp; Trust</a>
         <a href="/privacy.html">Privacy Policy</a>

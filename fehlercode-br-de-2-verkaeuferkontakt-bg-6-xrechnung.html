@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>XRechnung Fehler BR-DE-2, BR-DE-5, BR-DE-6, BR-DE-7: Verkäuferkontakt (BG-6) fehlt</title>
+  <meta name="description" content="Behebung der XRechnung 3.0 Pflichtfeld-Fehler BR-DE-2, BR-DE-5 (Name BT-41), BR-DE-6 (Telefon BT-42) und BR-DE-7 (E-Mail BT-43) in UBL und CII." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-de-2-verkaeuferkontakt-bg-6-xrechnung.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="XRechnung Fehler BR-DE-2, BR-DE-5, BR-DE-6, BR-DE-7: Verkäuferkontakt (BG-6) fehlt" />
+  <meta property="og:description" content="Behebung der XRechnung 3.0 Pflichtfeld-Fehler BR-DE-2, BR-DE-5 (Name BT-41), BR-DE-6 (Telefon BT-42) und BR-DE-7 (E-Mail BT-43) in UBL und CII." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-de-2-verkaeuferkontakt-bg-6-xrechnung.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"XRechnung Fehler BR-DE-2, BR-DE-5, BR-DE-6, BR-DE-7: Verkäuferkontakt (BG-6) fehlt","description":"Behebung der XRechnung 3.0 Pflichtfeld-Fehler BR-DE-2, BR-DE-5 (Name BT-41), BR-DE-6 (Telefon BT-42) und BR-DE-7 (E-Mail BT-43) in UBL und CII.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-de-2-verkaeuferkontakt-bg-6-xrechnung.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Muss in BT-41 der echte Vor- und Nachname einer natürlichen Person stehen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Laut XRechnung-Spezifikation genügt eine eindeutige Abteilungs- oder Kontaktstellenbezeichnung wie „Debitorenbuchhaltung“ oder „Rechnungswesen“, sofern Telefon (BT-42) und E-Mail (BT-43) erreichbar sind."}},{"@type":"Question","name":"Ist BG-6 auch in ZUGFeRD 2.3 (Profil EN 16931) verpflichtend?","acceptedAnswer":{"@type":"Answer","text":"Im reinen ZUGFeRD-Profil EN 16931 (COMFORT) ist BG-6 optional; nur im Profil ZUGFeRD XRechnung bzw. XRechnung 3.0 ist BG-6 zwingend vorgeschrieben."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-DE-2</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-DE-2</span><span class="bs-code-tag">BR-DE-5</span><span class="bs-code-tag">BR-DE-6</span><span class="bs-code-tag">BR-DE-7</span><span class="bs-code-tag">BG-6</span><span class="bs-code-tag">BT-41</span><span class="bs-code-tag">BT-42</span><span class="bs-code-tag">BT-43</span></div>
+      <h1>XRechnung Fehler BR-DE-2, BR-DE-5, BR-DE-6, BR-DE-7: Verkäuferkontakt (BG-6) fehlt</h1>
+      <p style="font-size:17px;color:var(--muted);">Während die EU-Grundnorm EN 16931 die Gruppe BG-6 optional lässt, macht XRechnung 3.0 Name, Telefonnummer und E-Mail-Adresse des Ansprechpartners zur Pflicht.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>KoSIT XRechnung 3.0 (BR-DE-2 / 5 / 6 / 7)</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-DE-2, BR-DE-5, BR-DE-6, BR-DE-7, BG-6, BT-41, BT-42, BT-43</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BG-6: BT-41 (Contact point), BT-42 (Telephone), BT-43 (Email)</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:SellerTradeParty/ram:DefinedTradeContact</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Einer der häufigsten Umstellungsfehler beim Wechsel von ZUGFeRD EN 16931 auf <code>XRechnung 3.0</code> ist das Fehlen der Gruppe <strong>SELLER CONTACT (<code>BG-6</code>)</strong>. In XRechnung 3.0 greifen vier gekoppelte Regeln:</p>
+      <ul>
+        <li><code>BR-DE-2</code>: Die Gruppe <code>BG-6</code> muss vorhanden sein.</li>
+        <li><code>BR-DE-5</code>: Kontaktname oder Funktionspostfach-Bezeichnung (<code>BT-41</code>, z. B. „Debitorenbuchhaltung“) muss gefüllt sein.</li>
+        <li><code>BR-DE-6</code>: Eine Telefonnummer (<code>BT-42</code>) mit mindestens drei Ziffern ist Pflicht.</li>
+        <li><code>BR-DE-7</code>: Eine gültige E-Mail-Adresse (<code>BT-43</code>) ist Pflicht.</li>
+      </ul>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhaftes XML (Telefonnummer BT-42 fehlt -&gt; BR-DE-6 / BR-DE-2)</div>
+          <pre><code>&lt;cac:Contact&gt;
+  &lt;cbc:Name&gt;Buchhaltung&lt;/cbc:Name&gt;
+  &lt;!-- FEHLER: cbc:Telephone (BT-42) fehlt! --&gt;
+  &lt;cbc:ElectronicMail&gt;rechnung@lieferant.example&lt;/cbc:ElectronicMail&gt;
+&lt;/cac:Contact&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Vollständige BG-6 Kontaktgruppe (UBL 2.1 &amp; UN/CEFACT CII)</div>
+          <pre><code>&lt;!-- UBL 2.1 --&gt;
+&lt;cac:Contact&gt;
+  &lt;cbc:Name&gt;Debitorenbuchhaltung&lt;/cbc:Name&gt;
+  &lt;cbc:Telephone&gt;+49 30 5550120&lt;/cbc:Telephone&gt;
+  &lt;cbc:ElectronicMail&gt;buchhaltung@lieferant.example&lt;/cbc:ElectronicMail&gt;
+&lt;/cac:Contact&gt;
+
+&lt;!-- UN/CEFACT CII --&gt;
+&lt;ram:DefinedTradeContact&gt;
+  &lt;ram:PersonName&gt;Debitorenbuchhaltung&lt;/ram:PersonName&gt;
+  &lt;ram:TelephoneUniversalCommunication&gt;
+    &lt;ram:CompleteNumber&gt;+49 30 5550120&lt;/ram:CompleteNumber&gt;
+  &lt;/ram:TelephoneUniversalCommunication&gt;
+  &lt;ram:EmailURIUniversalCommunication&gt;
+    &lt;ram:URIID&gt;buchhaltung@lieferant.example&lt;/ram:URIID&gt;
+  &lt;/ram:EmailURIUniversalCommunication&gt;
+&lt;/ram:DefinedTradeContact&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>Hinterlegen Sie in den Firmenstammdaten Ihres ERP-Systems keine personenbezogenen Durchwahlen einzelner Mitarbeitender, sondern ein dauerhaft erreichbares Team-Postfach (z. B. <em>Debitorenbuchhaltung</em> + Zentrale/Buchhaltungs-Rufnummer), damit Urlaubs- oder Personalwechsel keine Stammdatenpflege erzwingen.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Muss in BT-41 der echte Vor- und Nachname einer natürlichen Person stehen?</h3>
+          <p>Nein. Laut XRechnung-Spezifikation genügt eine eindeutige Abteilungs- oder Kontaktstellenbezeichnung wie „Debitorenbuchhaltung“ oder „Rechnungswesen“, sofern Telefon (BT-42) und E-Mail (BT-43) erreichbar sind.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Ist BG-6 auch in ZUGFeRD 2.3 (Profil EN 16931) verpflichtend?</h3>
+          <p>Im reinen ZUGFeRD-Profil EN 16931 (COMFORT) ist BG-6 optional; nur im Profil ZUGFeRD XRechnung bzw. XRechnung 3.0 ist BG-6 zwingend vorgeschrieben.</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-16</span><span class="bs-code-tag">VAT-ID-SELLER</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-16-ust-idnr-steuernummer-bt-31-bt-32.html">BR-DE-16: Verkäufer USt-IdNr. (BT-31) oder Steuernummer (BT-32) fehlt</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-26</span><span class="bs-code-tag">BR-DE-27</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-26-elektronische-adresse-bt-34-bt-49-eas.html">BR-DE-26 / BT-34 &amp; BT-49: Elektronische Adresse (EndpointID / EAS) fehlt</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-15</span><span class="bs-code-tag">BT-10</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html">BR-DE-15: Käuferreferenz / Leitweg-ID (BT-10) fehlt</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

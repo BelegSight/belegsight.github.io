@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>EN 16931 Fehler BR-CO-10 beheben: Summe der Rechnungspositionen (BT-131) ≠ BT-106</title>
+  <meta name="description" content="Warum Fließkomma-Rundungen in ERP-Systemen den EN 16931 Fehler BR-CO-10 (LineExtensionAmount BT-106 weicht von der Summe aller BT-131 ab) auslösen und wie Sie ihn centgenau lösen." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EN 16931 Fehler BR-CO-10 beheben: Summe der Rechnungspositionen (BT-131) ≠ BT-106" />
+  <meta property="og:description" content="Warum Fließkomma-Rundungen in ERP-Systemen den EN 16931 Fehler BR-CO-10 (LineExtensionAmount BT-106 weicht von der Summe aller BT-131 ab) auslösen und wie Sie ihn centgenau lösen." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"EN 16931 Fehler BR-CO-10 beheben: Summe der Rechnungspositionen (BT-131) ≠ BT-106","description":"Warum Fließkomma-Rundungen in ERP-Systemen den EN 16931 Fehler BR-CO-10 (LineExtensionAmount BT-106 weicht von der Summe aller BT-131 ab) auslösen und wie Sie ihn centgenau lösen.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dürfen Nettoeinzelpreise (BT-146) mehr als 2 Nachkommastellen haben?","acceptedAnswer":{"@type":"Answer","text":"Ja! EN 16931 erlaubt bei Einzelpreisen (BT-146) und Mengen (BT-129) beliebig viele Nachkommastellen (z. B. Energiepreise 0.2845 EUR/kWh). Nur der resultierende Positionsnettobetrag BT-131 und alle Kopfsummen müssen exakt maximal 2 Nachkommastellen besitzen."}},{"@type":"Question","name":"Wo werden Rabatte auf Gesamtrechnungsebene abgezogen — in BT-106 oder BT-109?","acceptedAnswer":{"@type":"Answer","text":"Dokumentenweite Rabatte (BG-20 / BT-107) werden NICHT in BT-106 abgezogen, sondern erst beim Übergang auf BT-109 (gemäß Regel BR-CO-13)."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-CO-10</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-CO-10</span><span class="bs-code-tag">BR-LINE-CALC</span><span class="bs-code-tag">BT-106</span><span class="bs-code-tag">BT-131</span></div>
+      <h1>EN 16931 Fehler BR-CO-10 beheben: Summe der Rechnungspositionen (BT-131) ≠ BT-106</h1>
+      <p style="font-size:17px;color:var(--muted);">BR-CO-10 fordert centgenau: BT-106 (Summe der Positionsnettobeträge) muss exakt der Summe aller einzelnen Positionsnettobeträge (BT-131) entsprechen (0,00 EUR Toleranz).</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>CEN EN 16931 (BR-CO-10)</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-CO-10, BR-LINE-CALC, BT-106, BT-131</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-106 (Sum of Invoice line net amount), BT-131 (Invoice line net amount)</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cac:LegalMonetaryTotal/cbc:LineExtensionAmount</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:LineTotalAmount</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Die europäische Norm <strong>EN 16931</strong> erlaubt bei Summenregeln im Kopfbereich <strong>keinerlei Rundungstoleranz</strong>. Die Formel für <code>BR-CO-10</code> lautet strikt:</p>
+      <pre><code>BT-106 = ∑ BT-131 (gerundet auf exakt 2 Nachkommastellen pro Position)</code></pre>
+      <p>Der Fehler tritt typischerweise auf, wenn ein Shop- oder ERP-System intern mit 4 Nachkommastellen rechnet (z. B. 3 Positionen à <code>10,004 EUR</code>): Auf Positionsebene wird jeweils auf <code>10,00 EUR</code> gerundet (Summe der gerundeten Positionen = <code>30,00 EUR</code>), während für <code>BT-106</code> die ungerundete Summe <code>30,012 EUR</code> auf <code>30,01 EUR</code> gerundet ausgegeben wird — 1 Cent Differenz, sofortiger Abbruch mit <code>BR-CO-10</code>!</p>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhaft: 1 Cent Abweichung zwischen Positionssumme (30.00) und BT-106 (30.01)</div>
+          <pre><code>&lt;!-- Position 1: 10.00 + Position 2: 10.00 + Position 3: 10.00 = 30.00 --&gt;
+&lt;cac:LegalMonetaryTotal&gt;
+  &lt;cbc:LineExtensionAmount currencyID=&quot;EUR&quot;&gt;30.01&lt;/cbc:LineExtensionAmount&gt;
+  &lt;cbc:TaxExclusiveAmount currencyID=&quot;EUR&quot;&gt;30.01&lt;/cbc:TaxExclusiveAmount&gt;
+  ...
+&lt;/cac:LegalMonetaryTotal&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Korrekt: BT-106 wird exakt aus den bereits auf 2 Dezimalstellen gerundeten BT-131 summiert</div>
+          <pre><code>&lt;!-- Einzelpreis BT-146 darf 4+ Nachkommastellen haben, aber BT-131 hat exakt 2 Dezimalstellen --&gt;
+&lt;cac:InvoiceLine&gt;
+  &lt;cbc:ID&gt;1&lt;/cbc:ID&gt;
+  &lt;cbc:InvoicedQuantity unitCode=&quot;C62&quot;&gt;3&lt;/cbc:InvoicedQuantity&gt;
+  &lt;cbc:LineExtensionAmount currencyID=&quot;EUR&quot;&gt;30.01&lt;/cbc:LineExtensionAmount&gt;
+  ...
+  &lt;cac:Price&gt;
+    &lt;cbc:PriceAmount currencyID=&quot;EUR&quot;&gt;10.0033&lt;/cbc:PriceAmount&gt;
+  &lt;/cac:Price&gt;
+&lt;/cac:InvoiceLine&gt;
+...
+&lt;cac:LegalMonetaryTotal&gt;
+  &lt;cbc:LineExtensionAmount currencyID=&quot;EUR&quot;&gt;30.01&lt;/cbc:LineExtensionAmount&gt;
+&lt;/cac:LegalMonetaryTotal&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p><strong>Goldene Implementierungsregel für Entwickler:</strong> Berechnen Sie zuerst für jede Zeile <code>BT-131 = round2(Menge × Nettoeinzelpreis − Positionsrabatt + Positionszuschlag)</code> in ganzzahligen Cent (<code>BigInt</code>) und addieren Sie anschließend ausschließlich diese gerundeten 2-Dezimal-Werte für <code>BT-106</code>.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Dürfen Nettoeinzelpreise (BT-146) mehr als 2 Nachkommastellen haben?</h3>
+          <p>Ja! EN 16931 erlaubt bei Einzelpreisen (BT-146) und Mengen (BT-129) beliebig viele Nachkommastellen (z. B. Energiepreise 0.2845 EUR/kWh). Nur der resultierende Positionsnettobetrag BT-131 und alle Kopfsummen müssen exakt maximal 2 Nachkommastellen besitzen.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Wo werden Rabatte auf Gesamtrechnungsebene abgezogen — in BT-106 oder BT-109?</h3>
+          <p>Dokumentenweite Rabatte (BG-20 / BT-107) werden NICHT in BT-106 abgezogen, sondern erst beim Übergang auf BT-109 (gemäß Regel BR-CO-13).</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-CO-13</span><span class="bs-code-tag">BT-109</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-co-13-gesamtnettobetrag-bt-109-nachlaesse-zuschlaege.html">BR-CO-13: Gesamtnettobetrag BT-109 ≠ BT-106 − BT-107 + BT-108</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-CO-14</span><span class="bs-code-tag">BR-CO-17</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-co-14-br-co-17-umsatzsteuer-bt-110-bt-117-rundung.html">BR-CO-14 &amp; BR-CO-17: Umsatzsteuer-Rundung (BT-110 vs. BG-23)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-CO-15</span><span class="bs-code-tag">BR-CO-16</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-co-15-br-co-16-bruttobetrag-zahlbetrag-bt-112-bt-115.html">BR-CO-15 &amp; BR-CO-16: Bruttobetrag (BT-112) &amp; Zahlbetrag (BT-115) falsch</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

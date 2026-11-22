@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>XRechnung 3.0 &amp; ZUGFeRD 2.3 CustomizationID (BT-24): Fehler BR-DE-21 &amp; BR-01 lösen</title>
+  <meta name="description" content="Exakte URN-Strings für BT-24 (Specification identifier / CustomizationID) in XRechnung 3.0, ZUGFeRD 2.3 (EN 16931, EXTENDED, BASIC), Factur-X 1.07 und Peppol BIS 3.0." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-de-21-customization-id-bt-24-xrechnung-3-0.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="XRechnung 3.0 &amp; ZUGFeRD 2.3 CustomizationID (BT-24): Fehler BR-DE-21 &amp; BR-01 lösen" />
+  <meta property="og:description" content="Exakte URN-Strings für BT-24 (Specification identifier / CustomizationID) in XRechnung 3.0, ZUGFeRD 2.3 (EN 16931, EXTENDED, BASIC), Factur-X 1.07 und Peppol BIS 3.0." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-de-21-customization-id-bt-24-xrechnung-3-0.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"XRechnung 3.0 & ZUGFeRD 2.3 CustomizationID (BT-24): Fehler BR-DE-21 & BR-01 lösen","description":"Exakte URN-Strings für BT-24 (Specification identifier / CustomizationID) in XRechnung 3.0, ZUGFeRD 2.3 (EN 16931, EXTENDED, BASIC), Factur-X 1.07 und Peppol BIS 3.0.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-de-21-customization-id-bt-24-xrechnung-3-0.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Warum hat sich die URN von urn:xoev-de auf urn:xeinkauf.de geändert?","acceptedAnswer":{"@type":"Answer","text":"Mit Einführung von XRechnung 3.0 durch die KoSIT wurde der Namensraum vereinheitlicht und auf urn:xeinkauf.de:kosit:xrechnung_3.0 umgestellt, um die volle Peppol-BIS-3.0-Kompatibilität herzustellen."}},{"@type":"Question","name":"Welche URN nutzt ZUGFeRD 2.3 im gesetzlich empfohlenen Profil EN 16931?","acceptedAnswer":{"@type":"Answer","text":"Im Profil EN 16931 (ehemals COMFORT) lautet ram:ID schlicht urn:cen.eu:en16931:2017 und erfüllt damit alle Pflichtangaben nach § 14 UStG."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-DE-21</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-DE-21</span><span class="bs-code-tag">BR-01</span><span class="bs-code-tag">BT-24</span><span class="bs-code-tag">CustomizationID</span></div>
+      <h1>XRechnung 3.0 &amp; ZUGFeRD 2.3 CustomizationID (BT-24): Fehler BR-DE-21 &amp; BR-01 lösen</h1>
+      <p style="font-size:17px;color:var(--muted);">Veraltete XRechnung-2.2/2.3-Kennungen oder Tippfehler in der URN von BT-24 führen zur sofortigen Ablehnung durch aktuelle KoSIT-Schematron-Prüfregeln (BR-DE-21 / BR-01).</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>EN 16931 (BR-01) / KoSIT XRechnung 3.0 (BR-DE-21)</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-DE-21, BR-01, BT-24, CustomizationID</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-24 (Specification identifier)</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cbc:CustomizationID</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/rsm:ExchangedDocumentContext/ram:GuidelineSpecifiedDocumentContextParameter/ram:ID</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Das Pflichtfeld <code>BT-24</code> teilt jedem Validator mit, welchem Standard und welchem nationalen CIUS-Profil das XML folgt. Fehlt das Element komplett, greift <code>BR-01</code>. Enthält es noch eine abgekündigte Kennung wie <code>xrechnung_2.2</code> oder <code>xrechnung_2.3</code>, meldet ein aktuelles XRechnung-3.0-Prüfportal den Fehler <code>BR-DE-21</code>.</p>
+      <p><strong>Verbindliche URNs für 2026 / 2027:</strong></p>
+      <ul>
+        <li><strong>XRechnung 3.0 (Standard):</strong> <code>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</code></li>
+        <li><strong>XRechnung 3.0 Extension (z. B. Sub-InvoiceLines):</strong> <code>urn:cen.eu:en16931:2017#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0</code></li>
+        <li><strong>ZUGFeRD 2.3 / Factur-X 1.07 (Profil EN 16931 / COMFORT):</strong> <code>urn:cen.eu:en16931:2017</code></li>
+        <li><strong>Peppol BIS Billing 3.0:</strong> <code>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</code></li>
+      </ul>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Abgekündigte XRechnung-2.2-Kennung (wird von aktuellen Portalen abgelehnt)</div>
+          <pre><code>&lt;cbc:CustomizationID&gt;urn:cen.eu:en16931:2017#compliant#urn:xoev-de:kosit:standard:xrechnung_2.2&lt;/cbc:CustomizationID&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Aktuelle XRechnung 3.0 Kennung inkl. ProfileID (BT-23)</div>
+          <pre><code>&lt;cbc:CustomizationID&gt;urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0&lt;/cbc:CustomizationID&gt;
+&lt;cbc:ProfileID&gt;urn:fdc:peppol.eu:2017:poacc:billing:01:1.0&lt;/cbc:ProfileID&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>Beachten Sie beim Update auf XRechnung 3.0 nicht nur die Domain-Änderung von <code>urn:xoev-de:kosit:standard:xrechnung_...</code> auf <strong><code>urn:xeinkauf.de:kosit:xrechnung_3.0</code></strong>, sondern auch das neue Pflichtfeld <strong>Elektronische Adresse (<code>BT-34</code> / <code>BT-49</code>, Regel <code>BR-DE-26</code>)</strong>!</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Warum hat sich die URN von urn:xoev-de auf urn:xeinkauf.de geändert?</h3>
+          <p>Mit Einführung von XRechnung 3.0 durch die KoSIT wurde der Namensraum vereinheitlicht und auf urn:xeinkauf.de:kosit:xrechnung_3.0 umgestellt, um die volle Peppol-BIS-3.0-Kompatibilität herzustellen.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Welche URN nutzt ZUGFeRD 2.3 im gesetzlich empfohlenen Profil EN 16931?</h3>
+          <p>Im Profil EN 16931 (ehemals COMFORT) lautet ram:ID schlicht urn:cen.eu:en16931:2017 und erfüllt damit alle Pflichtangaben nach § 14 UStG.</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-26</span><span class="bs-code-tag">BR-DE-27</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-26-elektronische-adresse-bt-34-bt-49-eas.html">BR-DE-26 / BT-34 &amp; BT-49: Elektronische Adresse (EndpointID / EAS) fehlt</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">USTG-14-PROFILE</span><span class="bs-code-tag">BR-16</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/zugferd-2-3-minimum-basic-wl-fehler-br-16-vorsteuerabzug-ustg-14.html">ZUGFeRD 2.3 MINIMUM / BASIC WL: Keine gültige E-Rechnung nach § 14 UStG</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">XRechnung 3.0</span><span class="bs-code-tag">§ 14 UStG</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 in Jira &amp; Jira Service Management prüfen und freigeben (§ 14 UStG 2027)</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

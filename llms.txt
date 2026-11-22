@@ -1,9 +1,11 @@
-# BelegSight — Zero-Egress European E-Invoice Suite for Jira & Jira Service Management
+# BelegSight — Zero-Egress European E-Invoice Suite for Jira & Jira Service Management + Local Browser Validator
 
-> BelegSight is a 100% "Runs on Atlassian" (zero external network egress) Atlassian Forge app for Jira Cloud and Jira Service Management (JSM). It parses and validates inbound EN 16931 electronic invoices (German XRechnung 3.0 UBL/CII, ZUGFeRD 2.3 hybrid PDF/A-3, French Factur-X 1.07, and Peppol BIS Billing 3.0), detects PDF-vs-XML IBAN spoofing and 19% Vorsteuerabzug (§ 15 UStG) discrepancies, populates Jira Custom Fields for JSM Approvals, and exports approved invoices to DATEV EXTF (Buchungsstapel v700 CSV) and SEPA Credit Transfer (ISO 20022 pain.001.001.09 XML).
+> BelegSight is a 100% "Runs on Atlassian" (zero external network egress) Atlassian Forge app for Jira Cloud and Jira Service Management (JSM). It parses and validates inbound EN 16931 electronic invoices (German XRechnung 3.0 UBL/CII, ZUGFeRD 2.3 hybrid PDF/A-3, French Factur-X 1.07, and Peppol BIS Billing 3.0), detects PDF-vs-XML IBAN spoofing and 19% Vorsteuerabzug (§ 15 UStG) discrepancies, populates Jira Custom Fields for JSM Approvals, and exports approved invoices to DATEV EXTF (Buchungsstapel v700 CSV) and SEPA Credit Transfer (ISO 20022 pain.001.001.09 XML). BelegSight also provides a free, zero-upload 100% client-side browser validator and 32 German/French EN 16931 error-code reference guides.
 
-## Official Links
-- Homepage: https://belegsight.github.io/
+## Official Links & Interactive Tools
+- Homepage & Embedded Live Validator: https://belegsight.github.io/
+- Standalone Zero-Upload Browser Validator (DE/EN/FR): https://belegsight.github.io/xrechnung-zugferd-factur-x-validator.html
+- EN 16931 / XRechnung / Factur-X Error-Code Hub: https://belegsight.github.io/en16931-xrechnung-factur-x-fehlercodes.html
 - Documentation & Admin Setup: https://belegsight.github.io/docs.html
 - Security & Zero-Egress Architecture: https://belegsight.github.io/security.html
 - Privacy Policy (GDPR / GoBD): https://belegsight.github.io/privacy.html
@@ -11,9 +13,45 @@
 - Support & SLA: https://belegsight.github.io/support.html
 - Contact: belegsight@gmail.com
 
-## Statutory & Technical Guides
+## Jira & JSM Statutory Workflow Guides
 - XRechnung 3.0 Approval in Jira & JSM (DE): https://belegsight.github.io/xrechnung-jira-freigabe.html
 - ZUGFeRD 2.3 PDF-vs-XML Discrepancy & 19% Vorsteuerabzug Guard (DE): https://belegsight.github.io/zugferd-pdf-xml-abweichung-vorsteuerabzug.html
 - Factur-X 1.07 & French 2026/2027 E-Invoicing in JSM (FR): https://belegsight.github.io/factur-x-jira-service-management.html
 - DATEV EXTF Buchungsstapel SKR03/SKR04 Export from Jira (DE): https://belegsight.github.io/datev-extf-buchungsstapel-jira-export.html
 - SEPA pain.001.001.09 Batch Payment XML from Jira (DE): https://belegsight.github.io/sepa-pain-001-jira-zahlungsverkehr.html
+
+## German (DE) XRechnung 3.0, EN 16931, ZUGFeRD 2.3, DATEV & SEPA Error-Code Guides
+- [BR-DE-15 / BT-10] BR-DE-15: Käuferreferenz / Leitweg-ID (BT-10) fehlt: https://belegsight.github.io/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html
+- [BR-DE-LEITWEG-CHECKSUM / BT-10] Leitweg-ID Prüfziffer (ISO 7064 MOD 97-10) ungültig: https://belegsight.github.io/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html
+- [BR-DE-1 / BT-20] BR-DE-1: Zahlungsbedingungen (BT-20) oder Fälligkeitsdatum (BT-9) fehlt: https://belegsight.github.io/fehlercode-br-de-1-zahlungsbedingungen-bt-20-bt-9.html
+- [BR-DE-2 / BR-DE-5] BR-DE-2 / BR-DE-5..7: Verkäuferkontakt (BG-6) unvollständig: https://belegsight.github.io/fehlercode-br-de-2-verkaeuferkontakt-bg-6-xrechnung.html
+- [BR-DE-16 / VAT-ID-SELLER] BR-DE-16: Verkäufer USt-IdNr. (BT-31) oder Steuernummer (BT-32) fehlt: https://belegsight.github.io/fehlercode-br-de-16-ust-idnr-steuernummer-bt-31-bt-32.html
+- [BR-DE-17 / BT-3] BR-DE-17: Nicht zulässiger InvoiceTypeCode (BT-3) in XRechnung: https://belegsight.github.io/fehlercode-br-de-17-rechnungsart-bt-3-typecode-380-381-384-875.html
+- [BR-DE-21 / BR-01] BR-DE-21 / BR-01: Falsche oder veraltete CustomizationID (BT-24): https://belegsight.github.io/fehlercode-br-de-21-customization-id-bt-24-xrechnung-3-0.html
+- [BR-DE-23 / IBAN-MOD97] BR-DE-23 & IBAN-MOD97: SEPA-Überweisung (BT-81=58) & IBAN (BT-84) Fehler: https://belegsight.github.io/fehlercode-br-de-23-zahlungsart-bt-81-iban-bt-84-sepa.html
+- [BR-DE-26 / BR-DE-27] BR-DE-26 / BT-34 & BT-49: Elektronische Adresse (EndpointID / EAS) fehlt: https://belegsight.github.io/fehlercode-br-de-26-elektronische-adresse-bt-34-bt-49-eas.html
+- [BR-CO-10 / BR-LINE-CALC] BR-CO-10: Summe der Positionsnettobeträge ≠ BT-106: https://belegsight.github.io/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html
+- [BR-CO-13 / BT-109] BR-CO-13: Gesamtnettobetrag BT-109 ≠ BT-106 − BT-107 + BT-108: https://belegsight.github.io/fehlercode-br-co-13-gesamtnettobetrag-bt-109-nachlaesse-zuschlaege.html
+- [BR-CO-14 / BR-CO-17] BR-CO-14 & BR-CO-17: Umsatzsteuer-Rundung (BT-110 vs. BG-23): https://belegsight.github.io/fehlercode-br-co-14-br-co-17-umsatzsteuer-bt-110-bt-117-rundung.html
+- [BR-CO-15 / BR-CO-16] BR-CO-15 & BR-CO-16: Bruttobetrag (BT-112) & Zahlbetrag (BT-115) falsch: https://belegsight.github.io/fehlercode-br-co-15-br-co-16-bruttobetrag-zahlbetrag-bt-112-bt-115.html
+- [BR-AE-01 / BR-AE-05] BR-AE-01..10: § 13b UStG Reverse Charge (Steuerkategorie AE): https://belegsight.github.io/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html
+- [BR-IC-01 / BR-IC-02] BR-IC-01..12: Innergemeinschaftliche Lieferung (Steuerkategorie K): https://belegsight.github.io/fehlercode-br-ic-innergemeinschaftliche-lieferung-steuerkategorie-k.html
+- [USTG-14-PROFILE / BR-16] ZUGFeRD 2.3 MINIMUM / BASIC WL: Keine gültige E-Rechnung nach § 14 UStG: https://belegsight.github.io/zugferd-2-3-minimum-basic-wl-fehler-br-16-vorsteuerabzug-ustg-14.html
+- [DATEV EXTF 700 / Format 13] DATEV EXTF Buchungsstapel Fehler: Header, BU-Schlüssel & Sachkontenlänge: https://belegsight.github.io/datev-extf-fehler-bu-schluessel-9-8-94-sachkontenlaenge-skr03-skr04.html
+- [pain.001.001.09 / CtrlSum] SEPA pain.001.001.09 XML Fehler: CtrlSum, <BICFI> & Sonderzeichen (DK): https://belegsight.github.io/sepa-pain-001-001-09-fehler-ctrlsum-endtoendid-sonderzeichen-dk.html
+- [BR-02 / BR-03] BR-02 & BR-03: Rechnungsnummer (BT-1) oder Datum (BT-2 / Format 102) ungültig: https://belegsight.github.io/fehlercode-br-02-br-03-rechnungsnummer-bt-1-rechnungsdatum-bt-2.html
+- [BR-05 / BR-06] BR-05..BR-11: Währungscode (BT-5), Firmenname & ISO-Ländercodes (BT-40 / BT-55): https://belegsight.github.io/fehlercode-br-05-br-06-br-07-br-09-br-11-stammdaten-laendercode-waehrung.html
+- [XML_XXE_BLOCKED / XML_MALFORMED] XML-Sicherheit & Encoding: DOCTYPE / XXE-Blockade & UTF-16 BOM in E-Rechnungen: https://belegsight.github.io/xml-sicherheit-xxe-doctype-entity-bom-fehler-xrechnung-zugferd.html
+- [BR-23 / BT-130] BT-130 unitCode Fehler: UN/ECE Rec 20 Mengeneinheiten (C62 statt „Stk“): https://belegsight.github.io/fehlercode-untdid-4461-unitcode-mengeneinheiten-c62-hur-xpp-xrechnung.html
+
+## French (FR) Factur-X 1.07, XP Z12-012, Chorus Pro, Peppol BIS 3.0 & SEPA Error-Code Guides
+- [USTG-14-PROFILE / BR-16] Factur-X 1.07 : Rejet des profils MINIMUM & BASIC WL sans lignes (BG-25): https://belegsight.github.io/erreur-factur-x-profil-minimum-basic-en16931-lignes-bg-25.html
+- [BR-CO-10 / BR-CO-13] BR-CO-10 à BR-CO-17 : Rejets d’arrondis HT, TVA et TTC en Factur-X / UBL: https://belegsight.github.io/erreur-en16931-br-co-10-br-co-15-ecart-arrondi-tva-factur-x.html
+- [PDF_CORRUPT / factur-x.xml] Erreur PDF/A-3 Factur-X : Pièce jointe factur-x.xml introuvable ou illisible: https://belegsight.github.io/erreur-factur-x-pdf-a3-piece-jointe-factur-x-xml-xmp.html
+- [BR-FR-04 / BR-FR-10] SIREN / SIRET (BT-30 / 0002) & N° TVA Intracommunautaire (BT-31) en Factur-X: https://belegsight.github.io/erreur-factur-x-siret-siren-tva-intracommunautaire-bt-29-bt-30-bt-31.html
+- [IBAN-MOD97 / IBAN_MISMATCH] Fraude au faux fournisseur (FOVI) & Écart IBAN PDF ≠ XML en Factur-X: https://belegsight.github.io/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html
+- [BR-AE-01 / BR-IC-01] Autoliquidation de TVA (AE) & Livraison intracommunautaire (K) en Factur-X: https://belegsight.github.io/erreur-factur-x-autoliquidation-tva-ae-intracommunautaire-k.html
+- [Chorus Pro / BT-10] Chorus Pro & Factur-X : Code Service (BT-10) et Engagement Juridique (BT-13): https://belegsight.github.io/erreur-chorus-pro-factur-x-engagement-ej-code-service-bt-10-bt-13.html
+- [PEPPOL-EN16931-R001 / PEPPOL-EN16931-R010] Peppol BIS Billing 3.0 : Erreurs R001 (BT-23) & R010/R020 (EndpointID France / Belgique): https://belegsight.github.io/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html
+- [pain.001.001.09 / CFONB] Virement SEPA pain.001.001.09 rejeté : Accents français, <BICFI> & CtrlSum: https://belegsight.github.io/erreur-sepa-pain-001-001-09-virement-xml-accents-iban-bicfi.html
+- [BT-3 / 380] Factur-X Codes Types (BT-3) : Avoir (381), Facture d’acompte (386) & Référence (BT-25): https://belegsight.github.io/erreur-factur-x-avoir-bt-3-381-facture-rectificative-384-acompte-386.html

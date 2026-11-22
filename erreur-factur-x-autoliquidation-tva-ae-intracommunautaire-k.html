@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Erreur TVA Factur-X : Coder l’Autoliquidation (Catégorie AE) et l’Intracommunautaire (Catégorie K)</title>
+  <meta name="description" content="Éviter le rejet BR-S-05 sur les factures à 0 % de TVA : règles EN 16931 pour l’autoliquidation (AE, art. 283 CGI), les livraisons intracommunautaires (K) et la franchise en base (E)." />
+  <link rel="canonical" href="https://belegsight.github.io/erreur-factur-x-autoliquidation-tva-ae-intracommunautaire-k.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Erreur TVA Factur-X : Coder l’Autoliquidation (Catégorie AE) et l’Intracommunautaire (Catégorie K)" />
+  <meta property="og:description" content="Éviter le rejet BR-S-05 sur les factures à 0 % de TVA : règles EN 16931 pour l’autoliquidation (AE, art. 283 CGI), les livraisons intracommunautaires (K) et la franchise en base (E)." />
+  <meta property="og:url" content="https://belegsight.github.io/erreur-factur-x-autoliquidation-tva-ae-intracommunautaire-k.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Erreur TVA Factur-X : Coder l’Autoliquidation (Catégorie AE) et l’Intracommunautaire (Catégorie K)","description":"Éviter le rejet BR-S-05 sur les factures à 0 % de TVA : règles EN 16931 pour l’autoliquidation (AE, art. 283 CGI), les livraisons intracommunautaires (K) et la franchise en base (E).","inLanguage":"fr","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/erreur-factur-x-autoliquidation-tva-ae-intracommunautaire-k.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quel code VATEX utiliser pour une micro-entreprise en franchise de TVA (art. 293 B CGI) ?","acceptedAnswer":{"@type":"Answer","text":"La liste CEF VATEX prévoit le code dédié VATEX-FR-FRANCHISE associé à la catégorie E (Exempt from tax) et à la mention textuelle « TVA non applicable, art. 293 B du CGI » dans BT-120."}},{"@type":"Question","name":"Peut-on mélanger des lignes à 20 % (S) et des débours hors champ (O) ?","acceptedAnswer":{"@type":"Answer","text":"Non selon BR-O-02 : la catégorie O (Not subject to VAT) ne peut pas être combinée sur une même facture EN 16931 avec des catégories soumises à TVA comme S."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Accueil</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Référentiel Erreurs EN 16931 / Factur-X</a>
+        <span>›</span>
+        <span>BR-AE-01</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-AE-01</span><span class="bs-code-tag">BR-IC-01</span><span class="bs-code-tag">Catégorie AE</span><span class="bs-code-tag">Catégorie K</span><span class="bs-code-tag">Autoliquidation TVA</span></div>
+      <h1>Erreur TVA Factur-X : Coder l’Autoliquidation (Catégorie AE) et l’Intracommunautaire (Catégorie K)</h1>
+      <p style="font-size:17px;color:var(--muted);">Utiliser le code de catégorie S (taux standard) avec un taux de 0 % déclenche immédiatement une erreur bloquante EN 16931 : chaque exonération possède son propre code (AE, K, G, E, Z).</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Norme / Profil</th>
+            <td>CEN EN 16931 (BR-AE / BR-IC / BR-E / BR-G) &amp; CGI France</td>
+          </tr>
+          <tr>
+            <th>Codes Règles</th>
+            <td><code>BR-AE-01, BR-IC-01, Catégorie AE, Catégorie K, Autoliquidation TVA</code></td>
+          </tr>
+          <tr>
+            <th>Champs Métier (BT / BG)</th>
+            <td><code>BT-118 / BT-151 (Code catégorie TVA), BT-120 (Motif d’exonération), BT-121 (Code VATEX)</code></td>
+          </tr>
+          <tr>
+            <th>XPath UBL 2.1</th>
+            <td><code>/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory</code></td>
+          </tr>
+          <tr>
+            <th>XPath UN/CEFACT CII (Factur-X / ZUGFeRD)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:ApplicableTradeTax</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Pourquoi cette erreur se produit-elle ?</h2>
+      
+      <p>Dès qu'une facture est émise hors taxes (sous-traitance BTP, achat de prestations B2B dans l'UE, export hors UE ou micro-entreprise), le choix du <strong>code catégorie de TVA (<code>BT-118</code> dans l'en-tête et <code>BT-151</code> sur chaque ligne)</strong> est strictement contrôlé :</p>
+      <ul>
+        <li><strong><code>AE</code> (Autoliquidation / <em>Reverse Charge</em>) :</strong> Sous-traitance BTP (art. 283-2 nonies du CGI) ou services B2B preneur assujetti dans un autre État membre (directive 2006/112/CE art. 196). Taux = <code>0.00</code>, code <code>VATEX-EU-AE</code>, N° TVA vendeur (<code>BT-31</code>) et acheteur (<code>BT-48</code>) obligatoires.</li>
+        <li><strong><code>K</code> (Livraison intracommunautaire exonérée) :</strong> Livraison de biens dans l'EEE (art. 262 ter I du CGI), code <code>VATEX-EU-IC</code>, N° TVA intracommunautaire des deux parties + date de livraison (<code>BT-72</code>) obligatoires.</li>
+        <li><strong><code>G</code> (Exportation hors UE) :</strong> Code <code>VATEX-EU-G</code> (art. 262 I du CGI).</li>
+        <li><strong><code>E</code> (Exonération nationale / Franchise en base) :</strong> Ex. <em>« TVA non applicable, art. 293 B du CGI »</em> (code <code>VATEX-FR-FRANCHISE</code>).</li>
+      </ul>
+    
+
+      <h2>2. Exemple XML erroné vs conforme (UBL &amp; CII)</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Erreur classique : Taux 0.00 % associé à la catégorie S (taux normal)</div>
+          <pre><code>&lt;ram:ApplicableTradeTax&gt;
+  &lt;ram:CalculatedAmount&gt;0.00&lt;/ram:CalculatedAmount&gt;
+  &lt;ram:TypeCode&gt;VAT&lt;/ram:TypeCode&gt;
+  &lt;ram:BasisAmount&gt;1500.00&lt;/ram:BasisAmount&gt;
+  &lt;!-- ERREUR BR-S-05 : CategoryCode S interdit un taux à 0 % ! --&gt;
+  &lt;ram:CategoryCode&gt;S&lt;/ram:CategoryCode&gt;
+  &lt;ram:RateApplicablePercent&gt;0.00&lt;/ram:RateApplicablePercent&gt;
+&lt;/ram:ApplicableTradeTax&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Ventilation CII conforme pour une autoliquidation de TVA (Catégorie AE)</div>
+          <pre><code>&lt;ram:ApplicableTradeTax&gt;
+  &lt;ram:CalculatedAmount&gt;0.00&lt;/ram:CalculatedAmount&gt;
+  &lt;ram:TypeCode&gt;VAT&lt;/ram:TypeCode&gt;
+  &lt;ram:ExemptionReason&gt;Autoliquidation de la TVA - Article 283 du CGI&lt;/ram:ExemptionReason&gt;
+  &lt;ram:BasisAmount&gt;1500.00&lt;/ram:BasisAmount&gt;
+  &lt;ram:CategoryCode&gt;AE&lt;/ram:CategoryCode&gt;
+  &lt;ram:ExemptionReasonCode&gt;VATEX-EU-AE&lt;/ram:ExemptionReasonCode&gt;
+  &lt;ram:RateApplicablePercent&gt;0.00&lt;/ram:RateApplicablePercent&gt;
+&lt;/ram:ApplicableTradeTax&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Correction ERP, Comptabilité &amp; Jira Service Management</h2>
+      
+      <p>Veillez à ce que le <code>CategoryCode</code> de chaque ligne de facture (<code>ram:SpecifiedLineTradeSettlement/ram:ApplicableTradeTax/ram:CategoryCode</code>) soit rigoureusement identique au code utilisé dans le récapitulatif d'en-tête <code>BG-23</code>.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Testez votre fichier Factur-X ou XML immédiatement (0 octet envoyé)</strong>
+          <p>Glissez votre PDF/A-3 ou votre XML dans notre validateur 100 % local navigateur, ou automatisez la validation dans Jira &amp; JSM avec BelegSight.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+      </div>
+
+      <h2>4. Questions fréquentes (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Quel code VATEX utiliser pour une micro-entreprise en franchise de TVA (art. 293 B CGI) ?</h3>
+          <p>La liste CEF VATEX prévoit le code dédié VATEX-FR-FRANCHISE associé à la catégorie E (Exempt from tax) et à la mention textuelle « TVA non applicable, art. 293 B du CGI » dans BT-120.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Peut-on mélanger des lignes à 20 % (S) et des débours hors champ (O) ?</h3>
+          <p>Non selon BR-O-02 : la catégorie O (Not subject to VAT) ne peut pas être combinée sur une même facture EN 16931 avec des catégories soumises à TVA comme S.</p>
+        </div>
+
+      <h2>Guides et règles associés</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-AE-01</span><span class="bs-code-tag">BR-AE-05</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html">BR-AE-01..10: § 13b UStG Reverse Charge (Steuerkategorie AE)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-IC-01</span><span class="bs-code-tag">BR-IC-02</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-ic-innergemeinschaftliche-lieferung-steuerkategorie-k.html">BR-IC-01..12: Innergemeinschaftliche Lieferung (Steuerkategorie K)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">BR-FR-04</span><span class="bs-code-tag">BR-FR-10</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-factur-x-siret-siren-tva-intracommunautaire-bt-29-bt-30-bt-31.html">SIREN / SIRET (BT-30 / 0002) &amp; N° TVA Intracommunautaire (BT-31) en Factur-X</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

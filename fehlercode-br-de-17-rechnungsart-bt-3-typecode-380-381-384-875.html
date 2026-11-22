@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>XRechnung Fehler BR-DE-17: Zulässige Rechnungsarten (BT-3: 380, 381, 384, 389, 875–877)</title>
+  <meta name="description" content="Übersicht aller gemäß BR-DE-17 in XRechnung 3.0 erlaubten UNTDID 1001 Dokumententypen (BT-3) inkl. Gutschrift 381 vs. 389 sowie Teil-/Schlussrechnungen 875, 876, 877." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-de-17-rechnungsart-bt-3-typecode-380-381-384-875.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="XRechnung Fehler BR-DE-17: Zulässige Rechnungsarten (BT-3: 380, 381, 384, 389, 875–877)" />
+  <meta property="og:description" content="Übersicht aller gemäß BR-DE-17 in XRechnung 3.0 erlaubten UNTDID 1001 Dokumententypen (BT-3) inkl. Gutschrift 381 vs. 389 sowie Teil-/Schlussrechnungen 875, 876, 877." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-de-17-rechnungsart-bt-3-typecode-380-381-384-875.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"XRechnung Fehler BR-DE-17: Zulässige Rechnungsarten (BT-3: 380, 381, 384, 389, 875–877)","description":"Übersicht aller gemäß BR-DE-17 in XRechnung 3.0 erlaubten UNTDID 1001 Dokumententypen (BT-3) inkl. Gutschrift 381 vs. 389 sowie Teil-/Schlussrechnungen 875, 876, 877.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-de-17-rechnungsart-bt-3-typecode-380-381-384-875.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wann verwende ich Code 381 und wann Code 389?","acceptedAnswer":{"@type":"Answer","text":"381 ist eine Rechnungskorrektur des Lieferanten zugunsten des Kunden. 389 ist eine echte Gutschrift im Sinne von § 14 Abs. 2 Satz 2 UStG, bei der der Leistungsempfänger die Abrechnung selbst ausstellt (z. B. Provisionsabrechnung)."}},{"@type":"Question","name":"Darf eine Gutschrift 381 in UBL im Element \u003cubl:Invoice> übertragen werden?","acceptedAnswer":{"@type":"Answer","text":"In UBL 2.1 ist für Code 381 das eigene Schema \u003cubl:CreditNote> mit \u003ccbc:CreditNoteTypeCode>381\u003c/cbc:CreditNoteTypeCode> vorgesehen. In UN/CEFACT CII hingegen nutzt auch Code 381 dasselbe Wurzelelement \u003crsm:CrossIndustryInvoice>."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-DE-17</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-DE-17</span><span class="bs-code-tag">BT-3</span><span class="bs-code-tag">380</span><span class="bs-code-tag">381</span><span class="bs-code-tag">384</span><span class="bs-code-tag">389</span><span class="bs-code-tag">875</span><span class="bs-code-tag">876</span><span class="bs-code-tag">877</span></div>
+      <h1>XRechnung Fehler BR-DE-17: Zulässige Rechnungsarten (BT-3: 380, 381, 384, 389, 875–877)</h1>
+      <p style="font-size:17px;color:var(--muted);">XRechnung 3.0 schränkt die UNTDID-1001-Codeliste in BT-3 über BR-DE-17 auf sieben exakt definierte Dokumententypen für Handelsrechnungen, Korrekturen und Bau-Abschlagsrechnungen ein.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>KoSIT XRechnung 3.0 (BR-DE-17 / UNTDID 1001)</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-DE-17, BT-3, 380, 381, 384, 389, 875, 876, 877</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-3 (Invoice type code)</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cbc:InvoiceTypeCode | /ubl:CreditNote/cbc:CreditNoteTypeCode</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/rsm:ExchangedDocument/ram:TypeCode</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Während die internationale UNTDID-1001-Liste dutzende Dokumentcodes kennt (z. B. <code>325</code> Proformarechnung oder <code>383</code> Belastungsanzeige), lässt <code>BR-DE-17</code> in <code>XRechnung 3.0</code> ausschließlich folgende Codes in <code>BT-3</code> zu:</p>
+      <ul>
+        <li><code>380</code> — Handelsrechnung (<em>Commercial invoice</em>, Standardfall)</li>
+        <li><code>381</code> — Rechnungskorrektur / kaufmännische Gutschrift (<em>Credit note</em>)</li>
+        <li><code>384</code> — Berichtigte Rechnung (<em>Corrected invoice</em>)</li>
+        <li><code>389</code> — Umsatzsteuerliche Gutschrift im Gutschriftsverfahren (§ 14 Abs. 2 Satz 2 UStG, <em>Self-billed invoice</em>)</li>
+        <li><code>326</code> — Teilrechnung (<em>Partial invoice</em>)</li>
+        <li><code>875</code>, <code>876</code>, <code>877</code> — Teilbauleistung, Teilschlussbauleistung, Schlussbauleistung (VOB/B)</li>
+      </ul>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhaft: Proformarechnung Code 325 oder falsches UBL-Wurzelelement bei 381</div>
+          <pre><code>&lt;!-- FEHLER 1: Code 325 ist in BR-DE-17 nicht erlaubt --&gt;
+&lt;cbc:InvoiceTypeCode&gt;325&lt;/cbc:InvoiceTypeCode&gt;
+
+&lt;!-- FEHLER 2 in UBL: Code 381 erfordert ubl:CreditNote + cbc:CreditNoteTypeCode --&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Korrekte Codierung einer Rechnungskorrektur (381) in UBL 2.1 &amp; CII</div>
+          <pre><code>&lt;!-- UBL 2.1 Gutschrift / Rechnungskorrektur --&gt;
+&lt;ubl:CreditNote xmlns:ubl=&quot;urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2&quot; ...&gt;
+  &lt;cbc:ID&gt;GS-2026-009&lt;/cbc:ID&gt;
+  &lt;cbc:IssueDate&gt;2026-11-18&lt;/cbc:IssueDate&gt;
+  &lt;cbc:CreditNoteTypeCode&gt;381&lt;/cbc:CreditNoteTypeCode&gt;
+...
+
+&lt;!-- UN/CEFACT CII Gutschrift --&gt;
+&lt;rsm:ExchangedDocument&gt;
+  &lt;ram:ID&gt;GS-2026-009&lt;/ram:ID&gt;
+  &lt;ram:TypeCode&gt;381&lt;/ram:TypeCode&gt;
+&lt;/rsm:ExchangedDocument&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p><strong>Wichtig für Zahlungsläufe &amp; DATEV:</strong> BelegSight erkennt Gutschriften (<code>BT-3 = 381</code>) automatisch: Im <strong>DATEV EXTF Buchungsstapel</strong> wird das Soll/Haben-Kennzeichen korrekt gedreht (<code>"H"</code>), und beim <strong>SEPA pain.001 Sammelüberweisungs-Export</strong> wird der Beleg automatisch gesperrt, damit niemals versehentlich Geld für eine Lieferantengutschrift überwiesen wird!</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Wann verwende ich Code 381 und wann Code 389?</h3>
+          <p>381 ist eine Rechnungskorrektur des Lieferanten zugunsten des Kunden. 389 ist eine echte Gutschrift im Sinne von § 14 Abs. 2 Satz 2 UStG, bei der der Leistungsempfänger die Abrechnung selbst ausstellt (z. B. Provisionsabrechnung).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Darf eine Gutschrift 381 in UBL im Element &lt;ubl:Invoice&gt; übertragen werden?</h3>
+          <p>In UBL 2.1 ist für Code 381 das eigene Schema &lt;ubl:CreditNote&gt; mit &lt;cbc:CreditNoteTypeCode&gt;381&lt;/cbc:CreditNoteTypeCode&gt; vorgesehen. In UN/CEFACT CII hingegen nutzt auch Code 381 dasselbe Wurzelelement &lt;rsm:CrossIndustryInvoice&gt;.</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">DATEV EXTF</span><span class="bs-code-tag">v700</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/datev-extf-buchungsstapel-jira-export.html">DATEV EXTF Buchungsstapel (SKR03 / SKR04) aus Jira &amp; JSM exportieren — BelegSight</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">SEPA pain.001.001.09</span><span class="bs-code-tag">pain.001.001.03</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/sepa-pain-001-jira-zahlungsverkehr.html">SEPA pain.001.001.09 Sammelüberweisung XML aus Jira generieren — BelegSight</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-21</span><span class="bs-code-tag">BR-01</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-21-customization-id-bt-24-xrechnung-3-0.html">BR-DE-21 / BR-01: Falsche oder veraltete CustomizationID (BT-24)</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

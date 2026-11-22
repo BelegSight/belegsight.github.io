@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Rejet Chorus Pro Factur-X / UBL : Renseigner le Code Service (BT-10) et le N° d’Engagement (BT-13)</title>
+  <meta name="description" content="Éviter les rejets sur Chorus Pro (B2G France) et les portails achats grands comptes : où placer le Code Service exécutant (BT-10) et le numéro d’Engagement Juridique / Bon de commande (BT-13)." />
+  <link rel="canonical" href="https://belegsight.github.io/erreur-chorus-pro-factur-x-engagement-ej-code-service-bt-10-bt-13.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rejet Chorus Pro Factur-X / UBL : Renseigner le Code Service (BT-10) et le N° d’Engagement (BT-13)" />
+  <meta property="og:description" content="Éviter les rejets sur Chorus Pro (B2G France) et les portails achats grands comptes : où placer le Code Service exécutant (BT-10) et le numéro d’Engagement Juridique / Bon de commande (BT-13)." />
+  <meta property="og:url" content="https://belegsight.github.io/erreur-chorus-pro-factur-x-engagement-ej-code-service-bt-10-bt-13.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Rejet Chorus Pro Factur-X / UBL : Renseigner le Code Service (BT-10) et le N° d’Engagement (BT-13)","description":"Éviter les rejets sur Chorus Pro (B2G France) et les portails achats grands comptes : où placer le Code Service exécutant (BT-10) et le numéro d’Engagement Juridique / Bon de commande (BT-13).","inLanguage":"fr","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/erreur-chorus-pro-factur-x-engagement-ej-code-service-bt-10-bt-13.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle longueur maximale respecter pour le Code Service et le numéro d’engagement sur Chorus Pro ?","acceptedAnswer":{"@type":"Answer","text":"Sur Chorus Pro, privilégiez des identifiants courts sans espaces superflus : jusqu’à 100 caractères pour le Code Service (BT-10) et jusqu’à 50 caractères pour le numéro d’engagement (BT-13)."}},{"@type":"Question","name":"Où renseigner le numéro de marché public dans Factur-X ?","acceptedAnswer":{"@type":"Answer","text":"Le numéro de marché ou de contrat cadre se renseigne dans BT-12 (ContractReferencedDocument / IssuerAssignedID en CII, ou ContractDocumentReference / ID en UBL)."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Accueil</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Référentiel Erreurs EN 16931 / Factur-X</a>
+        <span>›</span>
+        <span>Chorus Pro</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">Chorus Pro</span><span class="bs-code-tag">BT-10</span><span class="bs-code-tag">BT-13</span><span class="bs-code-tag">Code Service</span><span class="bs-code-tag">Engagement Juridique</span></div>
+      <h1>Rejet Chorus Pro Factur-X / UBL : Renseigner le Code Service (BT-10) et le N° d’Engagement (BT-13)</h1>
+      <p style="font-size:17px;color:var(--muted);">Sur Chorus Pro comme dans les workflows d’approbation B2B Jira Service Management, les balises BT-10 (Code service / Référence acheteur) et BT-13 (Engagement / Commande) pilotent l’aiguillage comptable.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Norme / Profil</th>
+            <td>Chorus Pro (AIFE) / Factur-X 1.07 / EN 16931</td>
+          </tr>
+          <tr>
+            <th>Codes Règles</th>
+            <td><code>Chorus Pro, BT-10, BT-13, Code Service, Engagement Juridique</code></td>
+          </tr>
+          <tr>
+            <th>Champs Métier (BT / BG)</th>
+            <td><code>BT-10 (BuyerReference / Code Service), BT-13 (BuyerOrderReferencedDocument / Engagement)</code></td>
+          </tr>
+          <tr>
+            <th>XPath UBL 2.1</th>
+            <td><code>/ubl:Invoice/cbc:BuyerReference &amp; /ubl:Invoice/cac:OrderReference/cbc:ID</code></td>
+          </tr>
+          <tr>
+            <th>XPath UN/CEFACT CII (Factur-X / ZUGFeRD)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:ApplicableHeaderTradeAgreement/(ram:BuyerReference | ram:BuyerOrderReferencedDocument/ram:IssuerAssignedID)</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Pourquoi cette erreur se produit-elle ?</h2>
+      
+      <p>Lorsqu'une entité publique française (État, collectivité, hôpital) paramètre dans l'annuaire <strong>Chorus Pro</strong> l'obligation du <em>Code Service</em> ou du <em>Numéro d'Engagement Juridique (EJ)</em>, une facture techniquement valide selon EN 16931 sera rejetée si ces deux champs sont inversés ou placés en simple commentaire libre :</p>
+      <ul>
+        <li><strong><code>BT-10</code> (<code>BuyerReference</code>) :</strong> Contient le <strong>Code Service exécutant</strong> (en B2G Chorus Pro) ou le centre de coût / code valideur (en B2B).</li>
+        <li><strong><code>BT-13</code> (<code>OrderReference</code> / <code>BuyerOrderReferencedDocument</code>) :</strong> Contient le <strong>Numéro d'Engagement Juridique (EJ)</strong> ou le numéro de bon de commande (PO).</li>
+      </ul>
+    
+
+      <h2>2. Exemple XML erroné vs conforme (UBL &amp; CII)</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Erreur fréquente : Numéro d’engagement placé dans une note libre au lieu de BT-13</div>
+          <pre><code>&lt;rsm:ExchangedDocument&gt;
+  &lt;ram:IncludedNote&gt;
+    &lt;ram:Content&gt;Commande EJ-2026-99812 - Service DSI&lt;/ram:Content&gt;
+  &lt;/ram:IncludedNote&gt;
+&lt;/rsm:ExchangedDocument&gt;
+&lt;!-- ERREUR : ram:BuyerReference (BT-10) et ram:BuyerOrderReferencedDocument (BT-13) sont absents ! --&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Balisage exact de BT-10 (Code Service) et BT-13 (Engagement / PO) en CII &amp; UBL</div>
+          <pre><code>&lt;!-- UN/CEFACT CII (Factur-X 1.07) --&gt;
+&lt;ram:ApplicableHeaderTradeAgreement&gt;
+  &lt;ram:BuyerReference&gt;SERVICE_DSI_01&lt;/ram:BuyerReference&gt;
+  &lt;ram:SellerTradeParty&gt;...&lt;/ram:SellerTradeParty&gt;
+  &lt;ram:BuyerTradeParty&gt;...&lt;/ram:BuyerTradeParty&gt;
+  &lt;ram:BuyerOrderReferencedDocument&gt;
+    &lt;ram:IssuerAssignedID&gt;EJ202699812&lt;/ram:IssuerAssignedID&gt;
+  &lt;/ram:BuyerOrderReferencedDocument&gt;
+&lt;/ram:ApplicableHeaderTradeAgreement&gt;
+
+&lt;!-- UBL 2.1 --&gt;
+&lt;cbc:BuyerReference&gt;SERVICE_DSI_01&lt;/cbc:BuyerReference&gt;
+&lt;cac:OrderReference&gt;
+  &lt;cbc:ID&gt;EJ202699812&lt;/cbc:ID&gt;
+&lt;/cac:OrderReference&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Correction ERP, Comptabilité &amp; Jira Service Management</h2>
+      
+      <p>En réception fournisseurs dans <strong>Jira Service Management</strong>, <strong>BelegSight</strong> extrait automatiquement <code>BT-10</code> vers un champ personnalisé Jira dédié, vous permettant de router instantanément le ticket vers le bon directeur de département !</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Testez votre fichier Factur-X ou XML immédiatement (0 octet envoyé)</strong>
+          <p>Glissez votre PDF/A-3 ou votre XML dans notre validateur 100 % local navigateur, ou automatisez la validation dans Jira &amp; JSM avec BelegSight.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+      </div>
+
+      <h2>4. Questions fréquentes (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Quelle longueur maximale respecter pour le Code Service et le numéro d’engagement sur Chorus Pro ?</h3>
+          <p>Sur Chorus Pro, privilégiez des identifiants courts sans espaces superflus : jusqu’à 100 caractères pour le Code Service (BT-10) et jusqu’à 50 caractères pour le numéro d’engagement (BT-13).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Où renseigner le numéro de marché public dans Factur-X ?</h3>
+          <p>Le numéro de marché ou de contrat cadre se renseigne dans BT-12 (ContractReferencedDocument / IssuerAssignedID en CII, ou ContractDocumentReference / ID en UBL).</p>
+        </div>
+
+      <h2>Guides et règles associés</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">BR-FR-04</span><span class="bs-code-tag">BR-FR-10</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-factur-x-siret-siren-tva-intracommunautaire-bt-29-bt-30-bt-31.html">SIREN / SIRET (BT-30 / 0002) &amp; N° TVA Intracommunautaire (BT-31) en Factur-X</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-15</span><span class="bs-code-tag">BT-10</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html">BR-DE-15: Käuferreferenz / Leitweg-ID (BT-10) fehlt</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">Factur-X 1.07</span><span class="bs-code-tag">JSM</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/factur-x-jira-service-management.html">Factur-X 1.07 dans Jira &amp; Jira Service Management — Réforme Facturation Électronique 2026/2027</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

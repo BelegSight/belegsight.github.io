@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>XRechnung 3.0 Fehler BR-DE-26 (BT-34 / BT-49): Elektronische Adresse &amp; EAS schemeID</title>
+  <meta name="description" content="Seit XRechnung 3.0 sind elektronische Adressen für Verkäufer (BT-34) und Käufer (BT-49) inkl. gültiger CEF EAS schemeID (EM, 0204, 9930) Pflicht. So lösen Sie BR-DE-26." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-de-26-elektronische-adresse-bt-34-bt-49-eas.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="XRechnung 3.0 Fehler BR-DE-26 (BT-34 / BT-49): Elektronische Adresse &amp; EAS schemeID" />
+  <meta property="og:description" content="Seit XRechnung 3.0 sind elektronische Adressen für Verkäufer (BT-34) und Käufer (BT-49) inkl. gültiger CEF EAS schemeID (EM, 0204, 9930) Pflicht. So lösen Sie BR-DE-26." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-de-26-elektronische-adresse-bt-34-bt-49-eas.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"XRechnung 3.0 Fehler BR-DE-26 (BT-34 / BT-49): Elektronische Adresse & EAS schemeID","description":"Seit XRechnung 3.0 sind elektronische Adressen für Verkäufer (BT-34) und Käufer (BT-49) inkl. gültiger CEF EAS schemeID (EM, 0204, 9930) Pflicht. So lösen Sie BR-DE-26.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-de-26-elektronische-adresse-bt-34-bt-49-eas.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welche schemeID nutze ich, wenn mein B2B-Kunde keinen Peppol-Participant-Identifier hat?","acceptedAnswer":{"@type":"Answer","text":"Nutzen Sie schemeID=\"EM\" und tragen Sie die Rechnungs-Eingangs-E-Mail-Adresse des Kunden (z. B. rechnungen@kunde.de) in BT-49 ein."}},{"@type":"Question","name":"Ist schemeID=\"DE:VAT\" zulässig?","acceptedAnswer":{"@type":"Answer","text":"Nein. Alte Textkennungen wie DE:VAT sind ungültig; für deutsche USt-IdNr. in EAS gilt ausschließlich der vierstellige Code 9930."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-DE-26</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-DE-26</span><span class="bs-code-tag">BR-DE-27</span><span class="bs-code-tag">BT-34</span><span class="bs-code-tag">BT-49</span><span class="bs-code-tag">EndpointID</span><span class="bs-code-tag">EAS</span></div>
+      <h1>XRechnung 3.0 Fehler BR-DE-26 (BT-34 / BT-49): Elektronische Adresse &amp; EAS schemeID</h1>
+      <p style="font-size:17px;color:var(--muted);">Mit XRechnung 3.0 wurden Verkäufer-EndpointID (BT-34) und Käufer-EndpointID (BT-49) zur Angleichung an Peppol BIS 3.0 zu zwingenden Pflichtfeldern erhoben.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>KoSIT XRechnung 3.0 / Peppol BIS 3.0</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-DE-26, BR-DE-27, BT-34, BT-49, EndpointID, EAS</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-34 (Seller electronic address), BT-49 (Buyer electronic address)</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID]</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:SellerTradeParty/ram:URIUniversalCommunication/ram:URIID[@schemeID]</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Wer ein bestehendes XRechnung-2.x-Template unverändert auf die neue <code>xrechnung_3.0</code>-Kennung umstellt, stößt fast immer auf die neuen Pflichtregeln für <strong>elektronische Adressen (<code>BT-34</code> beim Verkäufer und <code>BT-49</code> beim Käufer)</strong>.</p>
+      <p>Jedes dieser Felder benötigt zwingend ein gültiges Attribut <strong><code>schemeID</code> aus der offiziellen CEF Electronic Address Scheme (EAS) Codeliste</strong>:</p>
+      <ul>
+        <li><code>schemeID="EM"</code> — E-Mail-Adresse (z. B. <code>rechnung@firma.de</code> — einfachste Wahl im deutschen B2B-Verkehr!)</li>
+        <li><code>schemeID="0204"</code> — Deutsche Leitweg-ID (im B2G-Verkehr für den öffentlichen Auftraggeber in <code>BT-49</code>)</li>
+        <li><code>schemeID="9930"</code> — Deutsche USt-IdNr. im Peppol-Netzwerk (z. B. <code>DE123456789</code>)</li>
+        <li><code>schemeID="0088"</code> — GS1 GLN (Global Location Number)</li>
+      </ul>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhaft: EndpointID fehlt oder hat kein gültiges EAS schemeID-Attribut</div>
+          <pre><code>&lt;cac:AccountingSupplierParty&gt;
+  &lt;cac:Party&gt;
+    &lt;!-- FEHLER: schemeID-Attribut fehlt oder cbc:EndpointID wurde ganz weggelassen --&gt;
+    &lt;cbc:EndpointID&gt;rechnung@lieferant.example&lt;/cbc:EndpointID&gt;
+  &lt;/cac:Party&gt;
+&lt;/cac:AccountingSupplierParty&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Korrekte EndpointIDs in UBL 2.1 und UN/CEFACT CII</div>
+          <pre><code>&lt;!-- UBL 2.1: Verkäufer per E-Mail (EM), Behörde per Leitweg-ID (0204) --&gt;
+&lt;cbc:EndpointID schemeID=&quot;EM&quot;&gt;rechnung@lieferant.example&lt;/cbc:EndpointID&gt;
+...
+&lt;cbc:EndpointID schemeID=&quot;0204&quot;&gt;04011000-1234512345-06&lt;/cbc:EndpointID&gt;
+
+&lt;!-- UN/CEFACT CII --&gt;
+&lt;ram:URIUniversalCommunication&gt;
+  &lt;ram:URIID schemeID=&quot;EM&quot;&gt;rechnung@lieferant.example&lt;/ram:URIID&gt;
+&lt;/ram:URIUniversalCommunication&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>Achtung bei <code>UN/CEFACT CII</code>: Verwechseln Sie <code>BT-34</code> (<code>ram:SellerTradeParty/ram:URIUniversalCommunication/ram:URIID[@schemeID="EM"]</code>) nicht mit der Kontakt-E-Mail <code>BT-43</code> innerhalb von <code>ram:DefinedTradeContact</code> — in XRechnung 3.0 müssen <strong>beide</strong> Elemente vorhanden sein!</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Welche schemeID nutze ich, wenn mein B2B-Kunde keinen Peppol-Participant-Identifier hat?</h3>
+          <p>Nutzen Sie schemeID=&quot;EM&quot; und tragen Sie die Rechnungs-Eingangs-E-Mail-Adresse des Kunden (z. B. rechnungen@kunde.de) in BT-49 ein.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Ist schemeID=&quot;DE:VAT&quot; zulässig?</h3>
+          <p>Nein. Alte Textkennungen wie DE:VAT sind ungültig; für deutsche USt-IdNr. in EAS gilt ausschließlich der vierstellige Code 9930.</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-21</span><span class="bs-code-tag">BR-01</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-21-customization-id-bt-24-xrechnung-3-0.html">BR-DE-21 / BR-01: Falsche oder veraltete CustomizationID (BT-24)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">PEPPOL-EN16931-R001</span><span class="bs-code-tag">PEPPOL-EN16931-R010</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html">Peppol BIS Billing 3.0 : Erreurs R001 (BT-23) &amp; R010/R020 (EndpointID France / Belgique)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-2</span><span class="bs-code-tag">BR-DE-5</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-2-verkaeuferkontakt-bg-6-xrechnung.html">BR-DE-2 / BR-DE-5..7: Verkäuferkontakt (BG-6) unvollständig</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

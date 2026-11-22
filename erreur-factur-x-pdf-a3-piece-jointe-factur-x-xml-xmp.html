@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Erreur PDF/A-3 Factur-X : Nommage factur-x.xml, dictionnaire /AF et flux FlateDecode</title>
+  <meta name="description" content="Corriger les erreurs d’intégration PDF/A-3 (ISO 19005-3) dans les factures hybrides Factur-X 1.07 et ZUGFeRD 2.3 : arbre /EmbeddedFiles, tableau /AF et nommage exact factur-x.xml." />
+  <link rel="canonical" href="https://belegsight.github.io/erreur-factur-x-pdf-a3-piece-jointe-factur-x-xml-xmp.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Erreur PDF/A-3 Factur-X : Nommage factur-x.xml, dictionnaire /AF et flux FlateDecode" />
+  <meta property="og:description" content="Corriger les erreurs d’intégration PDF/A-3 (ISO 19005-3) dans les factures hybrides Factur-X 1.07 et ZUGFeRD 2.3 : arbre /EmbeddedFiles, tableau /AF et nommage exact factur-x.xml." />
+  <meta property="og:url" content="https://belegsight.github.io/erreur-factur-x-pdf-a3-piece-jointe-factur-x-xml-xmp.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Erreur PDF/A-3 Factur-X : Nommage factur-x.xml, dictionnaire /AF et flux FlateDecode","description":"Corriger les erreurs d’intégration PDF/A-3 (ISO 19005-3) dans les factures hybrides Factur-X 1.07 et ZUGFeRD 2.3 : arbre /EmbeddedFiles, tableau /AF et nommage exact factur-x.xml.","inLanguage":"fr","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/erreur-factur-x-pdf-a3-piece-jointe-factur-x-xml-xmp.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle est la relation AFRelationship recommandée en Factur-X 1.07 ?","acceptedAnswer":{"@type":"Answer","text":"Pour les profils EN 16931 et EXTENDED où le XML contient l’intégralité des données métier, la norme utilise généralement /Data ou /Alternative dans le dictionnaire Filespec PDF/A-3."}},{"@type":"Question","name":"BelegSight accepte-t-il à la fois factur-x.xml et zugferd-invoice.xml ?","acceptedAnswer":{"@type":"Answer","text":"Oui, l’extracteur binaire PDF/A-3 de BelegSight inspecte prioritairement factur-x.xml, zugferd-invoice.xml et xrechnung.xml, ainsi que tout flux XML valide attaché au catalogue."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Accueil</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Référentiel Erreurs EN 16931 / Factur-X</a>
+        <span>›</span>
+        <span>PDF_CORRUPT</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">PDF_CORRUPT</span><span class="bs-code-tag">factur-x.xml</span><span class="bs-code-tag">PDF/A-3</span><span class="bs-code-tag">ISO 19005-3</span><span class="bs-code-tag">EmbeddedFiles</span><span class="bs-code-tag">/AF</span></div>
+      <h1>Erreur PDF/A-3 Factur-X : Nommage factur-x.xml, dictionnaire /AF et flux FlateDecode</h1>
+      <p style="font-size:17px;color:var(--muted);">Pour qu’un fichier PDF soit reconnu comme une facture hybride Factur-X valide, le flux XML doit être attaché au catalogue PDF/A-3 sous le nom exact factur-x.xml (en minuscules).</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Norme / Profil</th>
+            <td>ISO 19005-3 (PDF/A-3) / FNFE-MPE Factur-X 1.07</td>
+          </tr>
+          <tr>
+            <th>Codes Règles</th>
+            <td><code>PDF_CORRUPT, factur-x.xml, PDF/A-3, ISO 19005-3, EmbeddedFiles, /AF</code></td>
+          </tr>
+          <tr>
+            <th>Champs Métier (BT / BG)</th>
+            <td><code>Catalogue PDF : /Names -&gt; /EmbeddedFiles &amp; /AF (Associated Files)</code></td>
+          </tr>
+          <tr>
+            <th>XPath UBL 2.1</th>
+            <td><code>xrechnung.xml (profil XRechnung uniquement)</code></td>
+          </tr>
+          <tr>
+            <th>XPath UN/CEFACT CII (Factur-X / ZUGFeRD)</th>
+            <td><code>factur-x.xml (Factur-X 1.07 &amp; ZUGFeRD 2.1+) / zugferd-invoice.xml</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Pourquoi cette erreur se produit-elle ?</h2>
+      
+      <p>Beaucoup d'entreprises pensent émettre du Factur-X alors que leur outil d'impression PDF (« Imprimer vers PDF » de Windows ou fusionneur PDF bureautique) <strong>écrase et supprime l'arbre <code>/EmbeddedFiles</code></strong> du document original ! Les trois erreurs techniques les plus fréquentes sont :</p>
+      <ol>
+        <li><strong>Perte de la pièce jointe XML lors d'une réimpression PDF :</strong> Le fichier devient un simple PDF image/texte (détecté comme <code>NON_EINVOICE</code>).</li>
+        <li><strong>Mauvais nom du fichier XML embarqué :</strong> La spécification Factur-X 1.07 impose le nom exact <strong><code>factur-x.xml</code></strong> (ou <code>zugferd-invoice.xml</code> / <code>xrechnung.xml</code> pour la compatibilité allemande).</li>
+        <li><strong>Absence de référencement dans <code>/Names/EmbeddedFiles</code> ou <code>/AF</code> :</strong> Le dictionnaire <code>/Filespec</code> doit exposer les entrées <code>/F</code> et <code>/UF</code> pointant vers le flux <code>/EF</code> compressé en <code>/FlateDecode</code>.</li>
+      </ol>
+    
+
+      <h2>2. Exemple XML erroné vs conforme (UBL &amp; CII)</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Objet PDF Filespec incomplet (absence de flux /EF ou nom de fichier arbitraire)</div>
+          <pre><code>&lt;&lt; /Type /Filespec
+   /F (facture_client_2026.txt)
+   % ERREUR : ni factur-x.xml ni dictionnaire /EF valide
+&gt;&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Structure PDF/A-3 conforme attachant factur-x.xml au catalogue (/AF &amp; /EmbeddedFiles)</div>
+          <pre><code>&lt;&lt; /Type /Filespec
+   /F (factur-x.xml)
+   /UF (factur-x.xml)
+   /AFRelationship /Alternative
+   /EF &lt;&lt; /F 12 0 R /UF 12 0 R &gt;&gt;
+&gt;&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Correction ERP, Comptabilité &amp; Jira Service Management</h2>
+      
+      <p>Ne réimprimez jamais un PDF Factur-X avec une imprimante virtuelle PDF avant de le déposer dans Jira Service Management ! Utilisez notre validateur local en haut de page pour vérifier en une seconde que le flux <code>factur-x.xml</code> est toujours intact dans votre PDF.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Testez votre fichier Factur-X ou XML immédiatement (0 octet envoyé)</strong>
+          <p>Glissez votre PDF/A-3 ou votre XML dans notre validateur 100 % local navigateur, ou automatisez la validation dans Jira &amp; JSM avec BelegSight.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+      </div>
+
+      <h2>4. Questions fréquentes (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Quelle est la relation AFRelationship recommandée en Factur-X 1.07 ?</h3>
+          <p>Pour les profils EN 16931 et EXTENDED où le XML contient l’intégralité des données métier, la norme utilise généralement /Data ou /Alternative dans le dictionnaire Filespec PDF/A-3.</p>
+        </div>
+        <div class="faq-item">
+          <h3>BelegSight accepte-t-il à la fois factur-x.xml et zugferd-invoice.xml ?</h3>
+          <p>Oui, l’extracteur binaire PDF/A-3 de BelegSight inspecte prioritairement factur-x.xml, zugferd-invoice.xml et xrechnung.xml, ainsi que tout flux XML valide attaché au catalogue.</p>
+        </div>
+
+      <h2>Guides et règles associés</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">USTG-14-PROFILE</span><span class="bs-code-tag">BR-16</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-factur-x-profil-minimum-basic-en16931-lignes-bg-25.html">Factur-X 1.07 : Rejet des profils MINIMUM &amp; BASIC WL sans lignes (BG-25)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">IBAN-MOD97</span><span class="bs-code-tag">IBAN_MISMATCH</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html">Fraude au faux fournisseur (FOVI) &amp; Écart IBAN PDF ≠ XML en Factur-X</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">Factur-X 1.07</span><span class="bs-code-tag">JSM</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/factur-x-jira-service-management.html">Factur-X 1.07 dans Jira &amp; Jira Service Management — Réforme Facturation Électronique 2026/2027</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>EN 16931 Fehler BR-02 &amp; BR-03 lösen: Rechnungsnummer (BT-1) &amp; Rechnungsdatum (BT-2)</title>
+  <meta name="description" content="Behebung von Datumsformat-Fehlern (BR-03) zwischen UBL 2.1 (YYYY-MM-DD) und UN/CEFACT CII (YYYYMMDD mit format=&quot;102&quot;) sowie fehlender Rechnungsnummer (BR-02 / BT-1)." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-02-br-03-rechnungsnummer-bt-1-rechnungsdatum-bt-2.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EN 16931 Fehler BR-02 &amp; BR-03 lösen: Rechnungsnummer (BT-1) &amp; Rechnungsdatum (BT-2)" />
+  <meta property="og:description" content="Behebung von Datumsformat-Fehlern (BR-03) zwischen UBL 2.1 (YYYY-MM-DD) und UN/CEFACT CII (YYYYMMDD mit format=&quot;102&quot;) sowie fehlender Rechnungsnummer (BR-02 / BT-1)." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-02-br-03-rechnungsnummer-bt-1-rechnungsdatum-bt-2.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"EN 16931 Fehler BR-02 & BR-03 lösen: Rechnungsnummer (BT-1) & Rechnungsdatum (BT-2)","description":"Behebung von Datumsformat-Fehlern (BR-03) zwischen UBL 2.1 (YYYY-MM-DD) und UN/CEFACT CII (YYYYMMDD mit format=\"102\") sowie fehlender Rechnungsnummer (BR-02 / BT-1).","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-02-br-03-rechnungsnummer-bt-1-rechnungsdatum-bt-2.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Darf in UBL IssueDate ein Zeitstempel wie 2026-11-16T09:30:00Z stehen?","acceptedAnswer":{"@type":"Answer","text":"Nein! Der Datentyp xsd:date für BT-2 erlaubt in EN 16931 ausschließlich YYYY-MM-DD ohne Uhrzeitanteil."}},{"@type":"Question","name":"Welche Sonderzeichen sind in der Rechnungsnummer (BT-1) erlaubt?","acceptedAnswer":{"@type":"Answer","text":"Im XML sind beliebige UTF-8-Zeichen erlaubt; für eine spätere reibungslose Übergabe in DATEV Belegfeld 1 und SEPA Verwendungszwecke empfehlen sich jedoch A–Z, 0–9 sowie Bindestrich und Schrägstrich (max. 35 Zeichen)."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-02</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-02</span><span class="bs-code-tag">BR-03</span><span class="bs-code-tag">BT-1</span><span class="bs-code-tag">BT-2</span><span class="bs-code-tag">format=&quot;102&quot;</span></div>
+      <h1>EN 16931 Fehler BR-02 &amp; BR-03 lösen: Rechnungsnummer (BT-1) &amp; Rechnungsdatum (BT-2)</h1>
+      <p style="font-size:17px;color:var(--muted);">Während UBL 2.1 Bindestrich-Daten (YYYY-MM-DD) erwartet, nutzt UN/CEFACT CII (ZUGFeRD/Factur-X) zwingend das achtstellige Format YYYYMMDD mit Attribut format=&quot;102&quot;.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>CEN EN 16931 (BR-02 &amp; BR-03)</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-02, BR-03, BT-1, BT-2, format=&quot;102&quot;</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-1 (Invoice number), BT-2 (Invoice issue date)</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cbc:ID &amp; /ubl:Invoice/cbc:IssueDate</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/rsm:ExchangedDocument/(ram:ID | ram:IssueDateTime/udt:DateTimeString[@format=&quot;102&quot;])</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Datumsfehler (<code>BR-03</code>) entstehen fast immer durch Verwechslung der Syntaxvorgaben von <strong>UBL 2.1</strong> und <strong>UN/CEFACT CII</strong> oder durch Übergabe deutscher Punkt-Daten (<code>16.11.2026</code>) bzw. nicht existierender Kalendertage (<code>2026-02-29</code> in einem Nicht-Schaltjahr!):</p>
+      <ul>
+        <li><strong>UBL 2.1:</strong> Strikter ISO-8601-String mit Bindestrichen: <code>2026-11-16</code> (ohne Uhrzeit oder Zeitzonen-Suffix!).</li>
+        <li><strong>UN/CEFACT CII (ZUGFeRD 2.3 / Factur-X):</strong> Kompakter 8-Ziffern-String <code>20261116</code> innerhalb von <code>&lt;udt:DateTimeString format="102"&gt;</code>.</li>
+      </ul>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhaftes Datum (deutsches Format 16.11.2026 bzw. Bindestriche in CII format=&quot;102&quot;)</div>
+          <pre><code>&lt;!-- UBL FEHLER --&gt;
+&lt;cbc:IssueDate&gt;16.11.2026&lt;/cbc:IssueDate&gt;
+
+&lt;!-- CII FEHLER: Bindestriche trotz format=&quot;102&quot; --&gt;
+&lt;ram:IssueDateTime&gt;
+  &lt;udt:DateTimeString format=&quot;102&quot;&gt;2026-11-16&lt;/udt:DateTimeString&gt;
+&lt;/ram:IssueDateTime&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Korrekte Datumsformate in UBL 2.1 und UN/CEFACT CII</div>
+          <pre><code>&lt;!-- UBL 2.1 --&gt;
+&lt;cbc:ID&gt;RE-2026-1042&lt;/cbc:ID&gt;
+&lt;cbc:IssueDate&gt;2026-11-16&lt;/cbc:IssueDate&gt;
+
+&lt;!-- UN/CEFACT CII --&gt;
+&lt;ram:ID&gt;RE-2026-1042&lt;/ram:ID&gt;
+&lt;ram:IssueDateTime&gt;
+  &lt;udt:DateTimeString format=&quot;102&quot;&gt;20261116&lt;/udt:DateTimeString&gt;
+&lt;/ram:IssueDateTime&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>BelegSight prüft jedes Datum zusätzlich gegen den echten gregorianischen Kalender (inkl. Schaltjahreslogik), damit ungültige Monatsenden wie <code>2026-04-31</code> nicht erst beim DATEV- oder Bank-Import auffallen.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Darf in UBL IssueDate ein Zeitstempel wie 2026-11-16T09:30:00Z stehen?</h3>
+          <p>Nein! Der Datentyp xsd:date für BT-2 erlaubt in EN 16931 ausschließlich YYYY-MM-DD ohne Uhrzeitanteil.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Welche Sonderzeichen sind in der Rechnungsnummer (BT-1) erlaubt?</h3>
+          <p>Im XML sind beliebige UTF-8-Zeichen erlaubt; für eine spätere reibungslose Übergabe in DATEV Belegfeld 1 und SEPA Verwendungszwecke empfehlen sich jedoch A–Z, 0–9 sowie Bindestrich und Schrägstrich (max. 35 Zeichen).</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-1</span><span class="bs-code-tag">BT-20</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-1-zahlungsbedingungen-bt-20-bt-9.html">BR-DE-1: Zahlungsbedingungen (BT-20) oder Fälligkeitsdatum (BT-9) fehlt</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">DATEV EXTF 700</span><span class="bs-code-tag">Format 13</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/datev-extf-fehler-bu-schluessel-9-8-94-sachkontenlaenge-skr03-skr04.html">DATEV EXTF Buchungsstapel Fehler: Header, BU-Schlüssel &amp; Sachkontenlänge</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">XRechnung 3.0</span><span class="bs-code-tag">§ 14 UStG</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 in Jira &amp; Jira Service Management prüfen und freigeben (§ 14 UStG 2027)</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

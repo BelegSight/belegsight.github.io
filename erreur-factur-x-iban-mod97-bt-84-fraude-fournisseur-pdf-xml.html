@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Fraude à l’IBAN en Factur-X &amp; ZUGFeRD : Détecter un écart PDF ≠ XML (BT-84 &amp; MOD-97)</title>
+  <meta name="description" content="Comment les attaques au faux fournisseur (FOVI) exploitent les factures hybrides Factur-X (IBAN légitime sur le PDF visuel mais IBAN pirate dans factur-x.xml) et comment les bloquer dans Jira." />
+  <link rel="canonical" href="https://belegsight.github.io/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fraude à l’IBAN en Factur-X &amp; ZUGFeRD : Détecter un écart PDF ≠ XML (BT-84 &amp; MOD-97)" />
+  <meta property="og:description" content="Comment les attaques au faux fournisseur (FOVI) exploitent les factures hybrides Factur-X (IBAN légitime sur le PDF visuel mais IBAN pirate dans factur-x.xml) et comment les bloquer dans Jira." />
+  <meta property="og:url" content="https://belegsight.github.io/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Fraude à l’IBAN en Factur-X & ZUGFeRD : Détecter un écart PDF ≠ XML (BT-84 & MOD-97)","description":"Comment les attaques au faux fournisseur (FOVI) exploitent les factures hybrides Factur-X (IBAN légitime sur le PDF visuel mais IBAN pirate dans factur-x.xml) et comment les bloquer dans Jira.","inLanguage":"fr","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que se passe-t-il si le pied de page PDF de mon fournisseur mentionne deux comptes bancaires légitimes ?","acceptedAnswer":{"@type":"Answer","text":"L’algorithme de BelegSight extrait tous les IBAN valides présents sur le PDF (y compris au format RIB français 5-5-11-2) et valide la facture dès lors que l’IBAN XML (BT-84) correspond à l’un des comptes imprimés sur le PDF, évitant ainsi tout faux positif."}},{"@type":"Question","name":"BelegSight détecte-t-il aussi les écarts quand le fournisseur envoie un .pdf et un .xml séparés dans le même ticket Jira ?","acceptedAnswer":{"@type":"Answer","text":"Oui ! Le mode PAIRED_PDF_AND_XML croise automatiquement le fichier XML autonome et le PDF visuel attachés au même ticket Jira Service Management."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Accueil</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Référentiel Erreurs EN 16931 / Factur-X</a>
+        <span>›</span>
+        <span>IBAN-MOD97</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">IBAN-MOD97</span><span class="bs-code-tag">IBAN_MISMATCH</span><span class="bs-code-tag">GROSS_TOTAL_MISMATCH</span><span class="bs-code-tag">BT-84</span><span class="bs-code-tag">Fraude FOVI</span></div>
+      <h1>Fraude à l’IBAN en Factur-X &amp; ZUGFeRD : Détecter un écart PDF ≠ XML (BT-84 &amp; MOD-97)</h1>
+      <p style="font-size:17px;color:var(--muted);">Dans une facture hybride Factur-X, les humains valident le visuel PDF tandis que l’outil de paiement SEPA lit le fichier XML embarqué — un vecteur critique de fraude au changement de RIB (FOVI).</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Norme / Profil</th>
+            <td>ISO 13616 (IBAN MOD-97) / Contrôle interne anti-fraude Factur-X</td>
+          </tr>
+          <tr>
+            <th>Codes Règles</th>
+            <td><code>IBAN-MOD97, IBAN_MISMATCH, GROSS_TOTAL_MISMATCH, BT-84, Fraude FOVI</code></td>
+          </tr>
+          <tr>
+            <th>Champs Métier (BT / BG)</th>
+            <td><code>BT-84 (IBAN du bénéficiaire), BT-110 (TVA), BT-112 (Total TTC)</code></td>
+          </tr>
+          <tr>
+            <th>XPath UBL 2.1</th>
+            <td><code>/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID</code></td>
+          </tr>
+          <tr>
+            <th>XPath UN/CEFACT CII (Factur-X / ZUGFeRD)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:PayeePartyCreditorFinancialAccount/ram:IBANID</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Pourquoi cette erreur se produit-elle ?</h2>
+      
+      <p>Avec la généralisation des factures hybrides <code>Factur-X 1.07</code> et <code>ZUGFeRD 2.3</code>, un nouveau risque de <strong>fraude au virement (FOVI / fraude au changement de RIB fournisseur)</strong> apparaît dans les circuits d'approbation :</p>
+      <ol>
+        <li>Le directeur financier ou le chef de projet ouvre la pièce jointe dans Jira Service Management et <strong>lit uniquement l'image PDF</strong>, où figure l'IBAN habituel du fournisseur.</li>
+        <li>Pourtant, dans le flux <code>factur-x.xml</code> caché à l'intérieur du PDF (qui fait juridiquement foi et alimente automatiquement les virements <code>SEPA pain.001</code> !), la balise <code>&lt;ram:IBANID&gt;</code> (<code>BT-84</code>) contient un compte bancaire frauduleux.</li>
+      </ol>
+      <p>En parallèle, une simple faute de frappe dans <code>BT-84</code> provoque l'erreur <code>IBAN-MOD97</code> (échec de la clé de contrôle modulo 97 pour un IBAN français de 27 caractères).</p>
+    
+
+      <h2>2. Exemple XML erroné vs conforme (UBL &amp; CII)</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Attaque hybride : le PDF affiche DE89... mais factur-x.xml détourne le virement vers un autre IBAN</div>
+          <pre><code>&lt;!-- Visuel PDF lu par le valideur : IBAN DE89 3704 0044 0532 0130 00 --&gt;
+&lt;!-- Contenu XML embarqué lu par l&#39;export SEPA : --&gt;
+&lt;ram:PayeePartyCreditorFinancialAccount&gt;
+  &lt;ram:IBANID&gt;FR7630006000011234567890189&lt;/ram:IBANID&gt;
+&lt;/ram:PayeePartyCreditorFinancialAccount&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Cohérence stricte PDF == XML vérifiée par BelegSight Discrepancy Guard</div>
+          <pre><code>&lt;!-- Verdict BelegSight : VALID uniquement si :
+     1. L&#39;IBAN XML (BT-84) passe le contrôle ISO 13616 MOD-97 (27 car. pour FR)
+     2. L&#39;IBAN XML figure bien parmi les IBAN imprimés sur le PDF visuel
+     3. Les montants TTC (BT-112) et TVA (BT-110) concordent entre PDF et XML --&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Correction ERP, Comptabilité &amp; Jira Service Management</h2>
+      
+      <p><strong>Testez ce scénario dès maintenant sans aucun fichier :</strong> Cliquez sur le bouton <em>« ⚠ Spoofed Factur-X PDF≠XML »</em> dans notre validateur local sur la page d'accueil pour voir comment BelegSight détecte l'attaque et bloque automatiquement le virement SEPA !</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Testez votre fichier Factur-X ou XML immédiatement (0 octet envoyé)</strong>
+          <p>Glissez votre PDF/A-3 ou votre XML dans notre validateur 100 % local navigateur, ou automatisez la validation dans Jira &amp; JSM avec BelegSight.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+      </div>
+
+      <h2>4. Questions fréquentes (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Que se passe-t-il si le pied de page PDF de mon fournisseur mentionne deux comptes bancaires légitimes ?</h3>
+          <p>L’algorithme de BelegSight extrait tous les IBAN valides présents sur le PDF (y compris au format RIB français 5-5-11-2) et valide la facture dès lors que l’IBAN XML (BT-84) correspond à l’un des comptes imprimés sur le PDF, évitant ainsi tout faux positif.</p>
+        </div>
+        <div class="faq-item">
+          <h3>BelegSight détecte-t-il aussi les écarts quand le fournisseur envoie un .pdf et un .xml séparés dans le même ticket Jira ?</h3>
+          <p>Oui ! Le mode PAIRED_PDF_AND_XML croise automatiquement le fichier XML autonome et le PDF visuel attachés au même ticket Jira Service Management.</p>
+        </div>
+
+      <h2>Guides et règles associés</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">ZUGFeRD 2.3</span><span class="bs-code-tag">PDF ≠ XML</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD 2.3 Hybrid-PDF vs. XML Abweichung: 19% Vorsteuerabzug (§ 15 UStG) &amp; IBAN-Betrug schützen</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">pain.001.001.09</span><span class="bs-code-tag">CFONB</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-sepa-pain-001-001-09-virement-xml-accents-iban-bicfi.html">Virement SEPA pain.001.001.09 rejeté : Accents français, &lt;BICFI&gt; &amp; CtrlSum</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">Factur-X 1.07</span><span class="bs-code-tag">JSM</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/factur-x-jira-service-management.html">Factur-X 1.07 dans Jira &amp; Jira Service Management — Réforme Facturation Électronique 2026/2027</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

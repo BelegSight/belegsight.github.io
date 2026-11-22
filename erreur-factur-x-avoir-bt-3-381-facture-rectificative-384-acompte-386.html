@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Erreur Factur-X TypeCode (BT-3) : Avoir (381), Facture rectificative (384), Acompte (386) &amp; BT-25</title>
+  <meta name="description" content="Bien utiliser les codes UNTDID 1001 dans Factur-X 1.07 / XP Z12-012 (380 facture commerciale, 381 avoir, 384 rectificative, 386 facture d’acompte, 389 autofacturation) et la référence facture d’origine BT-25." />
+  <link rel="canonical" href="https://belegsight.github.io/erreur-factur-x-avoir-bt-3-381-facture-rectificative-384-acompte-386.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Erreur Factur-X TypeCode (BT-3) : Avoir (381), Facture rectificative (384), Acompte (386) &amp; BT-25" />
+  <meta property="og:description" content="Bien utiliser les codes UNTDID 1001 dans Factur-X 1.07 / XP Z12-012 (380 facture commerciale, 381 avoir, 384 rectificative, 386 facture d’acompte, 389 autofacturation) et la référence facture d’origine BT-25." />
+  <meta property="og:url" content="https://belegsight.github.io/erreur-factur-x-avoir-bt-3-381-facture-rectificative-384-acompte-386.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Erreur Factur-X TypeCode (BT-3) : Avoir (381), Facture rectificative (384), Acompte (386) & BT-25","description":"Bien utiliser les codes UNTDID 1001 dans Factur-X 1.07 / XP Z12-012 (380 facture commerciale, 381 avoir, 384 rectificative, 386 facture d’acompte, 389 autofacturation) et la référence facture d’origine BT-25.","inLanguage":"fr","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/erreur-factur-x-avoir-bt-3-381-facture-rectificative-384-acompte-386.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Les montants d’un avoir (TypeCode 381) doivent-ils être positifs ou négatifs dans le XML ?","acceptedAnswer":{"@type":"Answer","text":"Dans la norme EN 16931 standard (aussi bien dans ubl:CreditNote que dans CII TypeCode 381), les quantités et les totaux sont exprimés en valeurs positives : c’est le code 381 qui indique le sens comptable « Avoir / Crédit »."}},{"@type":"Question","name":"Pourquoi le code 386 (facture d’acompte) est-il si important en France ?","acceptedAnswer":{"@type":"Answer","text":"Depuis l’harmonisation de l’article 269 du CGI, la TVA est exigible dès l’encaissement des acomptes même sur les livraisons de biens : les Plateformes Agréées utilisent les codes 386 et les statuts d’encaissement pour le e-reporting TVA."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Accueil</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Référentiel Erreurs EN 16931 / Factur-X</a>
+        <span>›</span>
+        <span>BT-3</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BT-3</span><span class="bs-code-tag">380</span><span class="bs-code-tag">381</span><span class="bs-code-tag">384</span><span class="bs-code-tag">386</span><span class="bs-code-tag">BT-25</span><span class="bs-code-tag">BR-FR-CO-05</span></div>
+      <h1>Erreur Factur-X TypeCode (BT-3) : Avoir (381), Facture rectificative (384), Acompte (386) &amp; BT-25</h1>
+      <p style="font-size:17px;color:var(--muted);">En France, la réforme B2B distingue strictement les factures commerciales (380), les factures d’acompte (386) et les avoirs (381) qui doivent référencer la facture initiale dans BT-25.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Norme / Profil</th>
+            <td>AFNOR XP Z12-012 / Factur-X 1.07 / UNTDID 1001</td>
+          </tr>
+          <tr>
+            <th>Codes Règles</th>
+            <td><code>BT-3, 380, 381, 384, 386, BT-25, BR-FR-CO-05</code></td>
+          </tr>
+          <tr>
+            <th>Champs Métier (BT / BG)</th>
+            <td><code>BT-3 (Code type de document), BT-25 (Référence à la facture antérieure)</code></td>
+          </tr>
+          <tr>
+            <th>XPath UBL 2.1</th>
+            <td><code>/ubl:CreditNote/cbc:CreditNoteTypeCode &amp; cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID</code></td>
+          </tr>
+          <tr>
+            <th>XPath UN/CEFACT CII (Factur-X / ZUGFeRD)</th>
+            <td><code>/rsm:CrossIndustryInvoice/rsm:ExchangedDocument/ram:TypeCode &amp; ram:InvoiceReferencedDocument/ram:IssuerAssignedID</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Pourquoi cette erreur se produit-elle ?</h2>
+      
+      <p>La norme française <code>XP Z12-012</code> utilise des codes types précis dans <code>BT-3</code> pour alimenter automatiquement le pré-remplissage de la déclaration de TVA de la DGFiP :</p>
+      <ul>
+        <li><strong><code>380</code> :</strong> Facture commerciale standard.</li>
+        <li><strong><code>381</code> :</strong> Avoir commercial (montants positifs dans un <code>ubl:CreditNote</code> ou dans un CII <code>TypeCode=381</code>, avec référence recommandée/obligatoire à la facture d'origine dans <strong><code>BT-25</code></strong>).</li>
+        <li><strong><code>384</code> :</strong> Facture rectificative (annule et remplace une facture erronée référencée dans <code>BT-25</code>).</li>
+        <li><strong><code>386</code> :</strong> Facture d'acompte (très surveillée en France car la TVA sur les prestations de services et livraisons de biens est désormais exigible dès l'encaissement de l'acompte !).</li>
+        <li><strong><code>389</code> :</strong> Autofacturation (facture émise par l'acheteur au nom du vendeur).</li>
+      </ul>
+    
+
+      <h2>2. Exemple XML erroné vs conforme (UBL &amp; CII)</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Erreur : Avoir émis avec TypeCode 380 et montants négatifs incohérents sans référence BT-25</div>
+          <pre><code>&lt;rsm:ExchangedDocument&gt;
+  &lt;ram:ID&gt;AV-2026-014&lt;/ram:ID&gt;
+  &lt;!-- Mauvaise pratique : utiliser 380 pour un avoir empêche le filtrage comptable et bancaire --&gt;
+  &lt;ram:TypeCode&gt;380&lt;/ram:TypeCode&gt;
+&lt;/rsm:ExchangedDocument&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Avoir Factur-X CII conforme (TypeCode 381 + référence à la facture initiale BT-25)</div>
+          <pre><code>&lt;rsm:ExchangedDocument&gt;
+  &lt;ram:ID&gt;AV-2026-014&lt;/ram:ID&gt;
+  &lt;ram:TypeCode&gt;381&lt;/ram:TypeCode&gt;
+  &lt;ram:IssueDateTime&gt;&lt;udt:DateTimeString format=&quot;102&quot;&gt;20261120&lt;/udt:DateTimeString&gt;&lt;/ram:IssueDateTime&gt;
+&lt;/rsm:ExchangedDocument&gt;
+...
+&lt;ram:ApplicableHeaderTradeSettlement&gt;
+  &lt;ram:InvoiceCurrencyCode&gt;EUR&lt;/ram:InvoiceCurrencyCode&gt;
+  &lt;ram:InvoiceReferencedDocument&gt;
+    &lt;ram:IssuerAssignedID&gt;FX-FR-2026-077&lt;/ram:IssuerAssignedID&gt;
+    &lt;ram:FormattedIssueDateTime&gt;
+      &lt;qdt:DateTimeString format=&quot;102&quot;&gt;20261110&lt;/qdt:DateTimeString&gt;
+    &lt;/ram:FormattedIssueDateTime&gt;
+  &lt;/ram:InvoiceReferencedDocument&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Correction ERP, Comptabilité &amp; Jira Service Management</h2>
+      
+      <p>Lorsqu'un avoir <code>381</code> arrive dans Jira, <strong>BelegSight</strong> l'identifie visuellement dans le panneau de ticket et l'exclut automatiquement des lots de virements sortants <code>SEPA pain.001</code> afin d'éviter tout double décaissement accidentel.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Testez votre fichier Factur-X ou XML immédiatement (0 octet envoyé)</strong>
+          <p>Glissez votre PDF/A-3 ou votre XML dans notre validateur 100 % local navigateur, ou automatisez la validation dans Jira &amp; JSM avec BelegSight.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+      </div>
+
+      <h2>4. Questions fréquentes (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Les montants d’un avoir (TypeCode 381) doivent-ils être positifs ou négatifs dans le XML ?</h3>
+          <p>Dans la norme EN 16931 standard (aussi bien dans ubl:CreditNote que dans CII TypeCode 381), les quantités et les totaux sont exprimés en valeurs positives : c’est le code 381 qui indique le sens comptable « Avoir / Crédit ».</p>
+        </div>
+        <div class="faq-item">
+          <h3>Pourquoi le code 386 (facture d’acompte) est-il si important en France ?</h3>
+          <p>Depuis l’harmonisation de l’article 269 du CGI, la TVA est exigible dès l’encaissement des acomptes même sur les livraisons de biens : les Plateformes Agréées utilisent les codes 386 et les statuts d’encaissement pour le e-reporting TVA.</p>
+        </div>
+
+      <h2>Guides et règles associés</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-17</span><span class="bs-code-tag">BT-3</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-17-rechnungsart-bt-3-typecode-380-381-384-875.html">BR-DE-17: Nicht zulässiger InvoiceTypeCode (BT-3) in XRechnung</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">BR-CO-10</span><span class="bs-code-tag">BR-CO-13</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-en16931-br-co-10-br-co-15-ecart-arrondi-tva-factur-x.html">BR-CO-10 à BR-CO-17 : Rejets d’arrondis HT, TVA et TTC en Factur-X / UBL</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">pain.001.001.09</span><span class="bs-code-tag">CFONB</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-sepa-pain-001-001-09-virement-xml-accents-iban-bicfi.html">Virement SEPA pain.001.001.09 rejeté : Accents français, &lt;BICFI&gt; &amp; CtrlSum</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

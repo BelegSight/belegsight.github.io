@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Leitweg-ID Prüfziffer ungültig (MOD 97-10 Berechnung &amp; XRechnung BT-10 Fehler)</title>
+  <meta name="description" content="Aufbau der deutschen Leitweg-ID (Grobadressierung, Feinadressierung, zweistellige Prüfziffer nach ISO/IEC 7064 MOD 97-10) und Behebung von Prüfziffernfehlern in BT-10." />
+  <link rel="canonical" href="https://belegsight.github.io/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Leitweg-ID Prüfziffer ungültig (MOD 97-10 Berechnung &amp; XRechnung BT-10 Fehler)" />
+  <meta property="og:description" content="Aufbau der deutschen Leitweg-ID (Grobadressierung, Feinadressierung, zweistellige Prüfziffer nach ISO/IEC 7064 MOD 97-10) und Behebung von Prüfziffernfehlern in BT-10." />
+  <meta property="og:url" content="https://belegsight.github.io/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Leitweg-ID Prüfziffer ungültig (MOD 97-10 Berechnung & XRechnung BT-10 Fehler)","description":"Aufbau der deutschen Leitweg-ID (Grobadressierung, Feinadressierung, zweistellige Prüfziffer nach ISO/IEC 7064 MOD 97-10) und Behebung von Prüfziffernfehlern in BT-10.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Darf eine Feinadressierung in der Leitweg-ID auch Buchstaben enthalten?","acceptedAnswer":{"@type":"Answer","text":"Ja, alphanumerische Zeichen A–Z und 0–9 (maximal 30 Zeichen) sind in der Feinadressierung zulässig. Bei der MOD-97-10-Prüfziffernberechnung wird A=10, B=11 bis Z=35 umgesetzt."}},{"@type":"Question","name":"Blockiert eine falsche Leitweg-ID auch B2B-Kreditorenworkflows?","acceptedAnswer":{"@type":"Answer","text":"Ja, wenn das empfangende System (oder ein öffentliches Portal wie ZRE/OZG-RE) die Prüfziffer validiert, wird die Rechnung technisch abgewiesen und gilt umsatzsteuerlich als nicht zugestellt."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-DE-LEITWEG-CHECKSUM</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-DE-LEITWEG-CHECKSUM</span><span class="bs-code-tag">BT-10</span><span class="bs-code-tag">MOD 97-10</span><span class="bs-code-tag">Leitweg-ID</span></div>
+      <h1>Leitweg-ID Prüfziffer ungültig (MOD 97-10 Berechnung &amp; XRechnung BT-10 Fehler)</h1>
+      <p style="font-size:17px;color:var(--muted);">Jede deutsche Leitweg-ID endet mit einem Bindestrich und einer zweistelligen Prüfziffer nach ISO/IEC 7064 MOD 97-10. Zahlendreher führen zur sofortigen Portal-Ablehnung.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>KoSIT Leitweg-ID Spezifikation / XRechnung 3.0</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-DE-LEITWEG-CHECKSUM, BT-10, MOD 97-10, Leitweg-ID</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-10 (cbc:BuyerReference / ram:BuyerReference)</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cbc:BuyerReference</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerReference</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Eine deutsche <strong>Leitweg-ID</strong> besteht aus bis zu drei durch Bindestrich getrennten Blöcken: <code>[Grobadressierung]-[Feinadressierung]-[Prüfziffer]</code> (z. B. <code>04011000-1234512345-06</code> oder ohne Feinadressierung <code>991-01122-48</code>).</p>
+      <p>Die zweistellige Endziffer wird exakt wie bei einer IBAN nach <strong>ISO/IEC 7064 MOD 97-10</strong> berechnet:</p>
+      <ol>
+        <li>Grobadressierung und Feinadressierung ohne Bindestriche aneinanderhängen (Großbuchstaben <code>A..Z</code> werden durch <code>10..35</code> ersetzt).</li>
+        <li>Am Ende die Ziffernfolge <code>00</code> anhängen.</li>
+        <li>Ganzzahligen Divisionsrest modulo <code>97</code> berechnen und von <code>98</code> abziehen: <code>Prüfziffer = 98 - (Zahl mod 97)</code> (zweistellig mit führender Null formatiert, z. B. <code>06</code>).</li>
+      </ol>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhafte Leitweg-ID (Tippfehler in der Endziffer -99 statt -06)</div>
+          <pre><code>&lt;!-- 04011000123451234500 mod 97 = 92 -&gt; 98 - 92 = 06 (NICHT 99!) --&gt;
+&lt;cbc:BuyerReference&gt;04011000-1234512345-99&lt;/cbc:BuyerReference&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Gültige Leitweg-ID mit korrekter MOD 97-10 Prüfziffer (-06)</div>
+          <pre><code>&lt;cbc:BuyerReference&gt;04011000-1234512345-06&lt;/cbc:BuyerReference&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>Sowohl unser kostenloser <strong>Browser-Live-Validator</strong> auf dieser Website als auch <strong>BelegSight für Jira &amp; JSM</strong> prüfen jede Leitweg-ID in <code>BT-10</code> deterministisch per BigInt-Arithmetik und zeigen Ihnen bei einem Tippfehler sofort die erwartete zweistellige Prüfziffer an.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Darf eine Feinadressierung in der Leitweg-ID auch Buchstaben enthalten?</h3>
+          <p>Ja, alphanumerische Zeichen A–Z und 0–9 (maximal 30 Zeichen) sind in der Feinadressierung zulässig. Bei der MOD-97-10-Prüfziffernberechnung wird A=10, B=11 bis Z=35 umgesetzt.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Blockiert eine falsche Leitweg-ID auch B2B-Kreditorenworkflows?</h3>
+          <p>Ja, wenn das empfangende System (oder ein öffentliches Portal wie ZRE/OZG-RE) die Prüfziffer validiert, wird die Rechnung technisch abgewiesen und gilt umsatzsteuerlich als nicht zugestellt.</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-15</span><span class="bs-code-tag">BT-10</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html">BR-DE-15: Käuferreferenz / Leitweg-ID (BT-10) fehlt</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-26</span><span class="bs-code-tag">BR-DE-27</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-26-elektronische-adresse-bt-34-bt-49-eas.html">BR-DE-26 / BT-34 &amp; BT-49: Elektronische Adresse (EndpointID / EAS) fehlt</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">XRechnung 3.0</span><span class="bs-code-tag">§ 14 UStG</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 in Jira &amp; Jira Service Management prüfen und freigeben (§ 14 UStG 2027)</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Innergemeinschaftliche Lieferung in XRechnung &amp; ZUGFeRD: Fehler BR-IC (Kategorie K) lösen</title>
+  <meta name="description" content="Steuerfreie innergemeinschaftliche Warenlieferungen (§ 4 Nr. 1b i.V.m. § 6a UStG) mit EN 16931 Steuerkategorie K, beiden EU-USt-IdNr. (BT-31 &amp; BT-48) und Leistungsdatum (BT-72) abbilden." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-ic-innergemeinschaftliche-lieferung-steuerkategorie-k.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Innergemeinschaftliche Lieferung in XRechnung &amp; ZUGFeRD: Fehler BR-IC (Kategorie K) lösen" />
+  <meta property="og:description" content="Steuerfreie innergemeinschaftliche Warenlieferungen (§ 4 Nr. 1b i.V.m. § 6a UStG) mit EN 16931 Steuerkategorie K, beiden EU-USt-IdNr. (BT-31 &amp; BT-48) und Leistungsdatum (BT-72) abbilden." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-ic-innergemeinschaftliche-lieferung-steuerkategorie-k.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Innergemeinschaftliche Lieferung in XRechnung & ZUGFeRD: Fehler BR-IC (Kategorie K) lösen","description":"Steuerfreie innergemeinschaftliche Warenlieferungen (§ 4 Nr. 1b i.V.m. § 6a UStG) mit EN 16931 Steuerkategorie K, beiden EU-USt-IdNr. (BT-31 & BT-48) und Leistungsdatum (BT-72) abbilden.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-ic-innergemeinschaftliche-lieferung-steuerkategorie-k.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was ist der Unterschied zwischen Steuerkategorie K, G, E und Z in EN 16931?","acceptedAnswer":{"@type":"Answer","text":"K = Innergemeinschaftliche Lieferung im EWR; G = Steuerfreie Ausfuhrlieferung ins Drittland (z. B. Schweiz); E = Nationale Steuerbefreiung (z. B. § 4 Nr. 14 Heilbehandlung oder § 19 Kleinunternehmer); Z = Nullsteuersatz (z. B. § 12 Abs. 3 UStG Photovoltaik 0 %)."}},{"@type":"Question","name":"Übergibt BelegSight ausländische EU-USt-IdNr. automatisch an DATEV?","acceptedAnswer":{"@type":"Answer","text":"Ja. Bei nicht-deutschen EU-USt-IdNr. (z. B. ATU..., FR..., NL...) befüllt der DATEV-EXTF-Export automatisch die Spalten EU-Land u. UStID (Ursprung/Bestimmung)."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-IC-01</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-IC-01</span><span class="bs-code-tag">BR-IC-02</span><span class="bs-code-tag">BR-IC-03</span><span class="bs-code-tag">BR-IC-11</span><span class="bs-code-tag">Category K</span><span class="bs-code-tag">VATEX-EU-IC</span></div>
+      <h1>Innergemeinschaftliche Lieferung in XRechnung &amp; ZUGFeRD: Fehler BR-IC (Kategorie K) lösen</h1>
+      <p style="font-size:17px;color:var(--muted);">Für innergemeinschaftliche Warenlieferungen innerhalb der EU ist Kategorie K vorgeschrieben — inklusive zwingender EU-USt-IdNr. für Verkäufer (BT-31), Käufer (BT-48) und Lieferdatum (BT-72 / BG-14).</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>CEN EN 16931 (BR-IC-01..12)</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-IC-01, BR-IC-02, BR-IC-03, BR-IC-11, Category K, VATEX-EU-IC</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-118 = K, BT-31, BT-48, BT-72 / BT-73 / BT-74, BT-120 / BT-121</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cbc:ID=&quot;K&quot;]</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:ApplicableTradeTax[ram:CategoryCode=&quot;K&quot;]</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Warenlieferungen zwischen zwei Unternehmen in unterschiedlichen EU-Mitgliedstaaten (z. B. Österreich → Deutschland oder Frankreich → Deutschland) nutzen in EN 16931 den Steuerkategoriecode <strong><code>K</code> (VAT exempt for EEA intra-community supply of goods and services)</strong>. Häufige Ablehnungsgründe sind:</p>
+      <ul>
+        <li><code>BR-IC-02 &amp; BR-IC-03</code>: Sowohl <strong>Verkäufer-USt-IdNr. (<code>BT-31</code>)</strong> als auch <strong>Käufer-USt-IdNr. (<code>BT-48</code>)</strong> müssen mit gültigem Länderpräfix angegeben sein (nationale Steuernummern genügen hier nicht!).</li>
+        <li><code>BR-IC-11 / BR-IC-12</code>: Das <strong>tatsächliche Lieferdatum (<code>BT-72</code>)</strong> oder der Abrechnungszeitraum (<code>BT-73</code> / <code>BT-74</code>) sowie das Lieferland (<code>BT-80</code>) sind Pflicht!</li>
+        <li><code>BR-IC-10</code>: Befreiungsgrund in <code>BT-120</code> (z. B. <em>„Steuerfreie innergemeinschaftliche Lieferung gem. § 4 Nr. 1b i.V.m. § 6a UStG“</em>) oder Code <code>VATEX-EU-IC</code>.</li>
+      </ul>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhaft: Kategorie K ohne Käufer-USt-IdNr. (BT-48) und ohne Lieferdatum (BT-72)</div>
+          <pre><code>&lt;!-- FEHLER BR-IC-03 &amp; BR-IC-11: Käufer hat keine PartyTaxScheme/CompanyID (BT-48) und cac:Delivery fehlt --&gt;
+&lt;cac:TaxCategory&gt;
+  &lt;cbc:ID&gt;K&lt;/cbc:ID&gt;
+  &lt;cbc:Percent&gt;0.00&lt;/cbc:Percent&gt;
+  &lt;cac:TaxScheme&gt;&lt;cbc:ID&gt;VAT&lt;/cbc:ID&gt;&lt;/cac:TaxScheme&gt;
+&lt;/cac:TaxCategory&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Vollständige innergemeinschaftliche Lieferung (UBL 2.1)</div>
+          <pre><code>&lt;cac:Delivery&gt;
+  &lt;cbc:ActualDeliveryDate&gt;2026-11-14&lt;/cbc:ActualDeliveryDate&gt;
+  &lt;cac:DeliveryLocation&gt;
+    &lt;cac:Address&gt;
+      &lt;cac:Country&gt;&lt;cbc:IdentificationCode&gt;DE&lt;/cbc:IdentificationCode&gt;&lt;/cac:Country&gt;
+    &lt;/cac:Address&gt;
+  &lt;/cac:DeliveryLocation&gt;
+&lt;/cac:Delivery&gt;
+...
+&lt;cac:TaxSubtotal&gt;
+  &lt;cbc:TaxableAmount currencyID=&quot;EUR&quot;&gt;4800.00&lt;/cbc:TaxableAmount&gt;
+  &lt;cbc:TaxAmount currencyID=&quot;EUR&quot;&gt;0.00&lt;/cbc:TaxAmount&gt;
+  &lt;cac:TaxCategory&gt;
+    &lt;cbc:ID&gt;K&lt;/cbc:ID&gt;
+    &lt;cbc:Percent&gt;0.00&lt;/cbc:Percent&gt;
+    &lt;cbc:TaxExemptionReasonCode&gt;VATEX-EU-IC&lt;/cbc:TaxExemptionReasonCode&gt;
+    &lt;cbc:TaxExemptionReason&gt;Steuerfreie innergemeinschaftliche Lieferung (§ 4 Nr. 1b UStG)&lt;/cbc:TaxExemptionReason&gt;
+    &lt;cac:TaxScheme&gt;&lt;cbc:ID&gt;VAT&lt;/cbc:ID&gt;&lt;/cac:TaxScheme&gt;
+  &lt;/cac:TaxCategory&gt;
+&lt;/cac:TaxSubtotal&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>Für Drittlandsexporte außerhalb des EWR (z. B. Schweiz <code>CH</code>, USA <code>US</code>, Großbritannien <code>GB</code>) darf <strong>nicht</strong> Kategorie <code>K</code> verwendet werden — nutzen Sie dort stattdessen Kategorie <strong><code>G</code> (Free export item, tax not charged)</strong>!</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Was ist der Unterschied zwischen Steuerkategorie K, G, E und Z in EN 16931?</h3>
+          <p>K = Innergemeinschaftliche Lieferung im EWR; G = Steuerfreie Ausfuhrlieferung ins Drittland (z. B. Schweiz); E = Nationale Steuerbefreiung (z. B. § 4 Nr. 14 Heilbehandlung oder § 19 Kleinunternehmer); Z = Nullsteuersatz (z. B. § 12 Abs. 3 UStG Photovoltaik 0 %).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Übergibt BelegSight ausländische EU-USt-IdNr. automatisch an DATEV?</h3>
+          <p>Ja. Bei nicht-deutschen EU-USt-IdNr. (z. B. ATU..., FR..., NL...) befüllt der DATEV-EXTF-Export automatisch die Spalten EU-Land u. UStID (Ursprung/Bestimmung).</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-AE-01</span><span class="bs-code-tag">BR-AE-05</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html">BR-AE-01..10: § 13b UStG Reverse Charge (Steuerkategorie AE)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-16</span><span class="bs-code-tag">VAT-ID-SELLER</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-16-ust-idnr-steuernummer-bt-31-bt-32.html">BR-DE-16: Verkäufer USt-IdNr. (BT-31) oder Steuernummer (BT-32) fehlt</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">DATEV EXTF 700</span><span class="bs-code-tag">Format 13</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/datev-extf-fehler-bu-schluessel-9-8-94-sachkontenlaenge-skr03-skr04.html">DATEV EXTF Buchungsstapel Fehler: Header, BU-Schlüssel &amp; Sachkontenlänge</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

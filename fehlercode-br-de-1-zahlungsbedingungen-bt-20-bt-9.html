@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>XRechnung Fehler BR-DE-1 beheben: Zahlungsbedingungen (BT-20) / Fälligkeit (BT-9)</title>
+  <meta name="description" content="Lösung für XRechnung Fehler BR-DE-1: Angabe von Zahlungsbedingungen (BT-20) oder Fälligkeitsdatum (BT-9) inklusive Skonto-Syntax in UBL 2.1 und UN/CEFACT CII." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-de-1-zahlungsbedingungen-bt-20-bt-9.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="XRechnung Fehler BR-DE-1 beheben: Zahlungsbedingungen (BT-20) / Fälligkeit (BT-9)" />
+  <meta property="og:description" content="Lösung für XRechnung Fehler BR-DE-1: Angabe von Zahlungsbedingungen (BT-20) oder Fälligkeitsdatum (BT-9) inklusive Skonto-Syntax in UBL 2.1 und UN/CEFACT CII." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-de-1-zahlungsbedingungen-bt-20-bt-9.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"XRechnung Fehler BR-DE-1 beheben: Zahlungsbedingungen (BT-20) / Fälligkeit (BT-9)","description":"Lösung für XRechnung Fehler BR-DE-1: Angabe von Zahlungsbedingungen (BT-20) oder Fälligkeitsdatum (BT-9) inklusive Skonto-Syntax in UBL 2.1 und UN/CEFACT CII.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-de-1-zahlungsbedingungen-bt-20-bt-9.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie wird Skonto in XRechnung 3.0 gemäß BR-DE-18 codiert?","acceptedAnswer":{"@type":"Answer","text":"In BT-20 wird pro Skontostufe eine strukturierte Zeile im Format #SKONTO#TAGE=14#PROZENT=2.00# (optional mit #BASISBETRAG=1000.00#) vorangestellt, abgeschlossen mit einem #-Zeichen und Zeilenumbruch."}},{"@type":"Question","name":"Gilt BR-DE-1 auch bei bereits vollständig bezahlten Rechnungen (BT-115 = 0.00)?","acceptedAnswer":{"@type":"Answer","text":"In XRechnung prüft BR-CO-25 auf positiven Zahlbetrag; dennoch verlangen viele ERP-Eingangskonverter ein PaymentTerms-Element (z. B. „Bereits per Vorkasse/Kreditkarte beglichen“ in BT-20)."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-DE-1</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-DE-1</span><span class="bs-code-tag">BT-20</span><span class="bs-code-tag">BT-9</span><span class="bs-code-tag">PaymentTerms</span></div>
+      <h1>XRechnung Fehler BR-DE-1 beheben: Zahlungsbedingungen (BT-20) / Fälligkeit (BT-9)</h1>
+      <p style="font-size:17px;color:var(--muted);">Eine XRechnung mit positivem Zahlbetrag benötigt zwingend entweder ein Fälligkeitsdatum (BT-9) oder textuelle Zahlungsbedingungen (BT-20).</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>KoSIT XRechnung 3.0 (BR-DE-1)</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-DE-1, BT-20, BT-9, PaymentTerms</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-9 (Due date), BT-20 (Payment terms)</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cbc:DueDate | /ubl:Invoice/cac:PaymentTerms/cbc:Note</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:SpecifiedTradePaymentTerms/ram:DueDateDateTime | ram:Description</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Gemäß Geschäftsregel <code>BR-DE-1</code> (sowie <code>BR-CO-25</code> der Grundnorm EN 16931 bei positivem Zahlbetrag <code>BT-115 &gt; 0</code>) muss jede XRechnung dem Rechnungsempfänger mitteilen, bis wann oder zu welchen Konditionen gezahlt werden muss. Fehlen sowohl das <strong>Fälligkeitsdatum (<code>BT-9</code>)</strong> als auch der <strong>Freitext Zahlungsbedingungen (<code>BT-20</code>)</strong>, schlägt die Validierung fehl.</p>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhaftes XML (weder DueDate noch PaymentTerms vorhanden)</div>
+          <pre><code>&lt;cbc:IssueDate&gt;2026-11-16&lt;/cbc:IssueDate&gt;
+&lt;!-- FEHLER bei BT-115 &gt; 0.00: Weder cbc:DueDate (BT-9) noch cac:PaymentTerms/cbc:Note (BT-20) angegeben --&gt;
+&lt;cbc:InvoiceTypeCode&gt;380&lt;/cbc:InvoiceTypeCode&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Korrektes XML (Fälligkeitsdatum BT-9 + strukturierter Skonto-/Zahlungstext BT-20)</div>
+          <pre><code>&lt;cbc:IssueDate&gt;2026-11-16&lt;/cbc:IssueDate&gt;
+&lt;cbc:DueDate&gt;2026-12-16&lt;/cbc:DueDate&gt;
+...
+&lt;cac:PaymentTerms&gt;
+  &lt;cbc:Note&gt;#SKONTO#TAGE=14#PROZENT=2.00#
+Zahlbar innerhalb von 30 Tagen netto ohne Abzug.&lt;/cbc:Note&gt;
+&lt;/cac:PaymentTerms&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>Für eine reibungslose Kreditorenfreigabe (z. B. Fälligkeitssteuerung in Jira Service Management und automatischer <code>DATEV EXTF Belegfeld 2</code>- sowie <code>SEPA ReqdExctnDt</code>-Übergabe) empfiehlt es sich dringend, <strong>immer ein konkretes ISO-Kalenderdatum <code>YYYY-MM-DD</code> in <code>BT-9</code></strong> zu übergeben.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Wie wird Skonto in XRechnung 3.0 gemäß BR-DE-18 codiert?</h3>
+          <p>In BT-20 wird pro Skontostufe eine strukturierte Zeile im Format #SKONTO#TAGE=14#PROZENT=2.00# (optional mit #BASISBETRAG=1000.00#) vorangestellt, abgeschlossen mit einem #-Zeichen und Zeilenumbruch.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Gilt BR-DE-1 auch bei bereits vollständig bezahlten Rechnungen (BT-115 = 0.00)?</h3>
+          <p>In XRechnung prüft BR-CO-25 auf positiven Zahlbetrag; dennoch verlangen viele ERP-Eingangskonverter ein PaymentTerms-Element (z. B. „Bereits per Vorkasse/Kreditkarte beglichen“ in BT-20).</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-23</span><span class="bs-code-tag">IBAN-MOD97</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-23-zahlungsart-bt-81-iban-bt-84-sepa.html">BR-DE-23 &amp; IBAN-MOD97: SEPA-Überweisung (BT-81=58) &amp; IBAN (BT-84) Fehler</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">DATEV EXTF</span><span class="bs-code-tag">v700</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/datev-extf-buchungsstapel-jira-export.html">DATEV EXTF Buchungsstapel (SKR03 / SKR04) aus Jira &amp; JSM exportieren — BelegSight</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">SEPA pain.001.001.09</span><span class="bs-code-tag">pain.001.001.03</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/sepa-pain-001-jira-zahlungsverkehr.html">SEPA pain.001.001.09 Sammelüberweisung XML aus Jira generieren — BelegSight</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

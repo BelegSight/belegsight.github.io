@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>§ 13b UStG Reverse Charge in XRechnung &amp; ZUGFeRD 2.3: Fehler BR-AE-01 bis BR-AE-10 lösen</title>
+  <meta name="description" content="Korrekte Codierung der Steuerschuldnerschaft des Leistungsempfängers (§ 13b UStG) mit Steuerkategorie AE, 0% Steuersatz, Befreiungsgrund (BT-120) und DATEV BU-Schlüssel 94." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="§ 13b UStG Reverse Charge in XRechnung &amp; ZUGFeRD 2.3: Fehler BR-AE-01 bis BR-AE-10 lösen" />
+  <meta property="og:description" content="Korrekte Codierung der Steuerschuldnerschaft des Leistungsempfängers (§ 13b UStG) mit Steuerkategorie AE, 0% Steuersatz, Befreiungsgrund (BT-120) und DATEV BU-Schlüssel 94." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"§ 13b UStG Reverse Charge in XRechnung & ZUGFeRD 2.3: Fehler BR-AE-01 bis BR-AE-10 lösen","description":"Korrekte Codierung der Steuerschuldnerschaft des Leistungsempfängers (§ 13b UStG) mit Steuerkategorie AE, 0% Steuersatz, Befreiungsgrund (BT-120) und DATEV BU-Schlüssel 94.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welche Kategorie muss in den einzelnen Rechnungspositionen (BT-151) stehen?","acceptedAnswer":{"@type":"Answer","text":"Gemäß BR-AE-01 muss jede zugehörige Rechnungsposition in BT-151 ebenfalls CategoryCode = AE und Steuersatz 0.00 tragen."}},{"@type":"Question","name":"Welchen BU-Schlüssel verwendet DATEV für § 13b UStG mit vollem Vorsteuerabzug?","acceptedAnswer":{"@type":"Answer","text":"DATEV nutzt den Steuerschlüssel / BU-Schlüssel 94 (19 % Umsatzsteuer und 19 % Vorsteuer nach § 13b UStG) in Verbindung mit dem jeweiligen Automatikkonto oder Sachkonto."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-AE-01</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-AE-01</span><span class="bs-code-tag">BR-AE-05</span><span class="bs-code-tag">BR-AE-09</span><span class="bs-code-tag">BR-AE-10</span><span class="bs-code-tag">Category AE</span><span class="bs-code-tag">§ 13b UStG</span><span class="bs-code-tag">BU 94</span></div>
+      <h1>§ 13b UStG Reverse Charge in XRechnung &amp; ZUGFeRD 2.3: Fehler BR-AE-01 bis BR-AE-10 lösen</h1>
+      <p style="font-size:17px;color:var(--muted);">Bei § 13b UStG (Reverse Charge) verlangt EN 16931 den Steuerkategoriecode AE, exakt 0,00 % Steuersatz, 0,00 EUR Steuerbetrag, beide Steuernummern/USt-IdNr. sowie einen Befreiungstext in BT-120.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>CEN EN 16931 (BR-AE-01..10) / § 13b UStG</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-AE-01, BR-AE-05, BR-AE-09, BR-AE-10, Category AE, § 13b UStG, BU 94</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-118 = AE, BT-119 = 0, BT-117 = 0.00, BT-120 / BT-121, BT-31 &amp; BT-48</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cbc:ID=&quot;AE&quot;]</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:ApplicableTradeTax[ram:CategoryCode=&quot;AE&quot;]</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Bei Eingangsrechnungen ausländischer B2B-Dienstleister (z. B. SaaS-/Cloud-Lizenzen wie Atlassian, AWS, Beratungsleistungen im EU-Binnenmarkt) oder inländischen Bauleistungen nach <code>§ 13b UStG</code> geht die Steuerschuld auf den Leistungsempfänger über. Wer hier einfach Kategorie <code>S</code> mit <code>0 %</code> verwendet, kassiert den Fehler <code>BR-S-05</code>! Für Reverse Charge gilt zwingend Kategorie <strong><code>AE</code> (VAT Reverse Charge)</strong> mit folgenden Regeln:</p>
+      <ul>
+        <li><code>BR-AE-05</code>: Steuersatz <code>BT-119</code> muss exakt <code>0</code> bzw. <code>0.00</code> sein; Steuerbetrag <code>BT-117</code> = <code>0.00</code>.</li>
+        <li><code>BR-AE-02 / 03 / 04</code>: Sowohl Verkäufer-Steuer-ID (<code>BT-31</code>/<code>BT-32</code>) als auch <strong>Käufer-USt-IdNr. (<code>BT-48</code>)</strong> müssen angegeben sein!</li>
+        <li><code>BR-AE-10</code>: Es muss entweder ein Befreiungsgrund-Freitext (<code>BT-120</code>, z. B. <em>„Steuerschuldnerschaft des Leistungsempfängers (§ 13b UStG)“</em>) oder der VATEX-Code <code>BT-121 = VATEX-EU-AE</code> enthalten sein.</li>
+      </ul>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhaft: 0 % Steuer mit Kategorie S (Standard Rate) statt AE codiert</div>
+          <pre><code>&lt;cac:TaxCategory&gt;
+  &lt;!-- FEHLER BR-S-05: Kategorie S darf niemals 0.00 % haben! --&gt;
+  &lt;cbc:ID&gt;S&lt;/cbc:ID&gt;
+  &lt;cbc:Percent&gt;0.00&lt;/cbc:Percent&gt;
+  &lt;cac:TaxScheme&gt;&lt;cbc:ID&gt;VAT&lt;/cbc:ID&gt;&lt;/cac:TaxScheme&gt;
+&lt;/cac:TaxCategory&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Korrekte § 13b Reverse-Charge-Codierung (AE + ExemptionReason BT-120)</div>
+          <pre><code>&lt;cac:TaxSubtotal&gt;
+  &lt;cbc:TaxableAmount currencyID=&quot;EUR&quot;&gt;2500.00&lt;/cbc:TaxableAmount&gt;
+  &lt;cbc:TaxAmount currencyID=&quot;EUR&quot;&gt;0.00&lt;/cbc:TaxAmount&gt;
+  &lt;cac:TaxCategory&gt;
+    &lt;cbc:ID&gt;AE&lt;/cbc:ID&gt;
+    &lt;cbc:Percent&gt;0.00&lt;/cbc:Percent&gt;
+    &lt;cbc:TaxExemptionReasonCode&gt;VATEX-EU-AE&lt;/cbc:TaxExemptionReasonCode&gt;
+    &lt;cbc:TaxExemptionReason&gt;Steuerschuldnerschaft des Leistungsempfängers (§ 13b UStG)&lt;/cbc:TaxExemptionReason&gt;
+    &lt;cac:TaxScheme&gt;&lt;cbc:ID&gt;VAT&lt;/cbc:ID&gt;&lt;/cac:TaxScheme&gt;
+  &lt;/cac:TaxCategory&gt;
+&lt;/cac:TaxSubtotal&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p><strong>Direkte DATEV-Automatisierung:</strong> Wenn <strong>BelegSight Advanced Edition</strong> in Jira eine Rechnung mit Steuerkategorie <code>AE</code> exportiert, ordnet die Engine im <code>DATEV EXTF Buchungsstapel</code> automatisch das §-13b-Aufwandskonto (<code>3123</code> in SKR03 bzw. <code>5923</code> in SKR04) sowie den <strong>DATEV BU-Schlüssel <code>94</code></strong> und die EU-Lieferanten-USt-IdNr. zu!</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Welche Kategorie muss in den einzelnen Rechnungspositionen (BT-151) stehen?</h3>
+          <p>Gemäß BR-AE-01 muss jede zugehörige Rechnungsposition in BT-151 ebenfalls CategoryCode = AE und Steuersatz 0.00 tragen.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Welchen BU-Schlüssel verwendet DATEV für § 13b UStG mit vollem Vorsteuerabzug?</h3>
+          <p>DATEV nutzt den Steuerschlüssel / BU-Schlüssel 94 (19 % Umsatzsteuer und 19 % Vorsteuer nach § 13b UStG) in Verbindung mit dem jeweiligen Automatikkonto oder Sachkonto.</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">DATEV EXTF 700</span><span class="bs-code-tag">Format 13</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/datev-extf-fehler-bu-schluessel-9-8-94-sachkontenlaenge-skr03-skr04.html">DATEV EXTF Buchungsstapel Fehler: Header, BU-Schlüssel &amp; Sachkontenlänge</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-IC-01</span><span class="bs-code-tag">BR-IC-02</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-ic-innergemeinschaftliche-lieferung-steuerkategorie-k.html">BR-IC-01..12: Innergemeinschaftliche Lieferung (Steuerkategorie K)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">BR-AE-01</span><span class="bs-code-tag">BR-IC-01</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-factur-x-autoliquidation-tva-ae-intracommunautaire-k.html">Autoliquidation de TVA (AE) &amp; Livraison intracommunautaire (K) en Factur-X</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

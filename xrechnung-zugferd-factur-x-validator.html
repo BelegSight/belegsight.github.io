@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>XRechnung 3.0, ZUGFeRD 2.3 &amp; Factur-X Validator (Kostenlos, 100% Lokal im Browser, 0 Byte Upload)</title>
+  <meta name="description" content="Prüfen Sie XRechnung 3.0 (.xml), ZUGFeRD 2.3 &amp; Factur-X 1.07 Hybrid-PDFs (.pdf) nach EN 16931, Leitweg-ID MOD 97-10 und PDF-vs-XML IBAN-Abweichungen zu 100% lokal im Browser ohne Server-Upload." />
+  <link rel="canonical" href="https://belegsight.github.io/xrechnung-zugferd-factur-x-validator.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="XRechnung 3.0, ZUGFeRD 2.3 &amp; Factur-X Validator (Kostenlos, 100% Lokal im Browser, 0 Byte Upload)" />
+  <meta property="og:description" content="Prüfen Sie XRechnung 3.0 (.xml), ZUGFeRD 2.3 &amp; Factur-X 1.07 Hybrid-PDFs (.pdf) nach EN 16931, Leitweg-ID MOD 97-10 und PDF-vs-XML IBAN-Abweichungen zu 100% lokal im Browser ohne Server-Upload." />
+  <meta property="og:url" content="https://belegsight.github.io/xrechnung-zugferd-factur-x-validator.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BelegSight Local E-Invoice Validator (XRechnung, ZUGFeRD, Factur-X, Peppol)","url":"https://belegsight.github.io/xrechnung-zugferd-factur-x-validator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any modern web browser (100% client-side execution)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+  <script src="/search.js" defer></script>
+  <script src="/checker.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <section class="hero" style="padding:44px 0 36px;">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge badge-green">🔒 DSGVO- &amp; GoBD-sicher • 0 Byte Server-Upload</span>
+        <span class="badge">DE / EN / FR • XRechnung 3.0 • ZUGFeRD 2.3 • Factur-X 1.07 • Peppol BIS 3.0</span>
+      </div>
+      <h1>XRechnung, ZUGFeRD &amp; Factur-X online im Browser prüfen — ohne Daten-Upload.</h1>
+      <p class="lead">
+        Sensible Eingangs- und Ausgangsrechnungen gehören auf keinen fremden Webserver. Unser Prüf-Kernel läuft zu <strong>100 % lokal im Arbeitsspeicher Ihres Browsers</strong> (inkl. binärer PDF/A-3-Extraktion, Leitweg-ID MOD 97-10 und PDF≠XML IBAN-Betrugsabgleich).
+      </p>
+    </div>
+  </section>
+  <main>
+    <div class="container">
+      
+    <div data-belegsight-checker data-autoload-sample="facturx-fraud"></div>
+
+    <article class="prose">
+      <h2>Was prüft der lokale BelegSight E-Rechnungs-Validator?</h2>
+      <ul>
+        <li><strong>CEN EN 16931 Summenlogik auf den Cent genau:</strong> Alle Kopfsummen (<a href="/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html"><code>BR-CO-10</code></a>, <a href="/fehlercode-br-co-13-gesamtnettobetrag-bt-109-nachlaesse-zuschlaege.html"><code>BR-CO-13</code></a>, <a href="/fehlercode-br-co-14-br-co-17-umsatzsteuer-bt-110-bt-117-rundung.html"><code>BR-CO-14</code> / <code>BR-CO-17</code></a>, <a href="/fehlercode-br-co-15-br-co-16-bruttobetrag-zahlbetrag-bt-112-bt-115.html"><code>BR-CO-15</code> / <code>BR-CO-16</code></a>) werden mit verlustfreier <code>BigInt</code>-Arithmetik validiert.</li>
+        <li><strong>Deutsche XRechnung 3.0 &amp; Leitweg-ID:</strong> Prüft Pflichtfelder wie <a href="/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html"><code>BR-DE-15</code></a>, <a href="/fehlercode-br-de-2-verkaeuferkontakt-bg-6-xrechnung.html"><code>BR-DE-2</code></a>, <a href="/fehlercode-br-de-16-ust-idnr-steuernummer-bt-31-bt-32.html"><code>BR-DE-16</code></a> sowie die <a href="/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html">ISO 7064 MOD 97-10 Prüfziffer</a>.</li>
+        <li><strong>Hybride ZUGFeRD 2.3 &amp; Factur-X 1.07 PDF/A-3 Analyse:</strong> Extrahiert direkt im Browser sowohl das eingebettete XML (<code>factur-x.xml</code> / <code>zugferd-invoice.xml</code>) als auch den sichtbaren PDF- Seitentext und warnt sofort bei manipulierten Empfänger-IBANs oder abweichenden Steuerbeträgen (<a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">§ 15 UStG Vorsteuerabzug</a>).</li>
+        <li><strong>Vorschau für DATEV EXTF &amp; SEPA pain.001.001.09:</strong> Testen Sie mit einem Klick, wie Ihre Rechnung als 125-spaltiger <a href="/datev-extf-fehler-bu-schluessel-9-8-94-sachkontenlaenge-skr03-skr04.html">DATEV-Buchungsstapel</a> und <a href="/sepa-pain-001-001-09-fehler-ctrlsum-endtoendid-sonderzeichen-dk.html">ISO-20022-Sammelüberweisung</a> aussieht.</li>
+      </ul>
+      <p>Alle 32 dokumentierten Fehlermeldungen und XML-Korrekturbeispiele finden Sie im <a href="/en16931-xrechnung-factur-x-fehlercodes.html"><strong>EN 16931, XRechnung &amp; Factur-X Fehlercode-Verzeichnis →</strong></a></p>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

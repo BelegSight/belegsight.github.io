@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>EN 16931 Fehler BR-CO-13 beheben: Gesamtnettobetrag (BT-109), Rabatte &amp; Zuschläge</title>
+  <meta name="description" content="Lösung für den Validierungsfehler BR-CO-13 in XRechnung und ZUGFeRD: Korrekte Verrechnung von Dokumenten-Nachlässen (BT-107) und Zuschlägen (BT-108) auf BT-109." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-co-13-gesamtnettobetrag-bt-109-nachlaesse-zuschlaege.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EN 16931 Fehler BR-CO-13 beheben: Gesamtnettobetrag (BT-109), Rabatte &amp; Zuschläge" />
+  <meta property="og:description" content="Lösung für den Validierungsfehler BR-CO-13 in XRechnung und ZUGFeRD: Korrekte Verrechnung von Dokumenten-Nachlässen (BT-107) und Zuschlägen (BT-108) auf BT-109." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-co-13-gesamtnettobetrag-bt-109-nachlaesse-zuschlaege.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"EN 16931 Fehler BR-CO-13 beheben: Gesamtnettobetrag (BT-109), Rabatte & Zuschläge","description":"Lösung für den Validierungsfehler BR-CO-13 in XRechnung und ZUGFeRD: Korrekte Verrechnung von Dokumenten-Nachlässen (BT-107) und Zuschlägen (BT-108) auf BT-109.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-co-13-gesamtnettobetrag-bt-109-nachlaesse-zuschlaege.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Darf AllowanceTotalAmount (BT-107) ein negatives Vorzeichen haben?","acceptedAnswer":{"@type":"Answer","text":"Nein! BT-107 wird als positiver Betrag übergeben (z. B. 50.00) und in der Formel BT-106 − BT-107 + BT-108 subtrahiert. Ein negativer Wert in BT-107 würde den Rabatt versehentlich addieren."}},{"@type":"Question","name":"Sind BT-107 und BT-108 Pflichtfelder, wenn es keine Zu- oder Abschläge gibt?","acceptedAnswer":{"@type":"Answer","text":"Nein, ohne Dokumentenrabatte oder -zuschläge können BT-107 und BT-108 weggelassen werden; dann gilt schlicht BT-109 = BT-106."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-CO-13</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-CO-13</span><span class="bs-code-tag">BT-109</span><span class="bs-code-tag">BT-107</span><span class="bs-code-tag">BT-108</span><span class="bs-code-tag">AllowanceTotalAmount</span></div>
+      <h1>EN 16931 Fehler BR-CO-13 beheben: Gesamtnettobetrag (BT-109), Rabatte &amp; Zuschläge</h1>
+      <p style="font-size:17px;color:var(--muted);">Wenn Kopfrabatte (BT-107) oder Versand-/Nebenkostenzuschläge (BT-108) gewährt werden, muss BT-109 centgenau BT-106 − BT-107 + BT-108 ergeben.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>CEN EN 16931 (BR-CO-13)</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-CO-13, BT-109, BT-107, BT-108, AllowanceTotalAmount</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-106, BT-107 (Allowances), BT-108 (Charges), BT-109 (TaxExclusiveAmount)</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TaxBasisTotalAmount</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Viele ERP-Exporte fügen zwar ein <code>&lt;cac:AllowanceCharge&gt;</code>-Element auf Dokumentenebene hinzu (z. B. 5 % Gesamtrabatt oder 9,90 EUR Frachtzuschlag), vergessen aber, die Summenfelder <code>AllowanceTotalAmount</code> (<code>BT-107</code>) bzw. <code>ChargeTotalAmount</code> (<code>BT-108</code>) im Summenblock mitzuführen — oder ziehen den Rabatt bereits von <code>BT-106</code> ab.</p>
+      <p>Die verbindliche EN-16931-Formel für <code>BR-CO-13</code> lautet:</p>
+      <pre><code>BT-109 (TaxExclusiveAmount) = BT-106 − BT-107 + BT-108</code></pre>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhaft: 50,00 EUR Rabatt in BT-109 abgezogen, aber BT-107 (AllowanceTotalAmount) fehlt</div>
+          <pre><code>&lt;cac:LegalMonetaryTotal&gt;
+  &lt;cbc:LineExtensionAmount currencyID=&quot;EUR&quot;&gt;1000.00&lt;/cbc:LineExtensionAmount&gt;
+  &lt;!-- FEHLER: AllowanceTotalAmount (50.00) fehlt, daher erwartet BR-CO-13 hier 1000.00 statt 950.00 --&gt;
+  &lt;cbc:TaxExclusiveAmount currencyID=&quot;EUR&quot;&gt;950.00&lt;/cbc:TaxExclusiveAmount&gt;
+  &lt;cbc:TaxInclusiveAmount currencyID=&quot;EUR&quot;&gt;1130.50&lt;/cbc:TaxInclusiveAmount&gt;
+  &lt;cbc:PayableAmount currencyID=&quot;EUR&quot;&gt;1130.50&lt;/cbc:PayableAmount&gt;
+&lt;/cac:LegalMonetaryTotal&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Korrekte Darstellung mit ausgewiesenem AllowanceTotalAmount (BT-107)</div>
+          <pre><code>&lt;cac:LegalMonetaryTotal&gt;
+  &lt;cbc:LineExtensionAmount currencyID=&quot;EUR&quot;&gt;1000.00&lt;/cbc:LineExtensionAmount&gt;
+  &lt;cbc:AllowanceTotalAmount currencyID=&quot;EUR&quot;&gt;50.00&lt;/cbc:AllowanceTotalAmount&gt;
+  &lt;cbc:ChargeTotalAmount currencyID=&quot;EUR&quot;&gt;0.00&lt;/cbc:ChargeTotalAmount&gt;
+  &lt;cbc:TaxExclusiveAmount currencyID=&quot;EUR&quot;&gt;950.00&lt;/cbc:TaxExclusiveAmount&gt;
+  &lt;cbc:TaxInclusiveAmount currencyID=&quot;EUR&quot;&gt;1130.50&lt;/cbc:TaxInclusiveAmount&gt;
+  &lt;cbc:PayableAmount currencyID=&quot;EUR&quot;&gt;1130.50&lt;/cbc:PayableAmount&gt;
+&lt;/cac:LegalMonetaryTotal&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>Denken Sie daran, dass jeder Dokumenten-Nachlass (<code>BG-20</code>) und Dokumenten-Zuschlag (<code>BG-21</code>) auch einen Umsatzsteuersatz (z. B. <code>19.00</code>, Kategorie <code>S</code>) trägt und in die Bemessungsgrundlage <code>BT-116</code> der Steueraufschlüsselung <code>BG-23</code> einfließen muss!</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Darf AllowanceTotalAmount (BT-107) ein negatives Vorzeichen haben?</h3>
+          <p>Nein! BT-107 wird als positiver Betrag übergeben (z. B. 50.00) und in der Formel BT-106 − BT-107 + BT-108 subtrahiert. Ein negativer Wert in BT-107 würde den Rabatt versehentlich addieren.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Sind BT-107 und BT-108 Pflichtfelder, wenn es keine Zu- oder Abschläge gibt?</h3>
+          <p>Nein, ohne Dokumentenrabatte oder -zuschläge können BT-107 und BT-108 weggelassen werden; dann gilt schlicht BT-109 = BT-106.</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-CO-10</span><span class="bs-code-tag">BR-LINE-CALC</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html">BR-CO-10: Summe der Positionsnettobeträge ≠ BT-106</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-CO-14</span><span class="bs-code-tag">BR-CO-17</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-co-14-br-co-17-umsatzsteuer-bt-110-bt-117-rundung.html">BR-CO-14 &amp; BR-CO-17: Umsatzsteuer-Rundung (BT-110 vs. BG-23)</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-CO-15</span><span class="bs-code-tag">BR-CO-16</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-co-15-br-co-16-bruttobetrag-zahlbetrag-bt-112-bt-115.html">BR-CO-15 &amp; BR-CO-16: Bruttobetrag (BT-112) &amp; Zahlbetrag (BT-115) falsch</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

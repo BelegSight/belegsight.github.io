@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>SEPA pain.001.001.09 XML Bank-Ablehnung beheben: CtrlSum, &lt;ReqdExctnDt&gt;&lt;Dt&gt;, &lt;BICFI&gt; &amp; Umlaute</title>
+  <meta name="description" content="Warum Firmenkunden-Banking &amp; EBICS (Sparkasse SFirm, VR-NetWorld, Deutsche Bank) SEPA pain.001.001.09 Dateien ablehnen: Schema-Unterschiede zu pain.001.001.03 und EPC-Zeichensatz." />
+  <link rel="canonical" href="https://belegsight.github.io/sepa-pain-001-001-09-fehler-ctrlsum-endtoendid-sonderzeichen-dk.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SEPA pain.001.001.09 XML Bank-Ablehnung beheben: CtrlSum, &lt;ReqdExctnDt&gt;&lt;Dt&gt;, &lt;BICFI&gt; &amp; Umlaute" />
+  <meta property="og:description" content="Warum Firmenkunden-Banking &amp; EBICS (Sparkasse SFirm, VR-NetWorld, Deutsche Bank) SEPA pain.001.001.09 Dateien ablehnen: Schema-Unterschiede zu pain.001.001.03 und EPC-Zeichensatz." />
+  <meta property="og:url" content="https://belegsight.github.io/sepa-pain-001-001-09-fehler-ctrlsum-endtoendid-sonderzeichen-dk.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SEPA pain.001.001.09 XML Bank-Ablehnung beheben: CtrlSum, \u003cReqdExctnDt>\u003cDt>, \u003cBICFI> & Umlaute","description":"Warum Firmenkunden-Banking & EBICS (Sparkasse SFirm, VR-NetWorld, Deutsche Bank) SEPA pain.001.001.09 Dateien ablehnen: Schema-Unterschiede zu pain.001.001.03 und EPC-Zeichensatz.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/sepa-pain-001-001-09-fehler-ctrlsum-endtoendid-sonderzeichen-dk.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was trägt man in DbtrAgt ein, wenn man keinen Auftraggeber-BIC angeben möchte (IBAN-Only)?","acceptedAnswer":{"@type":"Answer","text":"Sowohl in pain.001.001.03 als auch pain.001.001.09 wird in diesem Fall \u003cDbtrAgt>\u003cFinInstnId>\u003cOthr>\u003cId>NOTPROVIDED\u003c/Id>\u003c/Othr>\u003c/FinInstnId>\u003c/DbtrAgt> übergeben."}},{"@type":"Question","name":"Wie verhindert BelegSight Doppel- oder Fehlüberweisungen aus Jira?","acceptedAnswer":{"@type":"Answer","text":"Nur Vorgänge im konfigurierten Freigabestatus mit Prüfergebnis VALID, Währung EUR, Rechnungstyp != 381, Zahlbetrag > 0,00 EUR und MOD-97-geprüfter Empfänger-IBAN werden in die Zahlungsdatei aufgenommen."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>pain.001.001.09</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">pain.001.001.09</span><span class="bs-code-tag">CtrlSum</span><span class="bs-code-tag">NbOfTxs</span><span class="bs-code-tag">BICFI</span><span class="bs-code-tag">ReqdExctnDt</span><span class="bs-code-tag">EPC Zeichensatz</span></div>
+      <h1>SEPA pain.001.001.09 XML Bank-Ablehnung beheben: CtrlSum, &lt;ReqdExctnDt&gt;&lt;Dt&gt;, &lt;BICFI&gt; &amp; Umlaute</h1>
+      <p style="font-size:17px;color:var(--muted);">Beim Wechsel von pain.001.001.03 auf den aktuellen DK-Standard pain.001.001.09 haben sich &lt;ReqdExctnDt&gt;&lt;Dt&gt; und &lt;BICFI&gt; geändert; zudem lehnen Banken Umlaute und &amp;-Zeichen ohne korrekte Transliteration ab.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>ISO 20022 pain.001.001.09 (Deutsche Kreditwirtschaft Anlage 3 / EPC)</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>pain.001.001.09, CtrlSum, NbOfTxs, BICFI, ReqdExctnDt, EPC Zeichensatz</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>GrpHdr/CtrlSum, PmtInf/ReqdExctnDt/Dt, FinInstnId/BICFI, Cdtr/Nm, RmtInf/Ustrd</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/Document/CstmrCdtTrfInitn/PmtInf/CdtTrfTxInf</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>Generiert aus geprüften EUR EN-16931 Eingangsrechnungen</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Lehnt Ihr Banking-Client (SFirm, StarMoney Business, VR-NetWorld, EBICS-Portal) eine SEPA-Sammelüberweisung per XSD-Schemafehler ab, liegt fast immer eine von vier Ursachen vor:</p>
+      <ol>
+        <li><strong>Schema-Bruch <code>03</code> vs. <code>09</code> bei Ausführungsdatum &amp; BIC:</strong> In <code>pain.001.001.03</code> stand das Datum direkt in <code>&lt;ReqdExctnDt&gt;2026-11-28&lt;/ReqdExctnDt&gt;</code> und der BIC in <code>&lt;BIC&gt;</code>. In <strong><code>pain.001.001.09</code></strong> muss das Datum in <code>&lt;ReqdExctnDt&gt;&lt;Dt&gt;2026-11-28&lt;/Dt&gt;&lt;/ReqdExctnDt&gt;</code> geschachtelt sein und das BIC-Tag heißt <strong><code>&lt;BICFI&gt;</code></strong>!</li>
+        <li><strong>Nicht erlaubte Sonderzeichen im Empfängernamen / Verwendungszweck:</strong> Der klassische EPC-SEPA-Zeichensatz erlaubt nur <code>A-Z a-z 0-9 / - ? : ( ) . , ' +</code> und Leerzeichen. Ein kaufmännisches <code>&amp;</code> in <code>AlpenCloud &amp; Partner GmbH</code> oder polnische/französische Akzente (<code>Ł</code>, <code>É</code>) sowie deutsche Umlaute (<code>ä, ö, ü, ß</code>) müssen vorab sauber transliteriert werden (z. B. <code>ae, oe, ue, ss, +</code>).</li>
+        <li><strong>Abweichung bei <code>CtrlSum</code> oder <code>NbOfTxs</code>:</strong> Sowohl im <code>&lt;GrpHdr&gt;</code> als auch in <code>&lt;PmtInf&gt;</code> müssen Anzahl und exakte Punkt-Dezimaleurosumme aller Einzeltransaktionen übereinstimmen.</li>
+        <li><strong>Längenüberschreitung bei <code>EndToEndId</code> (max. 35 Zeichen) oder <code>Ustrd</code> (max. 140 Zeichen).</strong></li>
+      </ol>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Fehlerhaftes pain.001.001.09 (altes &lt;BIC&gt;-Tag und flaches &lt;ReqdExctnDt&gt;)</div>
+          <pre><code>&lt;Document xmlns=&quot;urn:iso:std:iso:20022:tech:xsd:pain.001.001.09&quot;&gt;
+  ...
+  &lt;!-- XSD-FEHLER in v09: &lt;Dt&gt; fehlt und &lt;BIC&gt; heißt in v09 &lt;BICFI&gt; --&gt;
+  &lt;ReqdExctnDt&gt;2026-11-28&lt;/ReqdExctnDt&gt;
+  &lt;DbtrAgt&gt;&lt;FinInstnId&gt;&lt;BIC&gt;COBADEFFXXX&lt;/BIC&gt;&lt;/FinInstnId&gt;&lt;/DbtrAgt&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ XSD-valides pain.001.001.09 XML gemäß Deutscher Kreditwirtschaft (DK)</div>
+          <pre><code>&lt;Document xmlns=&quot;urn:iso:std:iso:20022:tech:xsd:pain.001.001.09&quot;&gt;
+  ...
+  &lt;ReqdExctnDt&gt;&lt;Dt&gt;2026-11-28&lt;/Dt&gt;&lt;/ReqdExctnDt&gt;
+  &lt;Dbtr&gt;&lt;Nm&gt;Musterwerk Berlin GmbH&lt;/Nm&gt;&lt;/Dbtr&gt;
+  &lt;DbtrAcct&gt;&lt;Id&gt;&lt;IBAN&gt;DE89370400440532013000&lt;/IBAN&gt;&lt;/Id&gt;&lt;/DbtrAcct&gt;
+  &lt;DbtrAgt&gt;&lt;FinInstnId&gt;&lt;BICFI&gt;COBADEFFXXX&lt;/BICFI&gt;&lt;/FinInstnId&gt;&lt;/DbtrAgt&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>Der SEPA-Generator von <strong>BelegSight</strong> unterstützt per Umschalter sowohl <code>pain.001.001.09</code> als auch <code>pain.001.001.03</code>, transliteriert alle europäischen Sonderzeichen deterministisch und berechnet <code>CtrlSum</code> verlustfrei per <code>BigInt</code>-Cent-Arithmetik.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Was trägt man in DbtrAgt ein, wenn man keinen Auftraggeber-BIC angeben möchte (IBAN-Only)?</h3>
+          <p>Sowohl in pain.001.001.03 als auch pain.001.001.09 wird in diesem Fall &lt;DbtrAgt&gt;&lt;FinInstnId&gt;&lt;Othr&gt;&lt;Id&gt;NOTPROVIDED&lt;/Id&gt;&lt;/Othr&gt;&lt;/FinInstnId&gt;&lt;/DbtrAgt&gt; übergeben.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Wie verhindert BelegSight Doppel- oder Fehlüberweisungen aus Jira?</h3>
+          <p>Nur Vorgänge im konfigurierten Freigabestatus mit Prüfergebnis VALID, Währung EUR, Rechnungstyp != 381, Zahlbetrag &gt; 0,00 EUR und MOD-97-geprüfter Empfänger-IBAN werden in die Zahlungsdatei aufgenommen.</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">SEPA pain.001.001.09</span><span class="bs-code-tag">pain.001.001.03</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/sepa-pain-001-jira-zahlungsverkehr.html">SEPA pain.001.001.09 Sammelüberweisung XML aus Jira generieren — BelegSight</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-23</span><span class="bs-code-tag">IBAN-MOD97</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-23-zahlungsart-bt-81-iban-bt-84-sepa.html">BR-DE-23 &amp; IBAN-MOD97: SEPA-Überweisung (BT-81=58) &amp; IBAN (BT-84) Fehler</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">pain.001.001.09</span><span class="bs-code-tag">CFONB</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-sepa-pain-001-001-09-virement-xml-accents-iban-bicfi.html">Virement SEPA pain.001.001.09 rejeté : Accents français, &lt;BICFI&gt; &amp; CtrlSum</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

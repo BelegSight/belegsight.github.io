@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>E-Rechnung XML Fehler beheben: DOCTYPE / XXE-Blockade, UTF-16 BOM &amp; nicht-escaptes &amp;-Zeichen</title>
+  <meta name="description" content="Technische Fehlerbehebung für XML_MALFORMED und XML_XXE_BLOCKED bei XRechnung und ZUGFeRD: Nicht maskierte &amp;-Zeichen in Firmennamen, verbotene DOCTYPE-Deklarationen und UTF-8/UTF-16 BOM." />
+  <link rel="canonical" href="https://belegsight.github.io/xml-sicherheit-xxe-doctype-entity-bom-fehler-xrechnung-zugferd.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="E-Rechnung XML Fehler beheben: DOCTYPE / XXE-Blockade, UTF-16 BOM &amp; nicht-escaptes &amp;-Zeichen" />
+  <meta property="og:description" content="Technische Fehlerbehebung für XML_MALFORMED und XML_XXE_BLOCKED bei XRechnung und ZUGFeRD: Nicht maskierte &amp;-Zeichen in Firmennamen, verbotene DOCTYPE-Deklarationen und UTF-8/UTF-16 BOM." />
+  <meta property="og:url" content="https://belegsight.github.io/xml-sicherheit-xxe-doctype-entity-bom-fehler-xrechnung-zugferd.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"E-Rechnung XML Fehler beheben: DOCTYPE / XXE-Blockade, UTF-16 BOM & nicht-escaptes &-Zeichen","description":"Technische Fehlerbehebung für XML_MALFORMED und XML_XXE_BLOCKED bei XRechnung und ZUGFeRD: Nicht maskierte &-Zeichen in Firmennamen, verbotene DOCTYPE-Deklarationen und UTF-8/UTF-16 BOM.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/xml-sicherheit-xxe-doctype-entity-bom-fehler-xrechnung-zugferd.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Sind numerische XML-Zeichenreferenzen wie &#252; oder &#xFC; erlaubt?","acceptedAnswer":{"@type":"Answer","text":"Ja! Standard-XML-1.0-Zeichenreferenzen sowie die fünf vordefinierten Entitäten (&amp;, &lt;, &gt;, &quot;, &apos;) sind vollkommen sicher und werden von BelegSight sauber ohne DTD-Expansion decodiert."}},{"@type":"Question","name":"Wie groß darf ein E-Rechnungs-Anhang in Jira Cloud maximal sein?","acceptedAnswer":{"@type":"Answer","text":"BelegSight verarbeitet XML- und PDF/A-3-Anhänge bis 15 MB Dateigröße (und 20 MB entpacktem Stream-Volumen) direkt im isolierten Atlassian Forge Speicher."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>XML_XXE_BLOCKED</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">XML_XXE_BLOCKED</span><span class="bs-code-tag">XML_MALFORMED</span><span class="bs-code-tag">UTF-8 BOM</span><span class="bs-code-tag">UTF-16BE</span><span class="bs-code-tag">PDF_DECOMPRESS_LIMIT</span></div>
+      <h1>E-Rechnung XML Fehler beheben: DOCTYPE / XXE-Blockade, UTF-16 BOM &amp; nicht-escaptes &amp;-Zeichen</h1>
+      <p style="font-size:17px;color:var(--muted);">Ein einziges unmaskiertes kaufmännisches Und-Zeichen (&amp;) im Firmennamen macht eine komplette XRechnung unlesbar (XML_MALFORMED); DOCTYPE/ENTITY-Deklarationen werden aus Sicherheitsgründen blockiert.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>W3C XML 1.0 / OWASP XXE Prevention / BSI E-Rechnung Sicherheit</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>XML_XXE_BLOCKED, XML_MALFORMED, UTF-8 BOM, UTF-16BE, PDF_DECOMPRESS_LIMIT</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>Gesamter XML-Payload / PDF EmbeddedFile-Stream</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>XML Prolog &amp; Textknoten</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>XML Prolog &amp; Textknoten</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Wer XML per String-Template oder Verkettung statt mit einem echten XML-Serializer erzeugt, produziert in der Praxis drei kritische Fehlerklassen:</p>
+      <ul>
+        <li><strong>Unmaskiertes <code>&amp;</code> oder <code>&lt;</code> (<code>XML_MALFORMED</code>):</strong> Firmennamen wie <code>Müller &amp; Söhne GmbH</code> oder Leistungsbeschreibungen wie <code>Wartung &lt; 24h SLA</code> müssen zwingend als <code>&amp;amp;</code> bzw. <code>&amp;lt;</code> maskiert werden.</li>
+        <li><strong>Verbotene <code>&lt;!DOCTYPE&gt;</code> / <code>&lt;!ENTITY&gt;</code>-Deklarationen (<code>XML_XXE_BLOCKED</code>):</strong> Sicherheitsgehärtete E-Rechnungsportale (ZRE, OZG-RE, Chorus Pro und BelegSight) lehnen XML-Dateien mit DTD-Entitäten deterministisch ab, um XML-External-Entity-Angriffe (XXE) und Billion-Laughs-Speicherbomben auszuschließen.</li>
+        <li><strong>Falsche Zeichensatz-Codierung (ISO-8859-1 statt UTF-8):</strong> Deutsche Umlaute in Latin-1-Codierung unter einer <code>encoding="UTF-8"</code>-Deklaration zerstören die Lesbarkeit der Pflichtangaben.</li>
+      </ul>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Kaputtes XML durch unmaskiertes &amp; im Firmennamen und verbotenen DOCTYPE</div>
+          <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE Invoice SYSTEM &quot;http://example.com/invoice.dtd&quot;&gt;
+&lt;ubl:Invoice ...&gt;
+  &lt;!-- XML-SYNTAXFEHLER: rohes &amp; bricht jeden XML-Parser sofort ab --&gt;
+  &lt;cbc:RegistrationName&gt;AlpenCloud &amp; Partner GmbH&lt;/cbc:RegistrationName&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Wohlgeformtes, XXE-freies UTF-8 XML mit korrektem Entity-Escaping</div>
+          <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;ubl:Invoice ...&gt;
+  &lt;cbc:RegistrationName&gt;AlpenCloud &amp;amp; Partner GmbH&lt;/cbc:RegistrationName&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p><strong>Kompatibilitäts-Plus in BelegSight:</strong> Während wir gefährliche <code>&lt;!ENTITY&gt;</code>-Deklarationen und PDF-Dekompressionsbomben (&gt; 20 MB) kompromisslos blockieren, unterstützt unser Parser automatisch sowohl <strong>UTF-8 mit BOM</strong> als auch <strong>UTF-16BE / UTF-16LE mit BOM</strong> aus älteren Windows-/AS400-ERP-Systemen.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Sind numerische XML-Zeichenreferenzen wie &amp;#252; oder &amp;#xFC; erlaubt?</h3>
+          <p>Ja! Standard-XML-1.0-Zeichenreferenzen sowie die fünf vordefinierten Entitäten (&amp;amp;, &amp;lt;, &amp;gt;, &amp;quot;, &amp;apos;) sind vollkommen sicher und werden von BelegSight sauber ohne DTD-Expansion decodiert.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Wie groß darf ein E-Rechnungs-Anhang in Jira Cloud maximal sein?</h3>
+          <p>BelegSight verarbeitet XML- und PDF/A-3-Anhänge bis 15 MB Dateigröße (und 20 MB entpacktem Stream-Volumen) direkt im isolierten Atlassian Forge Speicher.</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">EN</span>
+            <span class="bs-code-tag">Runs on Atlassian</span><span class="bs-code-tag">Zero Egress</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/security.html">Security, GoBD &amp; Runs on Atlassian Architecture — BelegSight</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">ZUGFeRD 2.3</span><span class="bs-code-tag">PDF ≠ XML</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD 2.3 Hybrid-PDF vs. XML Abweichung: 19% Vorsteuerabzug (§ 15 UStG) &amp; IBAN-Betrug schützen</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">PDF_CORRUPT</span><span class="bs-code-tag">factur-x.xml</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-factur-x-pdf-a3-piece-jointe-factur-x-xml-xmp.html">Erreur PDF/A-3 Factur-X : Pièce jointe factur-x.xml introuvable ou illisible</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

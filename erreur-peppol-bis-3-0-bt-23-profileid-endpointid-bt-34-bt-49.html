@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Erreur Peppol BIS Billing 3.0 (R001, R010, R020) : ProfileID (BT-23) &amp; EndpointID (0208 / 0009)</title>
+  <meta name="description" content="Corriger les rejets Peppol BIS Billing 3.0 pour la Belgique (mandat B2B 2026, BCE 0208), la France (SIRET 0009 / SIREN 0002) et le Luxembourg : règles PEPPOL-EN16931-R001, R010 et R020." />
+  <link rel="canonical" href="https://belegsight.github.io/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Erreur Peppol BIS Billing 3.0 (R001, R010, R020) : ProfileID (BT-23) &amp; EndpointID (0208 / 0009)" />
+  <meta property="og:description" content="Corriger les rejets Peppol BIS Billing 3.0 pour la Belgique (mandat B2B 2026, BCE 0208), la France (SIRET 0009 / SIREN 0002) et le Luxembourg : règles PEPPOL-EN16931-R001, R010 et R020." />
+  <meta property="og:url" content="https://belegsight.github.io/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Erreur Peppol BIS Billing 3.0 (R001, R010, R020) : ProfileID (BT-23) & EndpointID (0208 / 0009)","description":"Corriger les rejets Peppol BIS Billing 3.0 pour la Belgique (mandat B2B 2026, BCE 0208), la France (SIRET 0009 / SIREN 0002) et le Luxembourg : règles PEPPOL-EN16931-R001, R010 et R020.","inLanguage":"fr","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Peppol BIS Billing 3.0 autorise-t-il schemeID=\"EM\" (adresse e-mail) dans EndpointID ?","acceptedAnswer":{"@type":"Answer","text":"Attention : contrairement à XRechnung 3.0 en Allemagne qui autorise EM, le réseau OpenPeppol standard exige un identifiant d’entreprise enregistré dans le SMP (comme 0208 en Belgique, 0009/0002 en France, 0106/0190 aux Pays-Bas)."}},{"@type":"Question","name":"Peppol BIS 3.0 exige-t-il une référence acheteur (BT-10) ou un bon de commande (BT-13) ?","acceptedAnswer":{"@type":"Answer","text":"Oui, la règle PEPPOL-EN16931-R003 impose qu’au moins l’un des deux champs — BuyerReference (BT-10) ou OrderReference/ID (BT-13) — soit renseigné."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Accueil</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Référentiel Erreurs EN 16931 / Factur-X</a>
+        <span>›</span>
+        <span>PEPPOL-EN16931-R001</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">PEPPOL-EN16931-R001</span><span class="bs-code-tag">PEPPOL-EN16931-R010</span><span class="bs-code-tag">PEPPOL-EN16931-R020</span><span class="bs-code-tag">BT-23</span><span class="bs-code-tag">BT-34</span><span class="bs-code-tag">BT-49</span><span class="bs-code-tag">0208</span></div>
+      <h1>Erreur Peppol BIS Billing 3.0 (R001, R010, R020) : ProfileID (BT-23) &amp; EndpointID (0208 / 0009)</h1>
+      <p style="font-size:17px;color:var(--muted);">Depuis le 1er janvier 2026 en Belgique (et pour tous les flux transfrontaliers Peppol), toute facture Peppol BIS 3.0 exige un ProfileID (BT-23) et deux adresses électroniques EndpointID (BT-34 &amp; BT-49).</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Norme / Profil</th>
+            <td>OpenPeppol BIS Billing 3.0 (EN 16931 CIUS)</td>
+          </tr>
+          <tr>
+            <th>Codes Règles</th>
+            <td><code>PEPPOL-EN16931-R001, PEPPOL-EN16931-R010, PEPPOL-EN16931-R020, BT-23, BT-34, BT-49, 0208</code></td>
+          </tr>
+          <tr>
+            <th>Champs Métier (BT / BG)</th>
+            <td><code>BT-23 (ProfileID), BT-24 (CustomizationID), BT-34 (Seller EndpointID), BT-49 (Buyer EndpointID)</code></td>
+          </tr>
+          <tr>
+            <th>XPath UBL 2.1</th>
+            <td><code>/ubl:Invoice/cbc:ProfileID &amp; cac:Party/cbc:EndpointID[@schemeID]</code></td>
+          </tr>
+          <tr>
+            <th>XPath UN/CEFACT CII (Factur-X / ZUGFeRD)</th>
+            <td><code>/rsm:CrossIndustryInvoice/rsm:ExchangedDocumentContext/ram:BusinessProcessSpecifiedDocumentContextParameter/ram:ID</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Pourquoi cette erreur se produit-elle ?</h2>
+      
+      <p>Avec l'entrée en vigueur de la facturation électronique B2B obligatoire via <strong>Peppol BIS Billing 3.0 en Belgique depuis le 1er janvier 2026</strong> et l'interopérabilité Peppol en France/Allemagne, trois règles bloquent les factures mal formées :</p>
+      <ul>
+        <li><strong><code>PEPPOL-EN16931-R001</code> (<code>BT-23</code> manquant) :</strong> La balise <code>ProfileID</code> (processus métier) est obligatoire, typiquement <code>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</code>.</li>
+        <li><strong><code>PEPPOL-EN16931-R010 &amp; R020</code> (<code>BT-34</code> &amp; <code>BT-49</code> obligatoires) :</strong> Le vendeur et l'acheteur doivent chacun posséder un <code>EndpointID</code> doté d'un attribut <code>schemeID</code> EAS valide :
+          <ul>
+            <li><strong>Belgique (numéro d'entreprise BCE à 10 chiffres) :</strong> <code>schemeID="0208"</code> (ex. <code>0123456789</code>, sans préfixe <code>BE</code> !) ou <code>schemeID="9925"</code> (avec <code>BE0123456789</code>).</li>
+            <li><strong>France :</strong> <code>schemeID="0009"</code> (SIRET 14 chiffres) ou <code>schemeID="0002"</code> (SIREN 9 chiffres).</li>
+            <li><strong>Allemagne :</strong> <code>schemeID="0204"</code> (Leitweg-ID) ou <code>schemeID="9930"</code> (TVA DE) ou <code>schemeID="EM"</code> (en XRechnung).</li>
+          </ul>
+        </li>
+      </ul>
+    
+
+      <h2>2. Exemple XML erroné vs conforme (UBL &amp; CII)</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Erreur fréquente en Belgique : Préfixe &quot;BE&quot; inclus dans un EndpointID schemeID=&quot;0208&quot;</div>
+          <pre><code>&lt;cbc:CustomizationID&gt;urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0&lt;/cbc:CustomizationID&gt;
+&lt;!-- ERREUR R001 : cbc:ProfileID (BT-23) manquant ! --&gt;
+...
+&lt;!-- ERREUR EAS 0208 : attend exactement 10 chiffres BCE sans &quot;BE&quot; --&gt;
+&lt;cbc:EndpointID schemeID=&quot;0208&quot;&gt;BE0412345678&lt;/cbc:EndpointID&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ En-tête et EndpointIDs Peppol BIS Billing 3.0 conformes (Belgique / France)</div>
+          <pre><code>&lt;cbc:CustomizationID&gt;urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0&lt;/cbc:CustomizationID&gt;
+&lt;cbc:ProfileID&gt;urn:fdc:peppol.eu:2017:poacc:billing:01:1.0&lt;/cbc:ProfileID&gt;
+...
+&lt;!-- Vendeur belge (BCE 10 chiffres avec schemeID 0208) --&gt;
+&lt;cbc:EndpointID schemeID=&quot;0208&quot;&gt;0412345678&lt;/cbc:EndpointID&gt;
+...
+&lt;!-- Acheteur français (SIRET 14 chiffres avec schemeID 0009) --&gt;
+&lt;cbc:EndpointID schemeID=&quot;0009&quot;&gt;12345678900012&lt;/cbc:EndpointID&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Correction ERP, Comptabilité &amp; Jira Service Management</h2>
+      
+      <p>BelegSight reconnaît nativement les factures et avoirs <strong>Peppol BIS Billing 3.0</strong> reçus dans Jira &amp; Jira Service Management, valide <code>R001</code> ainsi que <code>R010/R020</code>, et affiche le document en français, anglais ou allemand.</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Testez votre fichier Factur-X ou XML immédiatement (0 octet envoyé)</strong>
+          <p>Glissez votre PDF/A-3 ou votre XML dans notre validateur 100 % local navigateur, ou automatisez la validation dans Jira &amp; JSM avec BelegSight.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+      </div>
+
+      <h2>4. Questions fréquentes (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Peppol BIS Billing 3.0 autorise-t-il schemeID=&quot;EM&quot; (adresse e-mail) dans EndpointID ?</h3>
+          <p>Attention : contrairement à XRechnung 3.0 en Allemagne qui autorise EM, le réseau OpenPeppol standard exige un identifiant d’entreprise enregistré dans le SMP (comme 0208 en Belgique, 0009/0002 en France, 0106/0190 aux Pays-Bas).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Peppol BIS 3.0 exige-t-il une référence acheteur (BT-10) ou un bon de commande (BT-13) ?</h3>
+          <p>Oui, la règle PEPPOL-EN16931-R003 impose qu’au moins l’un des deux champs — BuyerReference (BT-10) ou OrderReference/ID (BT-13) — soit renseigné.</p>
+        </div>
+
+      <h2>Guides et règles associés</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-26</span><span class="bs-code-tag">BR-DE-27</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-26-elektronische-adresse-bt-34-bt-49-eas.html">BR-DE-26 / BT-34 &amp; BT-49: Elektronische Adresse (EndpointID / EAS) fehlt</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">BR-FR-04</span><span class="bs-code-tag">BR-FR-10</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/erreur-factur-x-siret-siren-tva-intracommunautaire-bt-29-bt-30-bt-31.html">SIREN / SIRET (BT-30 / 0002) &amp; N° TVA Intracommunautaire (BT-31) en Factur-X</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">FR</span>
+            <span class="bs-code-tag">Factur-X 1.07</span><span class="bs-code-tag">JSM</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/factur-x-jira-service-management.html">Factur-X 1.07 dans Jira &amp; Jira Service Management — Réforme Facturation Électronique 2026/2027</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

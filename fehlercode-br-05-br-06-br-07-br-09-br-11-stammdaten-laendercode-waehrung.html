@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>EN 16931 Stammdaten-Fehler BR-05, BR-06, BR-07, BR-09 &amp; BR-11 lösen (Währung &amp; Ländercode)</title>
+  <meta name="description" content="Häufige Stammdatenfehler in XRechnung und ZUGFeRD: Falscher Ländercode (&quot;Deutschland&quot; oder &quot;D&quot; statt ISO 3166-1 alpha-2 &quot;DE&quot;), Währungssymbol &quot;€&quot; statt &quot;EUR&quot; und fehlender RegistrationName." />
+  <link rel="canonical" href="https://belegsight.github.io/fehlercode-br-05-br-06-br-07-br-09-br-11-stammdaten-laendercode-waehrung.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EN 16931 Stammdaten-Fehler BR-05, BR-06, BR-07, BR-09 &amp; BR-11 lösen (Währung &amp; Ländercode)" />
+  <meta property="og:description" content="Häufige Stammdatenfehler in XRechnung und ZUGFeRD: Falscher Ländercode (&quot;Deutschland&quot; oder &quot;D&quot; statt ISO 3166-1 alpha-2 &quot;DE&quot;), Währungssymbol &quot;€&quot; statt &quot;EUR&quot; und fehlender RegistrationName." />
+  <meta property="og:url" content="https://belegsight.github.io/fehlercode-br-05-br-06-br-07-br-09-br-11-stammdaten-laendercode-waehrung.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"EN 16931 Stammdaten-Fehler BR-05, BR-06, BR-07, BR-09 & BR-11 lösen (Währung & Ländercode)","description":"Häufige Stammdatenfehler in XRechnung und ZUGFeRD: Falscher Ländercode (\"Deutschland\" oder \"D\" statt ISO 3166-1 alpha-2 \"DE\"), Währungssymbol \"€\" statt \"EUR\" und fehlender RegistrationName.","inLanguage":"de","dateModified":"2026-11-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.github.io"},"mainEntityOfPage":"https://belegsight.github.io/fehlercode-br-05-br-06-br-07-br-09-br-11-stammdaten-laendercode-waehrung.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Warum nutzt Griechenland beim Ländercode GR, bei der USt-IdNr. aber EL?","acceptedAnswer":{"@type":"Answer","text":"Das ist eine offizielle EU-Besonderheit: Im postalischen Adressfeld BT-40/BT-55 steht nach ISO 3166-1 GR, während die griechische Umsatzsteuer-Identifikationsnummer in BT-31/BT-48 mit dem Präfix EL beginnt."}},{"@type":"Question","name":"Darf eine XRechnung auch in USD oder CHF ausgestellt werden?","acceptedAnswer":{"@type":"Answer","text":"Ja, EN 16931 erlaubt jeden gültigen ISO-4217-Code in BT-5. Sofern die Umsatzsteuer in EUR abzuführen ist, kann zusätzlich BT-6 (TaxCurrencyCode = EUR) mit BT-111 übergeben werden."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; XRechnung Fehlercodes</a>
+        <span>›</span>
+        <span>BR-05</span>
+      </nav>
+
+      <div style="margin-bottom:10px;"><span class="bs-code-tag">BR-05</span><span class="bs-code-tag">BR-06</span><span class="bs-code-tag">BR-07</span><span class="bs-code-tag">BR-09</span><span class="bs-code-tag">BR-11</span><span class="bs-code-tag">BT-5</span><span class="bs-code-tag">BT-27</span><span class="bs-code-tag">BT-40</span><span class="bs-code-tag">BT-44</span><span class="bs-code-tag">BT-55</span></div>
+      <h1>EN 16931 Stammdaten-Fehler BR-05, BR-06, BR-07, BR-09 &amp; BR-11 lösen (Währung &amp; Ländercode)</h1>
+      <p style="font-size:17px;color:var(--muted);">In EN 16931 müssen Währungscodes dreistellig nach ISO 4217 (EUR) und Ländercodes zweistellig nach ISO 3166-1 alpha-2 (DE, AT, CH, FR) in Großbuchstaben übergeben werden.</p>
+
+      <table class="matrix">
+        <tbody>
+          <tr>
+            <th>Standard / Profil</th>
+            <td>CEN EN 16931 (BR-05, BR-06, BR-07, BR-09, BR-11)</td>
+          </tr>
+          <tr>
+            <th>Prüfregeln / Codes</th>
+            <td><code>BR-05, BR-06, BR-07, BR-09, BR-11, BT-5, BT-27, BT-40, BT-44, BT-55</code></td>
+          </tr>
+          <tr>
+            <th>Betroffene Felder (BT / BG)</th>
+            <td><code>BT-5 (Currency), BT-27 (Seller name), BT-40 (Seller country), BT-44 (Buyer name), BT-55 (Buyer country)</code></td>
+          </tr>
+          <tr>
+            <th>UBL 2.1 Pfad</th>
+            <td><code>/ubl:Invoice/cbc:DocumentCurrencyCode &amp; cac:PartyLegalEntity/cbc:RegistrationName &amp; cac:Country/cbc:IdentificationCode</code></td>
+          </tr>
+          <tr>
+            <th>UN/CEFACT CII Pfad (ZUGFeRD / XRechnung)</th>
+            <td><code>/rsm:CrossIndustryInvoice/.../ram:InvoiceCurrencyCode &amp; ram:Name &amp; ram:CountryID</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Ursache &amp; gesetzlicher Hintergrund</h2>
+      
+      <p>Bei CRM- oder Altsystem-Migrationen treten in den Partei- und Kopfstammdaten regelmäßig drei klassische Mapping-Fehler auf:</p>
+      <ol>
+        <li><strong><code>BR-06 / BR-07</code> in UBL 2.1:</strong> Der offizielle Firmenname (<code>BT-27</code> / <code>BT-44</code>) steht in UBL <strong>nicht</strong> unter <code>cac:PartyName/cbc:Name</code> (das ist lediglich der optionale Handelsname <code>BT-28</code>!), sondern zwingend unter <strong><code>cac:PartyLegalEntity/cbc:RegistrationName</code></strong>!</li>
+        <li><strong><code>BR-09 / BR-11</code> (Ländercode):</strong> Statt des zweistelligen ISO-Codes <code>DE</code> steht im Adressstamm ausgeschrieben <code>Deutschland</code>, das Kfz-Kennzeichen <code>D</code> oder bei Großbritannien <code>UK</code> (korrekt nach ISO 3166-1 ist <strong><code>GB</code></strong>; Ausnahme: für Nordirland-Warenverkehr gilt bei USt-IdNr. das Präfix <code>XI</code>).</li>
+        <li><strong><code>BR-05</code> (Währung):</strong> Übergabe des Symbols <code>€</code> oder Kleinbuchstaben <code>eur</code> statt <strong><code>EUR</code></strong>.</li>
+      </ol>
+    
+
+      <h2>2. Fehlerhaftes vs. konformes XML-Beispiel</h2>
+      <div class="xml-compare">
+        <div class="xml-box-bad">
+          <div class="xml-label xml-label-bad">✗ Typische UBL-Stammdatenfalle: Nur PartyName gesetzt, RegistrationName fehlt &amp; Land &quot;Deutschland&quot;</div>
+          <pre><code>&lt;cbc:DocumentCurrencyCode&gt;€&lt;/cbc:DocumentCurrencyCode&gt;
+&lt;cac:AccountingSupplierParty&gt;
+  &lt;cac:Party&gt;
+    &lt;cac:PartyName&gt;&lt;cbc:Name&gt;Nordlicht Technik&lt;/cbc:Name&gt;&lt;/cac:PartyName&gt;
+    &lt;cac:PostalAddress&gt;
+      &lt;cac:Country&gt;&lt;cbc:IdentificationCode&gt;Deutschland&lt;/cbc:IdentificationCode&gt;&lt;/cac:Country&gt;
+    &lt;/cac:PostalAddress&gt;
+    &lt;!-- FEHLER BR-06: cac:PartyLegalEntity/cbc:RegistrationName fehlt! --&gt;
+  &lt;/cac:Party&gt;
+&lt;/cac:AccountingSupplierParty&gt;</code></pre>
+        </div>
+        <div class="xml-box-good">
+          <div class="xml-label xml-label-good">✓ Korrekte UBL-Parteistruktur mit RegistrationName (BT-27) und ISO-Code DE (BT-40)</div>
+          <pre><code>&lt;cbc:DocumentCurrencyCode&gt;EUR&lt;/cbc:DocumentCurrencyCode&gt;
+&lt;cac:AccountingSupplierParty&gt;
+  &lt;cac:Party&gt;
+    &lt;cac:PartyName&gt;&lt;cbc:Name&gt;Nordlicht Technik&lt;/cbc:Name&gt;&lt;/cac:PartyName&gt;
+    &lt;cac:PostalAddress&gt;
+      &lt;cbc:StreetName&gt;Industriestr. 42&lt;/cbc:StreetName&gt;
+      &lt;cbc:CityName&gt;Dresden&lt;/cbc:CityName&gt;
+      &lt;cbc:PostalZone&gt;01067&lt;/cbc:PostalZone&gt;
+      &lt;cac:Country&gt;&lt;cbc:IdentificationCode&gt;DE&lt;/cbc:IdentificationCode&gt;&lt;/cac:Country&gt;
+    &lt;/cac:PostalAddress&gt;
+    &lt;cac:PartyLegalEntity&gt;
+      &lt;cbc:RegistrationName&gt;Nordlicht Industrietechnik GmbH&lt;/cbc:RegistrationName&gt;
+    &lt;/cac:PartyLegalEntity&gt;
+  &lt;/cac:Party&gt;
+&lt;/cac:AccountingSupplierParty&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2>3. Lösung für ERP, Steuerberater &amp; Jira Service Management</h2>
+      
+      <p>Für deutsche XRechnungen gelten darüber hinaus <code>BR-DE-3</code> und <code>BR-DE-4</code> (Ort <code>BT-37</code> und Postleitzahl <code>BT-38</code> des Verkäufers sind Pflicht) sowie <code>BR-DE-8</code> und <code>BR-DE-9</code> (Ort <code>BT-52</code> und PLZ <code>BT-53</code> des Käufers sind Pflicht).</p>
+    
+
+      <div class="callout-cta">
+        <div>
+          <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
+          <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
+        </div>
+        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+      </div>
+
+      <h2>4. Häufige Fragen (FAQ)</h2>
+      
+        <div class="faq-item">
+          <h3>Warum nutzt Griechenland beim Ländercode GR, bei der USt-IdNr. aber EL?</h3>
+          <p>Das ist eine offizielle EU-Besonderheit: Im postalischen Adressfeld BT-40/BT-55 steht nach ISO 3166-1 GR, während die griechische Umsatzsteuer-Identifikationsnummer in BT-31/BT-48 mit dem Präfix EL beginnt.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Darf eine XRechnung auch in USD oder CHF ausgestellt werden?</h3>
+          <p>Ja, EN 16931 erlaubt jeden gültigen ISO-4217-Code in BT-5. Sofern die Umsatzsteuer in EUR abzuführen ist, kann zusätzlich BT-6 (TaxCurrencyCode = EUR) mit BT-111 übergeben werden.</p>
+        </div>
+
+      <h2>Verwandte Prüfregeln &amp; weiterführende Guides</h2>
+      <div class="grid-2">
+        
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-2</span><span class="bs-code-tag">BR-DE-5</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-2-verkaeuferkontakt-bg-6-xrechnung.html">BR-DE-2 / BR-DE-5..7: Verkäuferkontakt (BG-6) unvollständig</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">BR-DE-16</span><span class="bs-code-tag">VAT-ID-SELLER</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/fehlercode-br-de-16-ust-idnr-steuernummer-bt-31-bt-32.html">BR-DE-16: Verkäufer USt-IdNr. (BT-31) oder Steuernummer (BT-32) fehlt</a></h3>
+        </div>
+        <div class="card" style="padding:18px;">
+          <div style="margin-bottom:6px;">
+            <span class="bs-lang-pill">DE</span>
+            <span class="bs-code-tag">SEPA pain.001.001.09</span><span class="bs-code-tag">pain.001.001.03</span>
+          </div>
+          <h3 style="font-size:16px;margin:0;"><a href="/sepa-pain-001-jira-zahlungsverkehr.html">SEPA pain.001.001.09 Sammelüberweisung XML aus Jira generieren — BelegSight</a></h3>
+        </div>
+      </div>
+    </article>
+  
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

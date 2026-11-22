@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
-  <title>Documentation & Admin Guide — BelegSight for Jira & Jira Service Management</title>
+  <title>Documentation &amp; Admin Guide — BelegSight for Jira &amp; Jira Service Management</title>
   <meta name="description" content="Step-by-step installation, Jira Custom Field auto-provisioning, JSM Approval workflow setup, DATEV EXTF SKR03/SKR04 export, and SEPA pain.001 batch payment guide." />
   <link rel="canonical" href="https://belegsight.github.io/docs.html" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Documentation & Admin Guide — BelegSight for Jira & Jira Service Management" />
+  <meta property="og:title" content="Documentation &amp; Admin Guide — BelegSight for Jira &amp; Jira Service Management" />
   <meta property="og:description" content="Step-by-step installation, Jira Custom Field auto-provisioning, JSM Approval workflow setup, DATEV EXTF SKR03/SKR04 export, and SEPA pain.001 batch payment guide." />
   <meta property="og:url" content="https://belegsight.github.io/docs.html" />
   <link rel="stylesheet" href="/styles.css" />
   
+  <script src="/search.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -23,11 +24,16 @@
         <span>BelegSight</span>
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
-        <a href="/docs.html">Documentation</a>
-        <a href="/security.html">Runs on Atlassian Security</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
         <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
         <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
-        <a href="/support.html">Support</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -77,6 +83,10 @@
           <li><strong>DATEV EXTF Buchungsstapel:</strong> Enter your <code>Beraternummer</code>, <code>Mandantennummer</code>, and chart of accounts (<code>SKR03</code> or <code>SKR04</code>), then click <strong>Download EXTF_Buchungsstapel.csv</strong>. Multi-rate invoices (19% + 7%) are split into separate booking rows with matching <code>BU-Schlüssel</code> (<code>9</code> for 19%, <code>8</code> for 7%, <code>94</code> for § 13b Reverse Charge).</li>
           <li><strong>SEPA Credit Transfer (pain.001):</strong> Enter your company Debtor Name, Debtor IBAN, Execution Date, and schema version (<code>pain.001.001.09</code> current Deutsche Kreditwirtschaft / EPC standard, or <code>pain.001.001.03</code> legacy), then click <strong>Download SEPA pain.001 XML</strong>. Any ticket with <code>DISCREPANCY_BLOCKED</code>, <code>INVALID</code>, credit-note type <code>381</code>, or non-EUR currency is automatically excluded and listed in the skip log.</li>
         </ol>
+
+        <div class="callout">
+          <strong>Need sample files or rule explanations?</strong> Test synthetic <code>XRechnung 3.0</code>, <code>ZUGFeRD 2.3</code>, and <code>Factur-X 1.07</code> files in our <a href="/xrechnung-zugferd-factur-x-validator.html">100% local in-browser validator</a> or consult our <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 &amp; KoSIT Error-Code Reference</a>.
+        </div>
       </article>
     
     </div>
@@ -88,6 +98,8 @@
         <span>Contact: <a href="mailto:belegsight@gmail.com" style="color:#7dd3fc;">belegsight@gmail.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
       </div>
       <div class="footer-links">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
         <a href="/docs.html">Docs</a>
         <a href="/security.html">Security &amp; Trust</a>
         <a href="/privacy.html">Privacy Policy</a>
