@@ -11,7 +11,8 @@
 - Privacy Policy (GDPR / GoBD): https://belegsight.github.io/privacy.html
 - End-User License Agreement (EULA): https://belegsight.github.io/eula.html
 - Support & SLA: https://belegsight.github.io/support.html
-- Contact: belegsight@gmail.com
+- Support Contact: support@belegsight.com
+- Security & Privacy Contact: security@belegsight.com
 
 ## Jira & JSM Statutory Workflow Guides
 - XRechnung 3.0 Approval in Jira & JSM (DE): https://belegsight.github.io/xrechnung-jira-freigabe.html
