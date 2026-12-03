@@ -48,7 +48,7 @@
 
         <h2>1. Installation &amp; Zero-Config Startup</h2>
         <ol>
-          <li>Install <strong>BelegSight</strong> from the Atlassian Marketplace into your Jira Cloud / Jira Service Management site (choose <strong>Standard</strong> or <strong>Advanced Edition</strong>; both include a free Atlassian Marketplace evaluation period).</li>
+          <li>Install <strong>BelegSight</strong> from the Atlassian Marketplace into your Jira Cloud / Jira Service Management site (includes a free Atlassian Marketplace evaluation period with all validation, DATEV EXTF, and SEPA pain.001 features unlocked).</li>
           <li>Open any Jira or JSM issue containing an attached <code>.xml</code> (XRechnung / Peppol / EN 16931) or hybrid <code>.pdf</code> (ZUGFeRD 2.3 / Factur-X 1.07) invoice.</li>
           <li>Click the <strong>BelegSight E-Invoice (EN 16931)</strong> Issue Panel button to view the rendered invoice in <strong>DE</strong>, <strong>EN</strong>, or <strong>FR</strong> alongside the EN 16931 validation log and PDF-vs-XML Fraud Guard status.</li>
         </ol>
@@ -77,7 +77,7 @@
         <p>Because BelegSight writes a structured Jira Issue Entity Property (<code>belegsight.intake.v1</code>) in addition to Custom Fields, you can block payment transitions whenever an EN 16931 error or PDF-vs-XML discrepancy exists:</p>
         <pre><code>"BelegSight Audit Verdict" = "VALID" AND "BelegSight Gross Total" &gt; 5000</code></pre>
 
-        <h2>4. Exporting Approved Invoices to DATEV EXTF &amp; SEPA pain.001 (Advanced Edition)</h2>
+        <h2>4. Exporting Approved Invoices to DATEV EXTF &amp; SEPA pain.001</h2>
         <ol>
           <li>Open your Jira / JSM project sidebar and select <strong>BelegSight DATEV &amp; SEPA Export</strong>.</li>
           <li>BelegSight lists all project issues in your configured Approved statuses (default: <code>Approved</code>, <code>Freigegeben</code>, <code>Zur Zahlung freigegeben</code>, <code>Done</code>).</li>

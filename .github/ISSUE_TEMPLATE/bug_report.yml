@@ -10,11 +10,11 @@ body:
   - type: dropdown
     id: edition
     attributes:
-      label: BelegSight Edition
+      label: BelegSight Deployment
       options:
-        - Standard Edition
-        - Advanced Edition
-        - Evaluation / Trial
+        - Jira / JSM Cloud (Paid Subscription)
+        - Jira / JSM Cloud (Evaluation / Trial)
+        - Free In-Browser Validator (belegsight.com)
     validations:
       required: true
   - type: dropdown
