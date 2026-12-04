@@ -12,6 +12,7 @@
 - Privacy Policy (GDPR / GoBD): https://belegsight.com/privacy.html
 - End-User License Agreement (EULA): https://belegsight.com/eula.html
 - Support & SLA: https://belegsight.com/support.html
+- Atlassian Solution Partner Enablement Kit (DE/FR/BE): https://belegsight.com/partners.html
 - Support Contact: support@belegsight.com
 - Security & Privacy Contact: security@belegsight.com
 
