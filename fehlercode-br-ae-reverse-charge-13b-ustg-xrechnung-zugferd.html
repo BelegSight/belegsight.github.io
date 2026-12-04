@@ -14,7 +14,7 @@
   <meta property="og:description" content="Korrekte Codierung der Steuerschuldnerschaft des Leistungsempfängers (§ 13b UStG) mit Steuerkategorie AE, 0% Steuersatz, Befreiungsgrund (BT-120) und DATEV BU-Schlüssel 94." />
   <meta property="og:url" content="https://belegsight.com/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"§ 13b UStG Reverse Charge in XRechnung & ZUGFeRD 2.3: Fehler BR-AE-01 bis BR-AE-10 lösen","description":"Korrekte Codierung der Steuerschuldnerschaft des Leistungsempfängers (§ 13b UStG) mit Steuerkategorie AE, 0% Steuersatz, Befreiungsgrund (BT-120) und DATEV BU-Schlüssel 94.","inLanguage":"de","dateModified":"2026-12-01","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://belegsight.com/"},{"@type":"ListItem","position":2,"name":"EN 16931 & XRechnung Fehlercodes","item":"https://belegsight.com/en16931-xrechnung-factur-x-fehlercodes.html"},{"@type":"ListItem","position":3,"name":"BR-AE-01","item":"https://belegsight.com/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welche Kategorie muss in den einzelnen Rechnungspositionen (BT-151) stehen?","acceptedAnswer":{"@type":"Answer","text":"Gemäß BR-AE-01 muss jede zugehörige Rechnungsposition in BT-151 ebenfalls CategoryCode = AE und Steuersatz 0.00 tragen."}},{"@type":"Question","name":"Welchen BU-Schlüssel verwendet DATEV für § 13b UStG mit vollem Vorsteuerabzug?","acceptedAnswer":{"@type":"Answer","text":"DATEV nutzt den Steuerschlüssel / BU-Schlüssel 94 (19 % Umsatzsteuer und 19 % Vorsteuer nach § 13b UStG) in Verbindung mit dem jeweiligen Automatikkonto oder Sachkonto."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"§ 13b UStG Reverse Charge in XRechnung & ZUGFeRD 2.3: Fehler BR-AE-01 bis BR-AE-10 lösen","description":"Korrekte Codierung der Steuerschuldnerschaft des Leistungsempfängers (§ 13b UStG) mit Steuerkategorie AE, 0% Steuersatz, Befreiungsgrund (BT-120) und DATEV BU-Schlüssel 94.","inLanguage":"de","dateModified":"2026-12-04","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://belegsight.com/"},{"@type":"ListItem","position":2,"name":"EN 16931 & XRechnung Fehlercodes","item":"https://belegsight.com/en16931-xrechnung-factur-x-fehlercodes.html"},{"@type":"ListItem","position":3,"name":"BR-AE-01","item":"https://belegsight.com/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welche Kategorie muss in den einzelnen Rechnungspositionen (BT-151) stehen?","acceptedAnswer":{"@type":"Answer","text":"Gemäß BR-AE-01 muss jede zugehörige Rechnungsposition in BT-151 ebenfalls CategoryCode = AE und Steuersatz 0.00 tragen."}},{"@type":"Question","name":"Welchen BU-Schlüssel verwendet DATEV für § 13b UStG mit vollem Vorsteuerabzug?","acceptedAnswer":{"@type":"Answer","text":"DATEV nutzt den Steuerschlüssel / BU-Schlüssel 94 (19 % Umsatzsteuer und 19 % Vorsteuer nach § 13b UStG) in Verbindung mit dem jeweiligen Automatikkonto oder Sachkonto."}}]}]}</script>
   <script src="/search.js" defer></script>
 </head>
 <body>
@@ -31,6 +31,7 @@
         <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
         <a href="/docs.html">Docs</a>
         <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
         <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
           <span>Search</span>
           <span class="nav-kbd">Ctrl K</span>
@@ -127,7 +128,10 @@
           <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
           <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
         </div>
-        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+          <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">In Jira installieren (Marketplace) ↗</a>
+        </div>
       </div>
 
       <h2>4. Häufige Fragen (FAQ)</h2>
@@ -177,6 +181,7 @@
         <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
       </div>
       <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
         <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
         <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
         <a href="/docs.html">Docs</a>

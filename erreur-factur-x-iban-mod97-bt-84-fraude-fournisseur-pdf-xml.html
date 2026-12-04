@@ -14,7 +14,7 @@
   <meta property="og:description" content="Comment les attaques au faux fournisseur (FOVI) exploitent les factures hybrides Factur-X (IBAN légitime sur le PDF visuel mais IBAN pirate dans factur-x.xml) et comment les bloquer dans Jira." />
   <meta property="og:url" content="https://belegsight.com/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Fraude à l’IBAN en Factur-X & ZUGFeRD : Détecter un écart PDF ≠ XML (BT-84 & MOD-97)","description":"Comment les attaques au faux fournisseur (FOVI) exploitent les factures hybrides Factur-X (IBAN légitime sur le PDF visuel mais IBAN pirate dans factur-x.xml) et comment les bloquer dans Jira.","inLanguage":"fr","dateModified":"2026-12-01","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://belegsight.com/"},{"@type":"ListItem","position":2,"name":"Référentiel Erreurs EN 16931 / Factur-X","item":"https://belegsight.com/en16931-xrechnung-factur-x-fehlercodes.html"},{"@type":"ListItem","position":3,"name":"IBAN-MOD97","item":"https://belegsight.com/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que se passe-t-il si le pied de page PDF de mon fournisseur mentionne deux comptes bancaires légitimes ?","acceptedAnswer":{"@type":"Answer","text":"L’algorithme de BelegSight extrait tous les IBAN valides présents sur le PDF (y compris au format RIB français 5-5-11-2) et valide la facture dès lors que l’IBAN XML (BT-84) correspond à l’un des comptes imprimés sur le PDF, évitant ainsi tout faux positif."}},{"@type":"Question","name":"BelegSight détecte-t-il aussi les écarts quand le fournisseur envoie un .pdf et un .xml séparés dans le même ticket Jira ?","acceptedAnswer":{"@type":"Answer","text":"Oui ! Le mode PAIRED_PDF_AND_XML croise automatiquement le fichier XML autonome et le PDF visuel attachés au même ticket Jira Service Management."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Fraude à l’IBAN en Factur-X & ZUGFeRD : Détecter un écart PDF ≠ XML (BT-84 & MOD-97)","description":"Comment les attaques au faux fournisseur (FOVI) exploitent les factures hybrides Factur-X (IBAN légitime sur le PDF visuel mais IBAN pirate dans factur-x.xml) et comment les bloquer dans Jira.","inLanguage":"fr","dateModified":"2026-12-04","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://belegsight.com/"},{"@type":"ListItem","position":2,"name":"Référentiel Erreurs EN 16931 / Factur-X","item":"https://belegsight.com/en16931-xrechnung-factur-x-fehlercodes.html"},{"@type":"ListItem","position":3,"name":"IBAN-MOD97","item":"https://belegsight.com/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que se passe-t-il si le pied de page PDF de mon fournisseur mentionne deux comptes bancaires légitimes ?","acceptedAnswer":{"@type":"Answer","text":"L’algorithme de BelegSight extrait tous les IBAN valides présents sur le PDF (y compris au format RIB français 5-5-11-2) et valide la facture dès lors que l’IBAN XML (BT-84) correspond à l’un des comptes imprimés sur le PDF, évitant ainsi tout faux positif."}},{"@type":"Question","name":"BelegSight détecte-t-il aussi les écarts quand le fournisseur envoie un .pdf et un .xml séparés dans le même ticket Jira ?","acceptedAnswer":{"@type":"Answer","text":"Oui ! Le mode PAIRED_PDF_AND_XML croise automatiquement le fichier XML autonome et le PDF visuel attachés au même ticket Jira Service Management."}}]}]}</script>
   <script src="/search.js" defer></script>
 </head>
 <body>
@@ -31,6 +31,7 @@
         <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
         <a href="/docs.html">Docs</a>
         <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
         <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
           <span>Search</span>
           <span class="nav-kbd">Ctrl K</span>
@@ -119,7 +120,10 @@
           <strong>Testez votre fichier Factur-X ou XML immédiatement (0 octet envoyé)</strong>
           <p>Glissez votre PDF/A-3 ou votre XML dans notre validateur 100 % local navigateur, ou automatisez la validation dans Jira &amp; JSM avec BelegSight.</p>
         </div>
-        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+          <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Installer dans Jira (Marketplace) ↗</a>
+        </div>
       </div>
 
       <h2>4. Questions fréquentes (FAQ)</h2>
@@ -169,6 +173,7 @@
         <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
       </div>
       <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
         <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
         <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
         <a href="/docs.html">Docs</a>

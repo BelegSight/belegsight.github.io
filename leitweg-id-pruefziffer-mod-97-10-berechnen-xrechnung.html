@@ -14,7 +14,7 @@
   <meta property="og:description" content="Aufbau der deutschen Leitweg-ID (Grobadressierung, Feinadressierung, zweistellige Prüfziffer nach ISO/IEC 7064 MOD 97-10) und Behebung von Prüfziffernfehlern in BT-10." />
   <meta property="og:url" content="https://belegsight.com/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Leitweg-ID Prüfziffer ungültig (MOD 97-10 Berechnung & XRechnung BT-10 Fehler)","description":"Aufbau der deutschen Leitweg-ID (Grobadressierung, Feinadressierung, zweistellige Prüfziffer nach ISO/IEC 7064 MOD 97-10) und Behebung von Prüfziffernfehlern in BT-10.","inLanguage":"de","dateModified":"2026-12-01","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://belegsight.com/"},{"@type":"ListItem","position":2,"name":"EN 16931 & XRechnung Fehlercodes","item":"https://belegsight.com/en16931-xrechnung-factur-x-fehlercodes.html"},{"@type":"ListItem","position":3,"name":"BR-DE-LEITWEG-CHECKSUM","item":"https://belegsight.com/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Darf eine Feinadressierung in der Leitweg-ID auch Buchstaben enthalten?","acceptedAnswer":{"@type":"Answer","text":"Ja, alphanumerische Zeichen A–Z und 0–9 (maximal 30 Zeichen) sind in der Feinadressierung zulässig. Bei der MOD-97-10-Prüfziffernberechnung wird A=10, B=11 bis Z=35 umgesetzt."}},{"@type":"Question","name":"Blockiert eine falsche Leitweg-ID auch B2B-Kreditorenworkflows?","acceptedAnswer":{"@type":"Answer","text":"Ja, wenn das empfangende System (oder ein öffentliches Portal wie ZRE/OZG-RE) die Prüfziffer validiert, wird die Rechnung technisch abgewiesen und gilt umsatzsteuerlich als nicht zugestellt."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Leitweg-ID Prüfziffer ungültig (MOD 97-10 Berechnung & XRechnung BT-10 Fehler)","description":"Aufbau der deutschen Leitweg-ID (Grobadressierung, Feinadressierung, zweistellige Prüfziffer nach ISO/IEC 7064 MOD 97-10) und Behebung von Prüfziffernfehlern in BT-10.","inLanguage":"de","dateModified":"2026-12-04","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://belegsight.com/"},{"@type":"ListItem","position":2,"name":"EN 16931 & XRechnung Fehlercodes","item":"https://belegsight.com/en16931-xrechnung-factur-x-fehlercodes.html"},{"@type":"ListItem","position":3,"name":"BR-DE-LEITWEG-CHECKSUM","item":"https://belegsight.com/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Darf eine Feinadressierung in der Leitweg-ID auch Buchstaben enthalten?","acceptedAnswer":{"@type":"Answer","text":"Ja, alphanumerische Zeichen A–Z und 0–9 (maximal 30 Zeichen) sind in der Feinadressierung zulässig. Bei der MOD-97-10-Prüfziffernberechnung wird A=10, B=11 bis Z=35 umgesetzt."}},{"@type":"Question","name":"Blockiert eine falsche Leitweg-ID auch B2B-Kreditorenworkflows?","acceptedAnswer":{"@type":"Answer","text":"Ja, wenn das empfangende System (oder ein öffentliches Portal wie ZRE/OZG-RE) die Prüfziffer validiert, wird die Rechnung technisch abgewiesen und gilt umsatzsteuerlich als nicht zugestellt."}}]}]}</script>
   <script src="/search.js" defer></script>
 </head>
 <body>
@@ -31,6 +31,7 @@
         <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
         <a href="/docs.html">Docs</a>
         <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
         <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
           <span>Search</span>
           <span class="nav-kbd">Ctrl K</span>
@@ -114,7 +115,10 @@
           <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
           <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
         </div>
-        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+          <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">In Jira installieren (Marketplace) ↗</a>
+        </div>
       </div>
 
       <h2>4. Häufige Fragen (FAQ)</h2>
@@ -164,6 +168,7 @@
         <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
       </div>
       <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
         <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
         <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
         <a href="/docs.html">Docs</a>

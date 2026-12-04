@@ -14,7 +14,7 @@
   <meta property="og:description" content="Corriger les rejets Peppol BIS Billing 3.0 pour la Belgique (mandat B2B 2026, BCE 0208), la France (SIRET 0009 / SIREN 0002) et le Luxembourg : règles PEPPOL-EN16931-R001, R010 et R020." />
   <meta property="og:url" content="https://belegsight.com/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Erreur Peppol BIS Billing 3.0 (R001, R010, R020) : ProfileID (BT-23) & EndpointID (0208 / 0009)","description":"Corriger les rejets Peppol BIS Billing 3.0 pour la Belgique (mandat B2B 2026, BCE 0208), la France (SIRET 0009 / SIREN 0002) et le Luxembourg : règles PEPPOL-EN16931-R001, R010 et R020.","inLanguage":"fr","dateModified":"2026-12-01","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://belegsight.com/"},{"@type":"ListItem","position":2,"name":"Référentiel Erreurs EN 16931 / Factur-X","item":"https://belegsight.com/en16931-xrechnung-factur-x-fehlercodes.html"},{"@type":"ListItem","position":3,"name":"PEPPOL-EN16931-R001","item":"https://belegsight.com/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Peppol BIS Billing 3.0 autorise-t-il schemeID=\"EM\" (adresse e-mail) dans EndpointID ?","acceptedAnswer":{"@type":"Answer","text":"Attention : contrairement à XRechnung 3.0 en Allemagne qui autorise EM, le réseau OpenPeppol standard exige un identifiant d’entreprise enregistré dans le SMP (comme 0208 en Belgique, 0009/0002 en France, 0106/0190 aux Pays-Bas)."}},{"@type":"Question","name":"Peppol BIS 3.0 exige-t-il une référence acheteur (BT-10) ou un bon de commande (BT-13) ?","acceptedAnswer":{"@type":"Answer","text":"Oui, la règle PEPPOL-EN16931-R003 impose qu’au moins l’un des deux champs — BuyerReference (BT-10) ou OrderReference/ID (BT-13) — soit renseigné."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Erreur Peppol BIS Billing 3.0 (R001, R010, R020) : ProfileID (BT-23) & EndpointID (0208 / 0009)","description":"Corriger les rejets Peppol BIS Billing 3.0 pour la Belgique (mandat B2B 2026, BCE 0208), la France (SIRET 0009 / SIREN 0002) et le Luxembourg : règles PEPPOL-EN16931-R001, R010 et R020.","inLanguage":"fr","dateModified":"2026-12-04","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://belegsight.com/"},{"@type":"ListItem","position":2,"name":"Référentiel Erreurs EN 16931 / Factur-X","item":"https://belegsight.com/en16931-xrechnung-factur-x-fehlercodes.html"},{"@type":"ListItem","position":3,"name":"PEPPOL-EN16931-R001","item":"https://belegsight.com/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Peppol BIS Billing 3.0 autorise-t-il schemeID=\"EM\" (adresse e-mail) dans EndpointID ?","acceptedAnswer":{"@type":"Answer","text":"Attention : contrairement à XRechnung 3.0 en Allemagne qui autorise EM, le réseau OpenPeppol standard exige un identifiant d’entreprise enregistré dans le SMP (comme 0208 en Belgique, 0009/0002 en France, 0106/0190 aux Pays-Bas)."}},{"@type":"Question","name":"Peppol BIS 3.0 exige-t-il une référence acheteur (BT-10) ou un bon de commande (BT-13) ?","acceptedAnswer":{"@type":"Answer","text":"Oui, la règle PEPPOL-EN16931-R003 impose qu’au moins l’un des deux champs — BuyerReference (BT-10) ou OrderReference/ID (BT-13) — soit renseigné."}}]}]}</script>
   <script src="/search.js" defer></script>
 </head>
 <body>
@@ -31,6 +31,7 @@
         <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
         <a href="/docs.html">Docs</a>
         <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
         <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
           <span>Search</span>
           <span class="nav-kbd">Ctrl K</span>
@@ -128,7 +129,10 @@
           <strong>Testez votre fichier Factur-X ou XML immédiatement (0 octet envoyé)</strong>
           <p>Glissez votre PDF/A-3 ou votre XML dans notre validateur 100 % local navigateur, ou automatisez la validation dans Jira &amp; JSM avec BelegSight.</p>
         </div>
-        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Tester dans le validateur local →</a>
+          <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Installer dans Jira (Marketplace) ↗</a>
+        </div>
       </div>
 
       <h2>4. Questions fréquentes (FAQ)</h2>
@@ -178,6 +182,7 @@
         <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
       </div>
       <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
         <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
         <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
         <a href="/docs.html">Docs</a>

@@ -14,7 +14,7 @@
   <meta property="og:description" content="Warum Fließkomma-Rundungen in ERP-Systemen den EN 16931 Fehler BR-CO-10 (LineExtensionAmount BT-106 weicht von der Summe aller BT-131 ab) auslösen und wie Sie ihn centgenau lösen." />
   <meta property="og:url" content="https://belegsight.com/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"EN 16931 Fehler BR-CO-10 beheben: Summe der Rechnungspositionen (BT-131) ≠ BT-106","description":"Warum Fließkomma-Rundungen in ERP-Systemen den EN 16931 Fehler BR-CO-10 (LineExtensionAmount BT-106 weicht von der Summe aller BT-131 ab) auslösen und wie Sie ihn centgenau lösen.","inLanguage":"de","dateModified":"2026-12-01","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://belegsight.com/"},{"@type":"ListItem","position":2,"name":"EN 16931 & XRechnung Fehlercodes","item":"https://belegsight.com/en16931-xrechnung-factur-x-fehlercodes.html"},{"@type":"ListItem","position":3,"name":"BR-CO-10","item":"https://belegsight.com/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dürfen Nettoeinzelpreise (BT-146) mehr als 2 Nachkommastellen haben?","acceptedAnswer":{"@type":"Answer","text":"Ja! EN 16931 erlaubt bei Einzelpreisen (BT-146) und Mengen (BT-129) beliebig viele Nachkommastellen (z. B. Energiepreise 0.2845 EUR/kWh). Nur der resultierende Positionsnettobetrag BT-131 und alle Kopfsummen müssen exakt maximal 2 Nachkommastellen besitzen."}},{"@type":"Question","name":"Wo werden Rabatte auf Gesamtrechnungsebene abgezogen — in BT-106 oder BT-109?","acceptedAnswer":{"@type":"Answer","text":"Dokumentenweite Rabatte (BG-20 / BT-107) werden NICHT in BT-106 abgezogen, sondern erst beim Übergang auf BT-109 (gemäß Regel BR-CO-13)."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"EN 16931 Fehler BR-CO-10 beheben: Summe der Rechnungspositionen (BT-131) ≠ BT-106","description":"Warum Fließkomma-Rundungen in ERP-Systemen den EN 16931 Fehler BR-CO-10 (LineExtensionAmount BT-106 weicht von der Summe aller BT-131 ab) auslösen und wie Sie ihn centgenau lösen.","inLanguage":"de","dateModified":"2026-12-04","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://belegsight.com/"},{"@type":"ListItem","position":2,"name":"EN 16931 & XRechnung Fehlercodes","item":"https://belegsight.com/en16931-xrechnung-factur-x-fehlercodes.html"},{"@type":"ListItem","position":3,"name":"BR-CO-10","item":"https://belegsight.com/fehlercode-br-co-10-summe-rechnungspositionen-bt-106.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dürfen Nettoeinzelpreise (BT-146) mehr als 2 Nachkommastellen haben?","acceptedAnswer":{"@type":"Answer","text":"Ja! EN 16931 erlaubt bei Einzelpreisen (BT-146) und Mengen (BT-129) beliebig viele Nachkommastellen (z. B. Energiepreise 0.2845 EUR/kWh). Nur der resultierende Positionsnettobetrag BT-131 und alle Kopfsummen müssen exakt maximal 2 Nachkommastellen besitzen."}},{"@type":"Question","name":"Wo werden Rabatte auf Gesamtrechnungsebene abgezogen — in BT-106 oder BT-109?","acceptedAnswer":{"@type":"Answer","text":"Dokumentenweite Rabatte (BG-20 / BT-107) werden NICHT in BT-106 abgezogen, sondern erst beim Übergang auf BT-109 (gemäß Regel BR-CO-13)."}}]}]}</script>
   <script src="/search.js" defer></script>
 </head>
 <body>
@@ -31,6 +31,7 @@
         <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
         <a href="/docs.html">Docs</a>
         <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
         <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
           <span>Search</span>
           <span class="nav-kbd">Ctrl K</span>
@@ -127,7 +128,10 @@
           <strong>Eigene XRechnung oder ZUGFeRD-PDF sofort im Browser prüfen (0 Byte Upload)</strong>
           <p>Ziehen Sie Ihre Datei in unseren 100 % lokalen Browser-Validator oder automatisieren Sie Rechnungsprüfung, DATEV &amp; SEPA direkt in Jira Cloud.</p>
         </div>
-        <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+          <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">In Jira installieren (Marketplace) ↗</a>
+        </div>
       </div>
 
       <h2>4. Häufige Fragen (FAQ)</h2>
@@ -177,6 +181,7 @@
         <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
       </div>
       <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
         <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
         <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
         <a href="/docs.html">Docs</a>

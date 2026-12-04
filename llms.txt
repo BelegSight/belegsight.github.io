@@ -3,6 +3,7 @@
 > BelegSight is a 100% "Runs on Atlassian" (zero external network egress) Atlassian Forge app for Jira Cloud and Jira Service Management (JSM). It parses and validates inbound EN 16931 electronic invoices (German XRechnung 3.0 UBL/CII, ZUGFeRD 2.3 hybrid PDF/A-3, French Factur-X 1.07, and Peppol BIS Billing 3.0), detects PDF-vs-XML IBAN spoofing and 19% Vorsteuerabzug (§ 15 UStG) discrepancies, populates Jira Custom Fields for JSM Approvals, and exports approved invoices to DATEV EXTF (Buchungsstapel v700 CSV) and SEPA Credit Transfer (ISO 20022 pain.001.001.09 XML). BelegSight also provides a free, zero-upload 100% client-side browser validator and 32 German/French EN 16931 error-code reference guides.
 
 ## Official Links & Interactive Tools
+- Atlassian Marketplace App (Jira & JSM Cloud, Free 30-Day Trial): https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa
 - Homepage & Embedded Live Validator: https://belegsight.com/
 - Standalone Zero-Upload Browser Validator (DE/EN/FR): https://belegsight.com/xrechnung-zugferd-factur-x-validator.html
 - EN 16931 / XRechnung / Factur-X Error-Code Hub: https://belegsight.com/en16931-xrechnung-factur-x-fehlercodes.html
