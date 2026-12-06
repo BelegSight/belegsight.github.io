@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>ZUGFeRD 2.3 &amp; Factur-X XML aus PDF/A-3 auslesen: Technischer Aufbau &amp; Integritätsprüfung</title>
+  <meta name="description" content="Wie eine hybride ZUGFeRD 2.3 / Factur-X 1.07 PDF/A-3-Datei aufgebaut ist (EmbeddedFiles, factur-x.xml, XMP-Metadaten), wie man das XML sauber ausliest und gegen das PDF abgleicht." />
+  <link rel="canonical" href="https://belegsight.com/zugferd-factur-x-xml-auslesen-pdf-a3-pruefen.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="ZUGFeRD 2.3 &amp; Factur-X XML aus PDF/A-3 auslesen: Technischer Aufbau &amp; Integritätsprüfung" />
+  <meta property="og:description" content="Wie eine hybride ZUGFeRD 2.3 / Factur-X 1.07 PDF/A-3-Datei aufgebaut ist (EmbeddedFiles, factur-x.xml, XMP-Metadaten), wie man das XML sauber ausliest und gegen das PDF abgleicht." />
+  <meta property="og:url" content="https://belegsight.com/zugferd-factur-x-xml-auslesen-pdf-a3-pruefen.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ZUGFeRD 2.3 & Factur-X XML aus PDF/A-3 auslesen: Technischer Aufbau & Integritätsprüfung","description":"Wie eine hybride ZUGFeRD 2.3 / Factur-X 1.07 PDF/A-3-Datei aufgebaut ist (EmbeddedFiles, factur-x.xml, XMP-Metadaten), wie man das XML sauber ausliest und gegen das PDF abgleicht.","inLanguage":"de","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/zugferd-factur-x-xml-auslesen-pdf-a3-pruefen.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Warum zeigt mein PDF-Reader keine angehängte XML-Datei, obwohl der Lieferant von einer ZUGFeRD-Rechnung spricht?","acceptedAnswer":{"@type":"Answer","text":"Entweder wurde die PDF-Datei unterwegs neu gedruckt („Print to PDF“ zerstört den /EmbeddedFiles-Anhang), oder der Lieferant hat versehentlich ein normales PDF/A-1b ohne XML geschickt. BelegSight erkennt diesen Fall sofort und warnt im Panel."}},{"@type":"Question","name":"Prüft BelegSight auch getrennt angehängte .pdf + .xml Dateien im selben Jira-Ticket?","acceptedAnswer":{"@type":"Answer","text":"Ja. Wenn ein Lieferant eine XRechnung .xml und zusätzlich ein separates Sicht-PDF an dasselbe Ticket anhängt, paart BelegSight beide Dateien automatisch und führt denselben PDF-vs.-XML-Abgleich durch."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>ZUGFeRD 2.3 &amp; Factur-X 1.07 XML aus PDF/A-3 auslesen und prüfen</h1>
+        <p>Eine hybride E-Rechnung im Format <strong>ZUGFeRD 2.3</strong> oder <strong>Factur-X 1.07</strong> sieht auf den ersten Blick wie ein gewöhnliches PDF aus — technisch handelt es sich jedoch um einen <strong>PDF/A-3-Container</strong> (ISO 19005-3), in dessen Objektbaum eine vollständige <code>UN/CEFACT CII</code>-XML-Datei eingebettet ist.</p>
+
+        <h2>1. Wo liegt die XML-Datei im PDF/A-3?</h2>
+        <ul>
+          <li><strong>Name-Tree <code>/Names → /EmbeddedFiles</code> &amp; <code>/AF</code> (Associated Files):</strong> Verweist auf eine <code>/Filespec</code> mit <code>/AFRelationship /Alternative</code> oder <code>/Data</code>.</li>
+          <li><strong>Gängige Dateinamen:</strong> <code>factur-x.xml</code> (ZUGFeRD 2.1–2.3 &amp; Factur-X 1.07), <code>zugferd-invoice.xml</code> (ältere ZUGFeRD-Versionen), <code>xrechnung.xml</code> (XRechnung-Profil im Hybrid-PDF) oder <code>order-x.xml</code> (kein Rechnungsdokument!).</li>
+          <li><strong>Stream-Dekodierung:</strong> Die eingebettete XML-Datei ist häufig mit <code>/FlateDecode</code> (zlib) komprimiert — in komplexeren PDF-Generatoren auch in Filterketten mit <code>/ASCII85Decode</code>, <code>/ASCIIHexDecode</code> oder PNG-/TIFF-Predictoren.</li>
+        </ul>
+
+        <h2>2. Warum reines Auslesen nicht reicht: XML-Sicherheit &amp; Sichtabgleich</h2>
+        <ol>
+          <li><strong>Schutz vor XXE &amp; Zip-Bombs:</strong> Vor dem XML-Parsing müssen <a href="/xml-sicherheit-xxe-doctype-entity-bom-fehler-xrechnung-zugferd.html"><code>&lt;!DOCTYPE&gt;</code>- und <code>&lt;!ENTITY&gt;</code>-Deklarationen</a> sowie überdimensionierte Dekompressions-Streams (&gt; 20 MB) strikt abgewiesen werden.</li>
+          <li><strong>PDF-vs.-XML-Integritätsprüfung:</strong> Selbst bei technisch validem PDF/A-3 kann das sichtbare PDF eine andere IBAN oder einen anderen Bruttobetrag zeigen als das eingebettete XML (siehe <a href="/iban-betrug-rechnung-pdf-xml-ceo-fraud-erkennen-jira.html">IBAN-Betrugserkennung</a>).</li>
+        </ol>
+
+        <h2>3. Sofort im Browser oder vollautomatisch in Jira auslesen</h2>
+        <p>Ziehen Sie eine beliebige ZUGFeRD- oder Factur-X-PDF-Datei in unseren <a href="/xrechnung-zugferd-factur-x-validator.html?lang=de&amp;sample=zugferd">lokalen PDF/A-3 Validator</a>, um das eingebettete XML sofort lesbar darzustellen, oder automatisieren Sie denselben Check für jedes neue Ticket direkt in Jira &amp; JSM mit <strong>BelegSight</strong>.</p>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Eigene XRechnung / ZUGFeRD-PDF lokal prüfen oder direkt in Jira &amp; JSM automatisieren</strong>
+            <p>0 Byte Upload im kostenlosen Browser-Validator — oder 100 % Runs on Atlassian in Jira Cloud (30 Tage kostenlos testen).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=zugferd">Jetzt lokal im Browser prüfen →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Im Atlassian Marketplace testen ↗</a>
+          </div>
+        </div>
+
+        <h2>Häufige Fragen (FAQ)</h2>
+        
+        <details class="faq-item" open>
+          <summary>Warum zeigt mein PDF-Reader keine angehängte XML-Datei, obwohl der Lieferant von einer ZUGFeRD-Rechnung spricht?</summary>
+          <p>Entweder wurde die PDF-Datei unterwegs neu gedruckt („Print to PDF“ zerstört den /EmbeddedFiles-Anhang), oder der Lieferant hat versehentlich ein normales PDF/A-1b ohne XML geschickt. BelegSight erkennt diesen Fall sofort und warnt im Panel.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Prüft BelegSight auch getrennt angehängte .pdf + .xml Dateien im selben Jira-Ticket?</summary>
+          <p>Ja. Wenn ein Lieferant eine XRechnung .xml und zusätzlich ein separates Sicht-PDF an dasselbe Ticket anhängt, paart BelegSight beide Dateien automatisch und führt denselben PDF-vs.-XML-Abgleich durch.</p>
+        </details>
+
+        <h2>Weiterführende Leitfäden &amp; Referenzen</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 Freigabe in Jira &amp; JSM</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD PDF ≠ XML &amp; 19 % Vorsteuerabzug</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">Alle 34+ EN 16931 &amp; KoSIT Fehlercodes</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Atlassian Solution Partner Kit (DACH / FR)</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

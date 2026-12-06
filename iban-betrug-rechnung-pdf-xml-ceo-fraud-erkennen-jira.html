@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>IBAN-Betrug in hybriden E-Rechnungen (PDF ≠ XML) automatisch in Jira erkennen und blockieren</title>
+  <meta name="description" content="Wie Angreifer hybride ZUGFeRD- und Factur-X-PDFs mit einer manipulierten XML-IBAN versehen, warum Standard-Jira blind dafür ist und wie BelegSight Zahlungen automatisch sperrt." />
+  <link rel="canonical" href="https://belegsight.com/iban-betrug-rechnung-pdf-xml-ceo-fraud-erkennen-jira.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="IBAN-Betrug in hybriden E-Rechnungen (PDF ≠ XML) automatisch in Jira erkennen und blockieren" />
+  <meta property="og:description" content="Wie Angreifer hybride ZUGFeRD- und Factur-X-PDFs mit einer manipulierten XML-IBAN versehen, warum Standard-Jira blind dafür ist und wie BelegSight Zahlungen automatisch sperrt." />
+  <meta property="og:url" content="https://belegsight.com/iban-betrug-rechnung-pdf-xml-ceo-fraud-erkennen-jira.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"IBAN-Betrug in hybriden E-Rechnungen (PDF ≠ XML) automatisch in Jira erkennen und blockieren","description":"Wie Angreifer hybride ZUGFeRD- und Factur-X-PDFs mit einer manipulierten XML-IBAN versehen, warum Standard-Jira blind dafür ist und wie BelegSight Zahlungen automatisch sperrt.","inLanguage":"de","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/iban-betrug-rechnung-pdf-xml-ceo-fraud-erkennen-jira.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kann ich den IBAN-Betrugsschutz sofort mit einer ungefährlichen Musterdatei testen?","acceptedAnswer":{"@type":"Answer","text":"Ja! Klicken Sie im lokalen Browser-Validator auf die Demo „IBAN-Betrug Factur-X (PDF ≠ XML)“ — Sie sehen sofort die rote DISCREPANCY_BLOCKED-Sperre samt Gegenüberstellung von PDF- und XML-IBAN."}},{"@type":"Question","name":"Funktioniert der Abgleich auch bei deutschen Leerzeichen-IBANs oder französischen RIB-Formaten?","acceptedAnswer":{"@type":"Answer","text":"Ja. Der PDF-Scanner normalisiert Leerzeichen-Gruppierungen, Bindestriche und landestypische IBAN-Schreibweisen deterministisch vor dem Abgleich."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>IBAN-Betrug in hybriden E-Rechnungen (PDF ≠ XML): So stoppen Sie manipulierte ZUGFeRD- &amp; Factur-X-Belege</h1>
+        <p>Mit der verpflichtenden Einführung hybrider E-Rechnungen (<code>ZUGFeRD 2.3</code>, <code>Factur-X 1.07</code>) entsteht eine neue, besonders heimtückische Angriffsfläche für <strong>Rechnungs- und Lieferantenbetrug (Business Email Compromise / IBAN-Spoofing)</strong>:</p>
+
+        <h2>1. So funktioniert der PDF-≠-XML-IBAN-Angriff</h2>
+        <ol>
+          <li>Ein Angreifer fängt eine echte Lieferantenrechnung im Format <code>PDF/A-3</code> ab — oder erstellt eine täuschend echte Kopie.</li>
+          <li><strong>Die sichtbare PDF-Seite bleibt unverändert:</strong> Logo, Briefkopf, Leistungsbeschreibung und sogar die <strong>bekannte Lieferanten-IBAN</strong> im PDF-Fußbereich stimmen zu 100 %.</li>
+          <li><strong>Nur das eingebettete XML (<code>BT-84</code>) wird manipuliert:</strong> Im maschinenlesbaren XML-Anhang (<code>factur-x.xml</code> / <code>zugferd-invoice.xml</code>), aus dem später die SEPA-Überweisung generiert wird, trägt der Angreifer seine eigene IBAN ein.</li>
+          <li><strong>Die fatale Lücke:</strong> Der Fachabteilungsleiter prüft im Jira-Ticket das PDF-Bild und klickt „Freigegeben“ — die Buchhaltung übernimmt automatisch das XML in den Zahlungslauf, und das Geld fließt auf das Betrügerkonto.</li>
+        </ol>
+
+        <h2>2. Deterministische Abwehr durch den BelegSight Discrepancy Guard</h2>
+        <p>Bei jedem eingehenden Hybrid-PDF (und bei paarweisen <code>.pdf</code> + <code>.xml</code>-Anhängen im selben Ticket) vergleicht <strong>BelegSight</strong> vollautomatisch:</p>
+        <ul>
+          <li><strong>Empfänger-IBAN (<code>BT-84</code>):</strong> Jede im sichtbaren PDF gedruckte IBAN gegen die maßgebliche XML-IBAN (plus <code>ISO 13616 MOD-97</code> Prüfziffer).</li>
+          <li><strong>Brutto- &amp; Zahlbetrag (<code>BT-112</code> / <code>BT-115</code>) sowie Umsatzsteuer (<code>BT-110</code>):</strong> Schützt zugleich vor versehentlichen ERP-Exportfehlern und dem Verlust des <a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">19 % Vorsteuerabzugs (§ 15 UStG)</a>.</li>
+          <li><strong>Verkäufer-USt-IdNr. (<code>BT-31</code>):</strong> Unter sauberem Ausschluss Ihrer eigenen Käufer-USt-IdNr.</li>
+        </ul>
+        <p>Bei jedem kritischen Konflikt setzt BelegSight das Prüf-Urteil sofort auf <code>DISCREPANCY_BLOCKED</code>, zeigt beide Werte nebeneinander im roten Alarm-Banner an und <strong>sperrt den Vorgang hart für jeden SEPA-Export</strong>.</p>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Eigene XRechnung / ZUGFeRD-PDF lokal prüfen oder direkt in Jira &amp; JSM automatisieren</strong>
+            <p>0 Byte Upload im kostenlosen Browser-Validator — oder 100 % Runs on Atlassian in Jira Cloud (30 Tage kostenlos testen).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=facturx-fraud">Jetzt lokal im Browser prüfen →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Im Atlassian Marketplace testen ↗</a>
+          </div>
+        </div>
+
+        <h2>Häufige Fragen (FAQ)</h2>
+        
+        <details class="faq-item" open>
+          <summary>Kann ich den IBAN-Betrugsschutz sofort mit einer ungefährlichen Musterdatei testen?</summary>
+          <p>Ja! Klicken Sie im lokalen Browser-Validator auf die Demo „IBAN-Betrug Factur-X (PDF ≠ XML)“ — Sie sehen sofort die rote DISCREPANCY_BLOCKED-Sperre samt Gegenüberstellung von PDF- und XML-IBAN.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Funktioniert der Abgleich auch bei deutschen Leerzeichen-IBANs oder französischen RIB-Formaten?</summary>
+          <p>Ja. Der PDF-Scanner normalisiert Leerzeichen-Gruppierungen, Bindestriche und landestypische IBAN-Schreibweisen deterministisch vor dem Abgleich.</p>
+        </details>
+
+        <h2>Weiterführende Leitfäden &amp; Referenzen</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 Freigabe in Jira &amp; JSM</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD PDF ≠ XML &amp; 19 % Vorsteuerabzug</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">Alle 34+ EN 16931 &amp; KoSIT Fehlercodes</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Atlassian Solution Partner Kit (DACH / FR)</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -23,6 +23,24 @@
 - DATEV EXTF Buchungsstapel SKR03/SKR04 Export from Jira (DE): https://belegsight.com/datev-extf-buchungsstapel-jira-export.html
 - SEPA pain.001.001.09 Batch Payment XML from Jira (DE): https://belegsight.com/sepa-pain-001-jira-zahlungsverkehr.html
 
+## 2026–2027 Mandate, Comparison, Fraud-Defense & ERP Integration Guides (DE / EN / FR)
+- [DE • E-Rechnung 2027 / 800.000 EUR] E-Rechnung Pflicht 2027 (> 800.000 € Versandpflicht) in Jira & JSM: https://belegsight.com/e-rechnung-pflicht-2027-800000-euro-versandpflicht-jira.html
+- [DE • Rechnungsfreigabe / JSM] GoBD-konforme Rechnungsfreigabe in Jira Service Management (Workflow-Blueprint): https://belegsight.com/rechnungsfreigabe-jira-service-management-gobd-workflow.html
+- [EN • Peppol BIS 3.0 / Belgium 2026] Belgium 2026 Peppol BIS Billing 3.0 E-Invoicing in Jira & JSM: https://belegsight.com/peppol-bis-3-0-belgium-2026-jira-service-management.html
+- [FR • Facturation Électronique 2026 / PDP / PA] Réforme Facturation Électronique France 2026–2027 (PDP / PA & Jira JSM): https://belegsight.com/facturation-electronique-2026-2027-france-pdp-pa-jira.html
+- [DE • Österreich / Schweiz] DACH-Konzern-E-Rechnung (DE / AT / CH): XRechnung, ZUGFeRD & SEPA in Jira: https://belegsight.com/oesterreich-schweiz-xrechnung-ebinterface-zugferd-jira.html
+- [DE • XRechnung vs ZUGFeRD / ZUGFeRD 2.3] XRechnung 3.0 vs. ZUGFeRD 2.3: Technischer & steuerlicher Vergleich: https://belegsight.com/xrechnung-vs-zugferd-2-3-unterschied-vergleich-unternehmen.html
+- [DE • XRechnung Viewer / Offline] XRechnung & ZUGFeRD Viewer offline (DSGVO-konform, 0 Byte Upload): https://belegsight.com/xrechnung-viewer-offline-dsgvo-ohne-upload.html
+- [DE • PDF/A-3 / zugferd-invoice.xml] ZUGFeRD & Factur-X XML aus PDF/A-3 auslesen und validieren: https://belegsight.com/zugferd-factur-x-xml-auslesen-pdf-a3-pruefen.html
+- [DE • Runs on Atlassian / DSGVO] Runs on Atlassian, DSGVO & GoBD: Sicherheitsarchitektur für Jira-Rechnungsprüfung: https://belegsight.com/runs-on-atlassian-gobd-dsgvo-rechnungspruefung-jira.html
+- [DE • IBAN Betrug / PDF ≠ XML] IBAN-Betrug in ZUGFeRD/Factur-X Rechnungen (PDF ≠ XML) automatisch stoppen: https://belegsight.com/iban-betrug-rechnung-pdf-xml-ceo-fraud-erkennen-jira.html
+- [DE • DATEV EXTF / Buchungsstapel] Jira → DATEV EXTF Buchungsstapel (v700 CSV, SKR03/SKR04) im Detail: https://belegsight.com/jira-rechnungsfreigabe-datev-unternehmen-online-extf.html
+- [DE • SEPA pain.001.001.09 / EBICS] SEPA Sammelüberweisung (pain.001.001.09) für EBICS & Banking aus Jira: https://belegsight.com/sepa-sammelueberweisung-xml-pain-001-001-09-ebics-jira.html
+- [EN • Jira Service Management / Invoice Approval] Jira Service Management Invoice Approval Automation (EN 16931 / EU): https://belegsight.com/jira-service-management-invoice-approval-automation-en16931.html
+- [DE • BR-S-05 / BR-S-08] BR-S-05 & BR-S-08: Umsatzsteuer-Kategorie S & Steuersatz > 0 % (XRechnung / ZUGFeRD): https://belegsight.com/fehlercode-br-s-05-br-s-08-umsatzsteuer-satz-kategorie-s-xrechnung.html
+- [DE • BR-CO-25 / BT-9] BR-CO-25: Fälligkeitsdatum (BT-9) oder Zahlungsbedingungen (BT-20) bei Zahlbetrag > 0: https://belegsight.com/fehlercode-br-co-25-faelligkeitsdatum-bt-9-zahlungsbedingungen-bt-20.html
+- [FR • Validateur Factur-X / Gratuit] Validateur Factur-X 1.07 gratuit en ligne sans envoi serveur (100 % RGPD): https://belegsight.com/validateur-factur-x-en-ligne-gratuit-sans-envoi-serveur.html
+
 ## German (DE) XRechnung 3.0, EN 16931, ZUGFeRD 2.3, DATEV & SEPA Error-Code Guides
 - [BR-DE-15 / BT-10] BR-DE-15: Käuferreferenz / Leitweg-ID (BT-10) fehlt: https://belegsight.com/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html
 - [BR-DE-LEITWEG-CHECKSUM / BT-10] Leitweg-ID Prüfziffer (ISO 7064 MOD 97-10) ungültig: https://belegsight.com/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html

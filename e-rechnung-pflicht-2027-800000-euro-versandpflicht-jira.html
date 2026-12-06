@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>E-Rechnung Pflicht 2027 (&gt; 800.000 € Versandpflicht): § 14 UStG Leitfaden für Jira &amp; JSM</title>
+  <meta name="description" content="Ab 1. Januar 2027 endet die Übergangsfrist für Unternehmen über 800.000 € Umsatz (§ 14 UStG). Alle Fristen, BMF-Regeln für XRechnung 3.0 &amp; ZUGFeRD 2.3 und Automatisierung in Jira Service Management." />
+  <link rel="canonical" href="https://belegsight.com/e-rechnung-pflicht-2027-800000-euro-versandpflicht-jira.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="E-Rechnung Pflicht 2027 (&gt; 800.000 € Versandpflicht): § 14 UStG Leitfaden für Jira &amp; JSM" />
+  <meta property="og:description" content="Ab 1. Januar 2027 endet die Übergangsfrist für Unternehmen über 800.000 € Umsatz (§ 14 UStG). Alle Fristen, BMF-Regeln für XRechnung 3.0 &amp; ZUGFeRD 2.3 und Automatisierung in Jira Service Management." />
+  <meta property="og:url" content="https://belegsight.com/e-rechnung-pflicht-2027-800000-euro-versandpflicht-jira.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"E-Rechnung Pflicht 2027 (> 800.000 € Versandpflicht): § 14 UStG Leitfaden für Jira & JSM","description":"Ab 1. Januar 2027 endet die Übergangsfrist für Unternehmen über 800.000 € Umsatz (§ 14 UStG). Alle Fristen, BMF-Regeln für XRechnung 3.0 & ZUGFeRD 2.3 und Automatisierung in Jira Service Management.","inLanguage":"de","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/e-rechnung-pflicht-2027-800000-euro-versandpflicht-jira.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Für wen gilt die E-Rechnungspflicht ab dem 1. Januar 2027 konkret?","acceptedAnswer":{"@type":"Answer","text":"Ab dem 1. Januar 2027 müssen alle inländischen B2B-Unternehmen mit mehr als 800.000 EUR Vorjahresumsatz Rechnungen an andere inländische Unternehmen zwingend als strukturierte E-Rechnung (EN 16931, z. B. XRechnung oder ZUGFeRD ab Profil EN 16931) ausstellen. Die Empfangspflicht gilt bereits seit dem 1. Januar 2025 für alle Unternehmen."}},{"@type":"Question","name":"Darf ich ab 2027 eine ZUGFeRD-Rechnung im Profil MINIMUM oder BASIC WL für den Vorsteuerabzug akzeptieren?","acceptedAnswer":{"@type":"Answer","text":"Nein. Laut BMF-Schreiben erfüllen ZUGFeRD MINIMUM und BASIC WL nicht die vollständigen Pflichtangaben der EN 16931 und gelten steuerrechtlich nicht als ordnungsgemäße E-Rechnung. BelegSight markiert diese Profile automatisch als fehlerhaft."}},{"@type":"Question","name":"Verlassen unsere Rechnungsdaten bei BelegSight die Atlassian-Cloud?","acceptedAnswer":{"@type":"Answer","text":"Nein. BelegSight läuft zu 100 % auf Atlassian Forge (Runs on Atlassian) ohne permissions.external. Alle XML- und PDF-Prüfungen finden isoliert innerhalb Ihrer Atlassian-Cloud-Region (z. B. EU/Frankfurt) statt."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>E-Rechnung Pflicht 2027 (&gt; 800.000 € Versandpflicht): Was Finanz- &amp; Jira-Teams ab 1. Januar 2027 umsetzen müssen</h1>
+        <p>Nach dem <strong>Wachstumschancengesetz (§ 14 UStG n. F.)</strong> und dem BMF-Schreiben zur elektronischen Rechnungstellung gilt in Deutschland seit dem <strong>1. Januar 2025</strong> die uneingeschränkte <strong>Empfangspflicht</strong> für strukturierte B2B-E-Rechnungen. Zum <strong>1. Januar 2027</strong> tritt nun die entscheidende nächste Stufe in Kraft: Die Übergangsfrist für die <strong>Verpflichtung zur Ausstellung (<em>Versandpflicht</em>)</strong> endet für alle inländischen Unternehmer mit einem Gesamtumsatz im Vorjahr von über <code>800.000 EUR</code>.</p>
+
+        <div class="callout">
+          <strong>Operative Auswirkung im Rechnungseingang (Kreditorenbuchhaltung):</strong> Ab Januar 2027 verschicken praktisch alle mittelständischen und großen deutschen Lieferanten keine reinen PDF-Rechnungen mehr, sondern strukturierte <code>XRechnung 3.0</code> XML-Dateien oder hybride <code>ZUGFeRD 2.3</code> PDF/A-3-Belege. Wenn Ihre Eingangsrechnungsprüfung in <strong>Jira</strong> oder <strong>Jira Service Management (JSM)</strong> läuft, wächst der Anteil an XML-Tickets schlagartig an.
+        </div>
+
+        <h2>1. Stufenplan der deutschen E-Rechnungspflicht (§ 14 &amp; § 27 Abs. 38 UStG)</h2>
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Stichtag</th>
+              <th>Gesetzliche Pflicht</th>
+              <th>Bedeutung für die Eingangsrechnungsprüfung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01.01.2025</strong></td>
+              <td>Allgemeine B2B-Empfangspflicht (ohne Zustimmungsvorbehalt)</td>
+              <td>Jedes inländische Unternehmen muss <code>EN 16931</code> XML- &amp; Hybrid-Rechnungen annehmen und GoBD-konform verarbeiten können.</td>
+            </tr>
+            <tr>
+              <td><strong>01.01.2027</strong></td>
+              <td><strong>Versandpflicht für Unternehmen &gt; 800.000 € Vorjahresumsatz</strong></td>
+              <td>Papier- und reine PDF-Rechnungen sind für Lieferanten über 800.000 € nicht mehr zulässig; massiver Anstieg an <code>XRechnung 3.0</code> &amp; <code>ZUGFeRD 2.3</code> im Posteingang.</td>
+            </tr>
+            <tr>
+              <td><strong>01.01.2028</strong></td>
+              <td>Uneingeschränkte Versandpflicht für alle B2B-Unternehmen (&lt; 800.000 €) &amp; EDI-Ablösung</td>
+              <td>Alle inländischen B2B-Lieferanten müssen EN-16931-konform fakturieren (Ausnahmen bleiben Kleinbetragsrechnungen bis 250 € nach § 33 UStDV und Fahrausweise nach § 34 UStDV).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>2. Welche Formate gelten 2027 als ordnungsgemäße E-Rechnung?</h2>
+        <ul>
+          <li><strong>XRechnung 3.0 (reines XML — UBL 2.1 oder UN/CEFACT CII):</strong> Standard im öffentlichen Sektor (mit <a href="/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html">Leitweg-ID <code>BT-10</code></a>) und zunehmend im B2B-Mittelstand.</li>
+          <li><strong>ZUGFeRD 2.3 / Factur-X 1.07 (hybrides PDF/A-3):</strong> Zulässig ab Profil <strong>EN 16931 (Comfort)</strong>, <strong>Extended</strong> oder <strong>XRechnung</strong>. Achtung: Die Profile <code>MINIMUM</code> und <code>BASIC WL</code> erfüllen <a href="/zugferd-2-3-minimum-basic-wl-fehler-br-16-vorsteuerabzug-ustg-14.html"><strong>nicht</strong> die Anforderungen an eine steuerliche E-Rechnung nach § 14 UStG</a>!</li>
+          <li><strong>Peppol BIS Billing 3.0:</strong> Vollständig EN-16931-kompatibel für grenzüberschreitende EU-Lieferanten (insbesondere Belgien, Niederlande, Skandinavien).</li>
+        </ul>
+
+        <h2>3. Drei häufige Fehler bei der E-Rechnungsprüfung 2027</h2>
+        <ol>
+          <li><strong>Sichtprüfung nur am PDF-Bild:</strong> Bei hybriden ZUGFeRD-Dateien ist steuerrechtlich ausschließlich der eingebettete XML-Datensatz maßgeblich. Weichen Betrag, Umsatzsteuer oder IBAN zwischen PDF und XML ab, drohen <a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">Vorsteuerverlust (§ 15 UStG) und IBAN-Betrug</a>.</li>
+          <li><strong>Unsichere Online-Viewer:</strong> Das Hochladen echter Lieferantenrechnungen in kostenlose Cloud-XML-Viewer verstößt regelmäßig gegen DSGVO, NDA und interne IT-Richtlinien. Nutzen Sie stattdessen einen <a href="/xrechnung-viewer-offline-dsgvo-ohne-upload.html">100 % lokalen Offline-Viewer</a> oder direkte Verarbeitung in Atlassian Cloud.</li>
+          <li><strong>Manuelle Nacherfassung für DATEV &amp; Bank:</strong> Wer XML-Werte aus Jira manuell in DATEV oder das Online-Banking abtippt, verliert den Effizienzgewinn und produziert Zahlendreher.</li>
+        </ol>
+
+        <h2>4. Automatisierte Umsetzung direkt in Jira &amp; Jira Service Management</h2>
+        <p>Mit <strong>BelegSight</strong> (100 % <code>Runs on Atlassian</code>, null externer Datentransfer) werden eingehende <code>.xml</code>- und hybride <code>.pdf</code>-Anhänge beim Ticket-Eingang deterministisch auf <code>EN 16931</code>, <code>BR-CO-10..17</code>, <code>BR-DE-*</code> und PDF-vs.-XML-Abweichungen geprüft. Geprüfte Rechnungen befüllen automatisch Jira Custom Fields für JSM-Freigaben und lassen sich mit einem Klick als <a href="/datev-extf-buchungsstapel-jira-export.html">DATEV EXTF Buchungsstapel</a> und <a href="/sepa-pain-001-jira-zahlungsverkehr.html">SEPA pain.001.001.09</a> exportieren.</p>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Eigene XRechnung / ZUGFeRD-PDF lokal prüfen oder direkt in Jira &amp; JSM automatisieren</strong>
+            <p>0 Byte Upload im kostenlosen Browser-Validator — oder 100 % Runs on Atlassian in Jira Cloud (30 Tage kostenlos testen).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=xrechnung">Jetzt lokal im Browser prüfen →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Im Atlassian Marketplace testen ↗</a>
+          </div>
+        </div>
+
+        <h2>Häufige Fragen (FAQ)</h2>
+        
+        <details class="faq-item" open>
+          <summary>Für wen gilt die E-Rechnungspflicht ab dem 1. Januar 2027 konkret?</summary>
+          <p>Ab dem 1. Januar 2027 müssen alle inländischen B2B-Unternehmen mit mehr als 800.000 EUR Vorjahresumsatz Rechnungen an andere inländische Unternehmen zwingend als strukturierte E-Rechnung (EN 16931, z. B. XRechnung oder ZUGFeRD ab Profil EN 16931) ausstellen. Die Empfangspflicht gilt bereits seit dem 1. Januar 2025 für alle Unternehmen.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Darf ich ab 2027 eine ZUGFeRD-Rechnung im Profil MINIMUM oder BASIC WL für den Vorsteuerabzug akzeptieren?</summary>
+          <p>Nein. Laut BMF-Schreiben erfüllen ZUGFeRD MINIMUM und BASIC WL nicht die vollständigen Pflichtangaben der EN 16931 und gelten steuerrechtlich nicht als ordnungsgemäße E-Rechnung. BelegSight markiert diese Profile automatisch als fehlerhaft.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Verlassen unsere Rechnungsdaten bei BelegSight die Atlassian-Cloud?</summary>
+          <p>Nein. BelegSight läuft zu 100 % auf Atlassian Forge (Runs on Atlassian) ohne permissions.external. Alle XML- und PDF-Prüfungen finden isoliert innerhalb Ihrer Atlassian-Cloud-Region (z. B. EU/Frankfurt) statt.</p>
+        </details>
+
+        <h2>Weiterführende Leitfäden &amp; Referenzen</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 Freigabe in Jira &amp; JSM</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD PDF ≠ XML &amp; 19 % Vorsteuerabzug</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">Alle 34+ EN 16931 &amp; KoSIT Fehlercodes</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Atlassian Solution Partner Kit (DACH / FR)</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

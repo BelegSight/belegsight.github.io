@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Jira Rechnungsfreigabe → DATEV EXTF Buchungsstapel (v700 CSV, SKR03/SKR04): Feldspezifikation &amp; Export</title>
+  <meta name="description" content="Wie Sie freigegebene Eingangsrechnungen aus Jira &amp; JSM direkt als 125-spaltige DATEV EXTF v700 CSV-Datei (Format 13, SKR03/SKR04, BU 9/8/94) für Ihren Steuerberater exportieren." />
+  <link rel="canonical" href="https://belegsight.com/jira-rechnungsfreigabe-datev-unternehmen-online-extf.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Jira Rechnungsfreigabe → DATEV EXTF Buchungsstapel (v700 CSV, SKR03/SKR04): Feldspezifikation &amp; Export" />
+  <meta property="og:description" content="Wie Sie freigegebene Eingangsrechnungen aus Jira &amp; JSM direkt als 125-spaltige DATEV EXTF v700 CSV-Datei (Format 13, SKR03/SKR04, BU 9/8/94) für Ihren Steuerberater exportieren." />
+  <meta property="og:url" content="https://belegsight.com/jira-rechnungsfreigabe-datev-unternehmen-online-extf.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Jira Rechnungsfreigabe → DATEV EXTF Buchungsstapel (v700 CSV, SKR03/SKR04): Feldspezifikation & Export","description":"Wie Sie freigegebene Eingangsrechnungen aus Jira & JSM direkt als 125-spaltige DATEV EXTF v700 CSV-Datei (Format 13, SKR03/SKR04, BU 9/8/94) für Ihren Steuerberater exportieren.","inLanguage":"de","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/jira-rechnungsfreigabe-datev-unternehmen-online-extf.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kann ich die DATEV-EXTF-Datei direkt in DATEV Kanzlei-Rechnungswesen importieren?","acceptedAnswer":{"@type":"Answer","text":"Ja. Das erzeugte CSV folgt der offiziellen EXTF-v700-Spezifikation (Datenkategorie 21, Format 13) mit 125 Spalten, Semikolon-Trennung und korrekter Kopfzeile für den ASCII-/Stapelimport."}},{"@type":"Question","name":"Werden gesperrte oder fehlerhafte Rechnungen im DATEV-Export mit ausgegeben?","acceptedAnswer":{"@type":"Answer","text":"Nein. Vorgänge mit Prüfstatus DISCREPANCY_BLOCKED oder INVALID werden vom Export ausgeschlossen und transparent im Protokoll ausgewiesen."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>Jira Rechnungsfreigabe → DATEV EXTF Buchungsstapel (v700 / Format 13): Technische Referenz</h1>
+        <p>Nachdem Eingangsrechnungen in <strong>Jira Service Management</strong> fachlich geprüft und freigegeben wurden, soll die Übergabe an die Finanzbuchhaltung oder den Steuerberater ohne manuelles Abtippen erfolgen. <strong>BelegSight</strong> erzeugt direkt aus Ihren freigegebenen Jira-Tickets einen normgerechten <strong>125-spaltigen DATEV-EXTF-Buchungsstapel (Version 700, Datenkategorie 21, Formatversion 13)</strong>.</p>
+
+        <h2>1. Exakte Spalten- &amp; Buchungslogik im DATEV-Export</h2>
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>DATEV-Feld</th>
+              <th>Herkunft aus EN 16931 XML</th>
+              <th>BelegSight-Automatik</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Header Zeile 1</strong></td>
+              <td>Admin-Einstellungen (<code>Beraternummer</code>, <code>Mandantennummer</code>, <code>WJ-Beginn</code>, <code>Sachkontenlänge</code>)</td>
+              <td><code>"EXTF";700;21;"Buchungsstapel";13;...</code> inkl. korrekter Sachkontenlänge (4-stellig für SKR03/SKR04)</td>
+            </tr>
+            <tr>
+              <td><strong>Umsatz &amp; S/H</strong></td>
+              <td>Steueraufschlüsselung <code>BG-23</code> (<code>BT-116</code> + <code>BT-117</code>)</td>
+              <td>Deutsches Kommaformat; Gutschriften (TypeCode <code>381</code>) werden automatisch korrekt gedreht</td>
+            </tr>
+            <tr>
+              <td><strong>Konto / Gegenkonto</strong></td>
+              <td><code>SKR03</code> oder <code>SKR04</code> + Sammelkreditor (z. B. <code>70000</code>)</td>
+              <td>Automatische Zuordnung je Steuersatz (z. B. <code>3400</code>/<code>5400</code> bei 19 %, <code>3300</code>/<code>5300</code> bei 7 %, <code>3123</code>/<code>5923</code> bei § 13b)</td>
+            </tr>
+            <tr>
+              <td><strong>BU-Schlüssel (Spalte 9)</strong></td>
+              <td><code>BT-118</code> (Steuerkategorie) &amp; <code>BT-119</code> (Steuersatz)</td>
+              <td><code>9</code> (19 % Vorsteuer), <code>8</code> (7 % Vorsteuer), <code>94</code> (§ 13b Reverse Charge) — Details in der <a href="/datev-extf-fehler-bu-schluessel-9-8-94-sachkontenlaenge-skr03-skr04.html">DATEV BU-Schlüssel-Referenz</a></td>
+            </tr>
+            <tr>
+              <td><strong>Belegdatum &amp; Belegfeld 1</strong></td>
+              <td><code>BT-2</code> (<code>DDMM</code>) &amp; <code>BT-1</code> (Rechnungsnummer, max. 36 Zeichen)</td>
+              <td>Automatische Kürzung, Semikolon-Maskierung &amp; CSV-Formel-Injection-Schutz (<code>= + - @</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>2. Automatisches Splitting bei gemischten Steuersätzen (19 % + 7 %)</h2>
+        <p>Enthält eine Eingangsrechnung sowohl 19-%- als auch 7-%-Positionen, splittet BelegSight den Beleg automatisch in zwei sauber aufeinander abgestimmte Buchungszeilen mit identischem <code>Belegfeld 1</code> und passendem <code>BU-Schlüssel</code> — inklusive <strong>EU-USt-IdNr.</strong> bei innergemeinschaftlichen oder §-13b-Fällen.</p>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Eigene XRechnung / ZUGFeRD-PDF lokal prüfen oder direkt in Jira &amp; JSM automatisieren</strong>
+            <p>0 Byte Upload im kostenlosen Browser-Validator — oder 100 % Runs on Atlassian in Jira Cloud (30 Tage kostenlos testen).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=xrechnung">Jetzt lokal im Browser prüfen →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Im Atlassian Marketplace testen ↗</a>
+          </div>
+        </div>
+
+        <h2>Häufige Fragen (FAQ)</h2>
+        
+        <details class="faq-item" open>
+          <summary>Kann ich die DATEV-EXTF-Datei direkt in DATEV Kanzlei-Rechnungswesen importieren?</summary>
+          <p>Ja. Das erzeugte CSV folgt der offiziellen EXTF-v700-Spezifikation (Datenkategorie 21, Format 13) mit 125 Spalten, Semikolon-Trennung und korrekter Kopfzeile für den ASCII-/Stapelimport.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Werden gesperrte oder fehlerhafte Rechnungen im DATEV-Export mit ausgegeben?</summary>
+          <p>Nein. Vorgänge mit Prüfstatus DISCREPANCY_BLOCKED oder INVALID werden vom Export ausgeschlossen und transparent im Protokoll ausgewiesen.</p>
+        </details>
+
+        <h2>Weiterführende Leitfäden &amp; Referenzen</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 Freigabe in Jira &amp; JSM</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD PDF ≠ XML &amp; 19 % Vorsteuerabzug</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">Alle 34+ EN 16931 &amp; KoSIT Fehlercodes</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Atlassian Solution Partner Kit (DACH / FR)</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

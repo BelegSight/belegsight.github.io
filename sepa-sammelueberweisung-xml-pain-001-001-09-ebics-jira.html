@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>SEPA Sammelüberweisung XML (pain.001.001.09) aus Jira für EBICS, SFirm &amp; VR-NetWorld erstellen</title>
+  <meta name="description" content="Umstellung von pain.001.001.03 auf pain.001.001.09 (DK / EPC ISO 20022): Alle Schema-Änderungen (ReqdExctnDt, BICFI, Zeichensatz) und 1-Klick-Export direkt aus freigegebenen Jira-Tickets." />
+  <link rel="canonical" href="https://belegsight.com/sepa-sammelueberweisung-xml-pain-001-001-09-ebics-jira.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="SEPA Sammelüberweisung XML (pain.001.001.09) aus Jira für EBICS, SFirm &amp; VR-NetWorld erstellen" />
+  <meta property="og:description" content="Umstellung von pain.001.001.03 auf pain.001.001.09 (DK / EPC ISO 20022): Alle Schema-Änderungen (ReqdExctnDt, BICFI, Zeichensatz) und 1-Klick-Export direkt aus freigegebenen Jira-Tickets." />
+  <meta property="og:url" content="https://belegsight.com/sepa-sammelueberweisung-xml-pain-001-001-09-ebics-jira.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SEPA Sammelüberweisung XML (pain.001.001.09) aus Jira für EBICS, SFirm & VR-NetWorld erstellen","description":"Umstellung von pain.001.001.03 auf pain.001.001.09 (DK / EPC ISO 20022): Alle Schema-Änderungen (ReqdExctnDt, BICFI, Zeichensatz) und 1-Klick-Export direkt aus freigegebenen Jira-Tickets.","inLanguage":"de","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/sepa-sammelueberweisung-xml-pain-001-001-09-ebics-jira.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Unterstützt BelegSight auch noch das ältere Schema pain.001.001.03?","acceptedAnswer":{"@type":"Answer","text":"Ja. Im BelegSight-Export-Panel können Sie bei Bedarf per Dropdown zwischen pain.001.001.09 (aktueller DK-/EPC-Standard, vorausgewählt) und pain.001.001.03 umschalten."}},{"@type":"Question","name":"Speichert BelegSight Bankzugangsdaten oder sendet Zahlungen automatisch an die Bank?","acceptedAnswer":{"@type":"Answer","text":"Nein. BelegSight ist rein offline/zero-egress (Runs on Atlassian): Sie laden die geprüfte XML-Datei herunter und signieren sie wie gewohnt im 4-Augen-Verfahren in Ihrem EBICS- oder Firmenkunden-Banking."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>SEPA Sammelüberweisung XML (<code>pain.001.001.09</code>) aus Jira für EBICS &amp; Firmenkunden-Banking</h1>
+        <p>Die <strong>Deutsche Kreditwirtschaft (DK)</strong> und der <strong>European Payments Council (EPC)</strong> haben das ISO-20022-Zahlungsverkehrsformat von <code>pain.001.001.03</code> auf <strong><code>pain.001.001.09</code></strong> umgestellt. Viele ältere ERP-Exporte oder manuelle Skripte werden von Banken (SFirm, VR-NetWorld, Deutsche Bank, Commerzbank, HypoVereinsbank, Qonto, Finom) wegen Schema- oder Zeichensatzfehlern abgewiesen.</p>
+
+        <h2>1. Die wichtigsten Schema-Unterschiede (<code>.03</code> → <code>.09</code>)</h2>
+        <ul>
+          <li><strong>Ausführungsdatum (<code>&lt;ReqdExctnDt&gt;</code>):</strong> In <code>pain.001.001.09</code> zwingend verschachtelt als <code>&lt;ReqdExctnDt&gt;&lt;Dt&gt;2026-12-15&lt;/Dt&gt;&lt;/ReqdExctnDt&gt;</code> statt direkt als Textelement.</li>
+          <li><strong>BIC-Tagname:</strong> Aus <code>&lt;BIC&gt;</code> wurde im neuen Schema <code>&lt;BICFI&gt;</code> (bei reinen EU-SEPA-Überweisungen optional „IBAN-only“).</li>
+          <li><strong>Strikter SEPA-Zeichensatz &amp; <code>CtrlSum</code>:</strong> Deutsche Umlaute und französische Akzente werden sauber transliteriert (z. B. <code>ä → ae</code>, <code>ß → ss</code>, <code>é → e</code>), und <code>&lt;CtrlSum&gt;</code> wird centgenau in BigInt-Arithmetik berechnet — Details im <a href="/sepa-pain-001-001-09-fehler-ctrlsum-endtoendid-sonderzeichen-dk.html">pain.001.001.09 Fehler-Guide</a>.</li>
+        </ul>
+
+        <h2>2. Integrierte Sicherheits-Sperren im BelegSight SEPA-Export</h2>
+        <p>Bevor BelegSight eine SEPA-XML-Datei für Ihre freigegebenen Jira-Vorgänge erstellt, filtert die Engine deterministisch:</p>
+        <ol>
+          <li><strong>Gesperrte Betrugs-/Abweichungsfälle (<code>DISCREPANCY_BLOCKED</code> / <code>INVALID</code>):</strong> Werden niemals in den Zahlungslauf aufgenommen.</li>
+          <li><strong>Gutschriften (TypeCode <code>381</code>) &amp; Zahlbetrag ≤ 0:</strong> Automatisch ausgeschlossen, damit keine versehentliche Zahlung auf eine Gutschrift erfolgt.</li>
+          <li><strong>Fremdwährungen (z. B. <code>USD</code>, <code>CHF</code>, <code>GBP</code>) &amp; fehlerhafte IBANs:</strong> Automatisch über <code>ISO 13616 MOD-97</code> geblockt und im Skip-Protokoll begründet.</li>
+        </ol>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Eigene XRechnung / ZUGFeRD-PDF lokal prüfen oder direkt in Jira &amp; JSM automatisieren</strong>
+            <p>0 Byte Upload im kostenlosen Browser-Validator — oder 100 % Runs on Atlassian in Jira Cloud (30 Tage kostenlos testen).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=xrechnung">Jetzt lokal im Browser prüfen →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Im Atlassian Marketplace testen ↗</a>
+          </div>
+        </div>
+
+        <h2>Häufige Fragen (FAQ)</h2>
+        
+        <details class="faq-item" open>
+          <summary>Unterstützt BelegSight auch noch das ältere Schema pain.001.001.03?</summary>
+          <p>Ja. Im BelegSight-Export-Panel können Sie bei Bedarf per Dropdown zwischen pain.001.001.09 (aktueller DK-/EPC-Standard, vorausgewählt) und pain.001.001.03 umschalten.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Speichert BelegSight Bankzugangsdaten oder sendet Zahlungen automatisch an die Bank?</summary>
+          <p>Nein. BelegSight ist rein offline/zero-egress (Runs on Atlassian): Sie laden die geprüfte XML-Datei herunter und signieren sie wie gewohnt im 4-Augen-Verfahren in Ihrem EBICS- oder Firmenkunden-Banking.</p>
+        </details>
+
+        <h2>Weiterführende Leitfäden &amp; Referenzen</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 Freigabe in Jira &amp; JSM</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD PDF ≠ XML &amp; 19 % Vorsteuerabzug</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">Alle 34+ EN 16931 &amp; KoSIT Fehlercodes</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Atlassian Solution Partner Kit (DACH / FR)</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

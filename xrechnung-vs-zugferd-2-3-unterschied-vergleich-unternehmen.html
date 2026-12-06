@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>XRechnung 3.0 vs. ZUGFeRD 2.3: Alle Unterschiede für B2B, § 14 UStG, DATEV &amp; Jira</title>
+  <meta name="description" content="Was ist der Unterschied zwischen XRechnung 3.0 und ZUGFeRD 2.3? Direkter Vergleich von Dateiformat (XML vs. PDF/A-3), Syntax (UBL/CII), Leitweg-ID, PDF-vs.-XML-Risiko und Einsatz in Jira." />
+  <link rel="canonical" href="https://belegsight.com/xrechnung-vs-zugferd-2-3-unterschied-vergleich-unternehmen.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="XRechnung 3.0 vs. ZUGFeRD 2.3: Alle Unterschiede für B2B, § 14 UStG, DATEV &amp; Jira" />
+  <meta property="og:description" content="Was ist der Unterschied zwischen XRechnung 3.0 und ZUGFeRD 2.3? Direkter Vergleich von Dateiformat (XML vs. PDF/A-3), Syntax (UBL/CII), Leitweg-ID, PDF-vs.-XML-Risiko und Einsatz in Jira." />
+  <meta property="og:url" content="https://belegsight.com/xrechnung-vs-zugferd-2-3-unterschied-vergleich-unternehmen.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"XRechnung 3.0 vs. ZUGFeRD 2.3: Alle Unterschiede für B2B, § 14 UStG, DATEV & Jira","description":"Was ist der Unterschied zwischen XRechnung 3.0 und ZUGFeRD 2.3? Direkter Vergleich von Dateiformat (XML vs. PDF/A-3), Syntax (UBL/CII), Leitweg-ID, PDF-vs.-XML-Risiko und Einsatz in Jira.","inLanguage":"de","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/xrechnung-vs-zugferd-2-3-unterschied-vergleich-unternehmen.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist ZUGFeRD 2.3 kompatibel mit dem französischen Factur-X 1.07?","acceptedAnswer":{"@type":"Answer","text":"Ja. ZUGFeRD 2.3 und Factur-X 1.07 basieren auf derselben deutsch-französischen FeRD/FNFE-MPE-Spezifikation (PDF/A-3 + UN/CEFACT CII XML)."}},{"@type":"Question","name":"Braucht eine B2B-XRechnung zwingend eine behördliche Leitweg-ID?","acceptedAnswer":{"@type":"Answer","text":"Das Feld BT-10 (BuyerReference) ist in XRechnung durch BR-DE-15 Pflicht. Im reinen B2B-Verkehr darf dort jedoch eine Bestellnummer, Kostenstelle oder ein vereinbarter Platzhalter stehen — nur bei öffentlichen Auftraggebern ist eine echte Leitweg-ID mit MOD-97-10-Prüfziffer nötig."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>XRechnung 3.0 vs. ZUGFeRD 2.3: Der direkte Vergleich für Unternehmen 2027</h1>
+        <p>Beide Standards setzen die europäische Norm <strong>EN 16931</strong> um und erfüllen die deutsche E-Rechnungspflicht nach <strong>§ 14 UStG</strong>. Im Tagesgeschäft von Buchhaltung und IT unterscheiden sie sich jedoch erheblich bei Lesbarkeit, Syntax und Betrugsrisiko.</p>
+
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Kriterium</th>
+              <th>XRechnung 3.0</th>
+              <th>ZUGFeRD 2.3 / Factur-X 1.07</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Dateiformat</strong></td>
+              <td>Reine strukturierte <code>.xml</code>-Datei (kein sichtbares PDF)</td>
+              <td>Hybrides <code>PDF/A-3</code> (sichtbares PDF + eingebettete <code>zugferd-invoice.xml</code> / <code>factur-x.xml</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>XML-Syntax</strong></td>
+              <td><code>UBL 2.1</code> (Invoice &amp; CreditNote) <em>oder</em> <code>UN/CEFACT CII</code></td>
+              <td>Ausschließlich <code>UN/CEFACT CII</code></td>
+            </tr>
+            <tr>
+              <td><strong>Pflichtregeln</strong></td>
+              <td>EN 16931 + strenge deutsche KoSIT-Regeln (<code>BR-DE-1</code> bis <code>BR-DE-26</code>, z. B. <a href="/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html"><code>BT-10</code></a> &amp; <a href="/fehlercode-br-de-2-verkaeuferkontakt-bg-6-xrechnung.html"><code>BG-6</code></a>)</td>
+              <td>EN 16931 (ab Profil <code>EN 16931 / Comfort</code>, <code>Extended</code> oder <code>XRechnung</code>; <em>Vorsicht bei MINIMUM / BASIC WL!</em>)</td>
+            </tr>
+            <tr>
+              <td><strong>Typischer Einsatz</strong></td>
+              <td>Öffentliche Auftraggeber (B2G) &amp; zunehmend Großunternehmen (B2B)</td>
+              <td>Deutscher &amp; französischer B2B-Mittelstand (nahtlos identisch zu Factur-X 1.07)</td>
+            </tr>
+            <tr>
+              <td><strong>Größtes Praxisrisiko</strong></td>
+              <td>Für menschliche Freigeber in Jira/E-Mail ohne Viewer komplett unlesbar</td>
+              <td><strong>PDF ≠ XML Abweichung:</strong> Freigeber prüfen das PDF-Bild, aber das XML bestimmt rechtlich Steuer &amp; IBAN</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Fazit: Welches Format sollte Ihr Rechnungseingang unterstützen?</h2>
+        <p>Da Lieferanten ab dem <strong>1. Januar 2027</strong> selbst wählen können, ob sie per <code>XRechnung 3.0</code> oder <code>ZUGFeRD 2.3</code> fakturieren, muss Ihr Eingangsrechnungs-Workflow <strong>beide Formate gleichwertig</strong> verarbeiten. <strong>BelegSight</strong> erkennt beide Formate (sowie <code>Peppol BIS 3.0</code>) vollautomatisch — sowohl im kostenlosen lokalen Browser-Prüfer als auch direkt in Jira &amp; JSM.</p>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Eigene XRechnung / ZUGFeRD-PDF lokal prüfen oder direkt in Jira &amp; JSM automatisieren</strong>
+            <p>0 Byte Upload im kostenlosen Browser-Validator — oder 100 % Runs on Atlassian in Jira Cloud (30 Tage kostenlos testen).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=zugferd">Jetzt lokal im Browser prüfen →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Im Atlassian Marketplace testen ↗</a>
+          </div>
+        </div>
+
+        <h2>Häufige Fragen (FAQ)</h2>
+        
+        <details class="faq-item" open>
+          <summary>Ist ZUGFeRD 2.3 kompatibel mit dem französischen Factur-X 1.07?</summary>
+          <p>Ja. ZUGFeRD 2.3 und Factur-X 1.07 basieren auf derselben deutsch-französischen FeRD/FNFE-MPE-Spezifikation (PDF/A-3 + UN/CEFACT CII XML).</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Braucht eine B2B-XRechnung zwingend eine behördliche Leitweg-ID?</summary>
+          <p>Das Feld BT-10 (BuyerReference) ist in XRechnung durch BR-DE-15 Pflicht. Im reinen B2B-Verkehr darf dort jedoch eine Bestellnummer, Kostenstelle oder ein vereinbarter Platzhalter stehen — nur bei öffentlichen Auftraggebern ist eine echte Leitweg-ID mit MOD-97-10-Prüfziffer nötig.</p>
+        </details>
+
+        <h2>Weiterführende Leitfäden &amp; Referenzen</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 Freigabe in Jira &amp; JSM</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD PDF ≠ XML &amp; 19 % Vorsteuerabzug</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">Alle 34+ EN 16931 &amp; KoSIT Fehlercodes</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Atlassian Solution Partner Kit (DACH / FR)</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

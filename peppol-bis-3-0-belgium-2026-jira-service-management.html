@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Belgium 2026 B2B E-Invoicing (Peppol BIS Billing 3.0) in Jira &amp; Jira Service Management</title>
+  <meta name="description" content="Validate inbound Belgian Peppol BIS Billing 3.0 UBL 2.1 invoices (0208 KBO/BCE endpoint IDs, BE VAT, EN 16931 math) inside Jira &amp; JSM with zero external egress and 1-click SEPA pain.001 export." />
+  <link rel="canonical" href="https://belegsight.com/peppol-bis-3-0-belgium-2026-jira-service-management.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Belgium 2026 B2B E-Invoicing (Peppol BIS Billing 3.0) in Jira &amp; Jira Service Management" />
+  <meta property="og:description" content="Validate inbound Belgian Peppol BIS Billing 3.0 UBL 2.1 invoices (0208 KBO/BCE endpoint IDs, BE VAT, EN 16931 math) inside Jira &amp; JSM with zero external egress and 1-click SEPA pain.001 export." />
+  <meta property="og:url" content="https://belegsight.com/peppol-bis-3-0-belgium-2026-jira-service-management.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Belgium 2026 B2B E-Invoicing (Peppol BIS Billing 3.0) in Jira & Jira Service Management","description":"Validate inbound Belgian Peppol BIS Billing 3.0 UBL 2.1 invoices (0208 KBO/BCE endpoint IDs, BE VAT, EN 16931 math) inside Jira & JSM with zero external egress and 1-click SEPA pain.001 export.","inLanguage":"en","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/peppol-bis-3-0-belgium-2026-jira-service-management.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does BelegSight validate Belgian Peppol BIS Billing 3.0 UBL 2.1 XML files?","acceptedAnswer":{"@type":"Answer","text":"Yes. BelegSight natively detects Peppol BIS Billing 3.0 CustomizationID/ProfileID headers, verifies cent-exact EN 16931 arithmetic (BR-CO-10 to BR-CO-17), validates IBAN MOD-97 checksums, and checks EndpointID schemes including 0208."}},{"@type":"Question","name":"Can BelegSight handle multilingual Belgian teams (French, German, English)?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every Jira & JSM Issue Panel includes an instant DE / EN / FR switcher with localized currency formatting and validation diagnostics."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>Belgium 2026 B2B E-Invoicing (Peppol BIS Billing 3.0) in Jira &amp; Jira Service Management</h1>
+        <p>Since <strong>January 1, 2026</strong>, structured B2B electronic invoicing via <strong>Peppol BIS Billing 3.0</strong> (built on <strong>EN 16931 / UBL 2.1</strong>) is mandatory for VAT-registered Belgian enterprises. Even when invoices arrive via your Peppol Access Point or email bridge into <strong>Jira / Jira Service Management (JSM)</strong> for internal cost-center sign-off, finance teams still need human-readable rendering, deterministic EN 16931 validation, IBAN fraud defense, and SEPA payment batching.</p>
+
+        <h2>1. Belgian Peppol BIS 3.0 Identifiers &amp; Technical Requirements</h2>
+        <ul>
+          <li><strong>CustomizationID (<code>BT-24</code>):</strong> Must match <code>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</code>.</li>
+          <li><strong>ProfileID (<code>BT-23</code>):</strong> Must equal <code>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</code> (see <a href="/erreur-peppol-bis-3-0-bt-23-profileid-endpointid-bt-34-bt-49.html">Peppol BT-23 / EndpointID guide</a>).</li>
+          <li><strong>Belgian Enterprise Number (<code>schemeID="0208"</code>):</strong> Both seller (<code>BT-34</code>) and buyer (<code>BT-49</code>) electronic addresses in Belgium use the 10-digit KBO/BCE enterprise number under EAS scheme <code>0208</code> (or Belgian VAT scheme <code>9925</code> prefixed with <code>be</code>).</li>
+        </ul>
+
+        <pre><code>&lt;cac:AccountingSupplierParty&gt;
+  &lt;cac:Party&gt;
+    &lt;cbc:EndpointID schemeID="0208"&gt;0123456789&lt;/cbc:EndpointID&gt;
+    &lt;cac:PartyTaxScheme&gt;
+      &lt;cbc:CompanyID&gt;BE0123456789&lt;/cbc:CompanyID&gt;
+      &lt;cac:TaxScheme&gt;&lt;cbc:ID&gt;VAT&lt;/cbc:ID&gt;&lt;/cac:TaxScheme&gt;
+    &lt;/cac:PartyTaxScheme&gt;
+  &lt;/cac:Party&gt;
+&lt;/cac:AccountingSupplierParty&gt;</code></pre>
+
+        <h2>2. Why Belgian &amp; Cross-Border Benelux Finance Teams Use BelegSight in Jira</h2>
+        <ul>
+          <li><strong>Zero External Egress (<code>Runs on Atlassian</code>):</strong> Supplier invoices, Belgian IBANs, and VAT IDs never leave Atlassian's hosted cloud boundary.</li>
+          <li><strong>Full UBL 2.1 Invoice &amp; CreditNote Support:</strong> Parses Peppol BIS 3.0 <code>Invoice</code> (380) and <code>CreditNote</code> (381) files alongside German <code>XRechnung 3.0</code> and French <code>Factur-X 1.07</code> for cross-border Benelux/DACH/FR groups.</li>
+          <li><strong>1-Click SEPA Credit Transfer (<code>pain.001.001.09</code>):</strong> Converts approved JSM invoice tickets into EPC-compliant ISO 20022 batch payment XML while blocking invalid IBANs or PDF-vs-XML discrepancies automatically.</li>
+        </ul>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Test EN 16931 E-Invoices Locally or Automate Inside Jira &amp; JSM</strong>
+            <p>Zero bytes uploaded in the free browser validator — or 100% Runs on Atlassian inside Jira Cloud (free 30-day trial).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=en&sample=xrechnung">Launch Local Browser Validator →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Install on Atlassian Marketplace ↗</a>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        
+        <details class="faq-item" open>
+          <summary>Does BelegSight validate Belgian Peppol BIS Billing 3.0 UBL 2.1 XML files?</summary>
+          <p>Yes. BelegSight natively detects Peppol BIS Billing 3.0 CustomizationID/ProfileID headers, verifies cent-exact EN 16931 arithmetic (BR-CO-10 to BR-CO-17), validates IBAN MOD-97 checksums, and checks EndpointID schemes including 0208.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Can BelegSight handle multilingual Belgian teams (French, German, English)?</summary>
+          <p>Yes. Every Jira &amp; JSM Issue Panel includes an instant DE / EN / FR switcher with localized currency formatting and validation diagnostics.</p>
+        </details>
+
+        <h2>Related Guides &amp; Resources</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/docs.html">BelegSight Jira &amp; JSM Administrator Guide</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/security.html">Security &amp; Zero-Egress Runs on Atlassian Architecture</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931, XRechnung &amp; Factur-X Rule Reference</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Atlassian Solution Partner Enablement Kit</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

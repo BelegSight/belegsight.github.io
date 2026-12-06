@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Rechnungsfreigabe in Jira Service Management (JSM): GoBD-konformer E-Rechnungs-Workflow 2027</title>
+  <meta name="description" content="Praxis-Blueprint für einen revisionssicheren Eingangsrechnungs-Workflow in Jira Service Management (JSM): Automatische XRechnung/ZUGFeRD-Prüfung, JQL-Genehmigungsstufen, DATEV EXTF &amp; SEPA pain.001." />
+  <link rel="canonical" href="https://belegsight.com/rechnungsfreigabe-jira-service-management-gobd-workflow.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Rechnungsfreigabe in Jira Service Management (JSM): GoBD-konformer E-Rechnungs-Workflow 2027" />
+  <meta property="og:description" content="Praxis-Blueprint für einen revisionssicheren Eingangsrechnungs-Workflow in Jira Service Management (JSM): Automatische XRechnung/ZUGFeRD-Prüfung, JQL-Genehmigungsstufen, DATEV EXTF &amp; SEPA pain.001." />
+  <meta property="og:url" content="https://belegsight.com/rechnungsfreigabe-jira-service-management-gobd-workflow.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Rechnungsfreigabe in Jira Service Management (JSM): GoBD-konformer E-Rechnungs-Workflow 2027","description":"Praxis-Blueprint für einen revisionssicheren Eingangsrechnungs-Workflow in Jira Service Management (JSM): Automatische XRechnung/ZUGFeRD-Prüfung, JQL-Genehmigungsstufen, DATEV EXTF & SEPA pain.001.","inLanguage":"de","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/rechnungsfreigabe-jira-service-management-gobd-workflow.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Benötigt man für den JSM-Freigabe-Workflow ein separates ERP-Add-on?","acceptedAnswer":{"@type":"Answer","text":"Nein. BelegSight liefert die komplette E-Rechnungsprüfung, Custom-Field-Befüllung sowie DATEV-EXTF- und SEPA-pain.001-Exporte nativ in Jira Cloud und Jira Service Management."}},{"@type":"Question","name":"Verhindert der Workflow die Auszahlung von Rechnungen mit IBAN-Abweichung?","acceptedAnswer":{"@type":"Answer","text":"Ja. Bei einer PDF-≠-XML-Abweichung setzt BelegSight den Status auf DISCREPANCY_BLOCKED und schließt den Vorgang deterministisch sowohl vom SEPA-Zahlungsexport als auch von regulären Freigabe-Queues aus."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>Rechnungsfreigabe in Jira Service Management (JSM): Der GoBD-konforme Blueprint für 2027</h1>
+        <p>Viele mittelständische Unternehmen nutzen <strong>Jira Service Management (JSM)</strong> bereits als zentrales Portal für Beschaffung, IT und Finance Operations — stoßen bei der <strong>Eingangsrechnungsprüfung (<em>Rechnungsfreigabe</em>)</strong> jedoch schnell an die Grenzen von Standard-Jira: XML-Anhänge sind unlesbar, Summen müssen manuell abgetippt werden und PDF-vs.-XML-Abweichungen fallen erst in der Buchhaltung auf.</p>
+
+        <h2>1. Ziel-Architektur eines revisionssicheren JSM-Freigabe-Workflows</h2>
+        <ol>
+          <li><strong>Stufe 1 — Automatischer Belegeingang (JSM E-Mail-Kanal):</strong> Lieferanten senden Rechnungen (<code>.xml</code> oder hybrides <code>.pdf</code>) an <code>rechnungen@ihre-firma.de</code>. JSM legt automatisch einen Vorgang mit unverändertem Originalanhang an.</li>
+          <li><strong>Stufe 2 — Deterministische Sofortprüfung (BelegSight Forge Trigger):</strong> Beim Hochladen berechnet der idempotente <code>avi:jira:created:attachment</code>-Trigger einen SHA-256-Hash, validiert <code>EN 16931</code> / <code>BR-DE-*</code> / <code>IBAN MOD-97</code>, prüft den <a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">PDF-vs.-XML-Abgleich</a> und schreibt das Prüfergebnis in die Jira Issue Property <code>belegsight.intake.v1</code> sowie in Ihre Custom Fields.</li>
+          <li><strong>Stufe 3 — Regelbasierte JSM-Genehmigung (JQL &amp; 4-Augen-Prinzip):</strong> Jira Automation prüft das Feld <code>BelegSight Audit Verdict</code> und den Bruttobetrag <code>BelegSight Gross Total</code>:
+            <pre><code>// Automatische Eskalation &amp; Sperre in Jira Automation / JQL
+"BelegSight Audit Verdict" = "DISCREPANCY_BLOCKED"  =&gt; Status "Prüfung Buchhaltung (Gesperrt)"
+"BelegSight Audit Verdict" = "VALID" AND "BelegSight Gross Total" &lt;= 1000  =&gt; Freigabe Kostenstellenleiter
+"BelegSight Audit Verdict" = "VALID" AND "BelegSight Gross Total" &gt; 5000   =&gt; 2-stufige Freigabe (Abteilungsleiter + CFO)</code></pre>
+          </li>
+          <li><strong>Stufe 4 — Sachliche &amp; rechnerische Prüfung im trilingualen Issue Panel:</strong> Freigeber prüfen Positionen, Lieferanten-USt-IdNr., Skonto und Fälligkeit in sauberem Deutsch, Englisch oder Französisch — ohne XML-Kenntnisse.</li>
+          <li><strong>Stufe 5 — Übergabe an Buchhaltung &amp; Zahlungsverkehr:</strong> Sobald Tickets den Status <code>Freigegeben</code> erreichen, exportiert die Buchhaltung alle geprüften Belege gesammelt als <a href="/jira-rechnungsfreigabe-datev-unternehmen-online-extf.html">DATEV EXTF Buchungsstapel CSV</a> und <a href="/sepa-sammelueberweisung-xml-pain-001-001-09-ebics-jira.html">SEPA pain.001.001.09 XML</a>.</li>
+        </ol>
+
+        <h2>2. Empfohlene Jira Custom Fields (1-Klick-Anlage im Admin-Panel)</h2>
+        <p>Über <em>Jira Administration → Apps → BelegSight E-Invoice Settings</em> legt BelegSight alle 8 Standard-Felder mit einem Klick an — vollständig kompatibel mit JSM-Genehmigungen, Queues und Dashboards:</p>
+        <ul>
+          <li><code>BelegSight Audit Verdict</code> (<code>VALID</code>, <code>INVALID</code>, <code>DISCREPANCY_BLOCKED</code>)</li>
+          <li><code>BelegSight Gross Total</code> (<code>BT-112</code>, Zahl für Betragsgrenzen) &amp; <code>BelegSight VAT Amount</code> (<code>BT-110</code>)</li>
+          <li><code>BelegSight Currency</code> (<code>BT-5</code>), <code>BelegSight Invoice Number</code> (<code>BT-1</code>), <code>BelegSight Due Date</code> (<code>BT-9</code>)</li>
+          <li><code>BelegSight Supplier IBAN</code> (<code>BT-84</code>) &amp; <code>BelegSight Leitweg-ID / Buyer Ref</code> (<code>BT-10</code>)</li>
+        </ul>
+
+        <h2>3. GoBD- &amp; Datenschutz-Checkliste</h2>
+        <p>Jede Statusänderung, Freigabe und Prüf-Signatur wird lückenlos in der Jira-Vorgangshistorie dokumentiert. Weil BelegSight <strong>100 % auf Atlassian Forge</strong> ohne externe Server läuft, entstehen <a href="/runs-on-atlassian-gobd-dsgvo-rechnungspruefung-jira.html">keine neuen Drittland-Datentransfers und keine externen Unterauftragsverarbeiter</a>.</p>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Eigene XRechnung / ZUGFeRD-PDF lokal prüfen oder direkt in Jira &amp; JSM automatisieren</strong>
+            <p>0 Byte Upload im kostenlosen Browser-Validator — oder 100 % Runs on Atlassian in Jira Cloud (30 Tage kostenlos testen).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=zugferd">Jetzt lokal im Browser prüfen →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Im Atlassian Marketplace testen ↗</a>
+          </div>
+        </div>
+
+        <h2>Häufige Fragen (FAQ)</h2>
+        
+        <details class="faq-item" open>
+          <summary>Benötigt man für den JSM-Freigabe-Workflow ein separates ERP-Add-on?</summary>
+          <p>Nein. BelegSight liefert die komplette E-Rechnungsprüfung, Custom-Field-Befüllung sowie DATEV-EXTF- und SEPA-pain.001-Exporte nativ in Jira Cloud und Jira Service Management.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Verhindert der Workflow die Auszahlung von Rechnungen mit IBAN-Abweichung?</summary>
+          <p>Ja. Bei einer PDF-≠-XML-Abweichung setzt BelegSight den Status auf DISCREPANCY_BLOCKED und schließt den Vorgang deterministisch sowohl vom SEPA-Zahlungsexport als auch von regulären Freigabe-Queues aus.</p>
+        </details>
+
+        <h2>Weiterführende Leitfäden &amp; Referenzen</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 Freigabe in Jira &amp; JSM</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD PDF ≠ XML &amp; 19 % Vorsteuerabzug</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">Alle 34+ EN 16931 &amp; KoSIT Fehlercodes</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Atlassian Solution Partner Kit (DACH / FR)</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

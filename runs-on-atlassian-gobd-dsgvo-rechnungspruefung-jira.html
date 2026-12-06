@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Runs on Atlassian für die Rechnungsprüfung: DSGVO, GoBD &amp; EU Data Residency in Jira Cloud</title>
+  <meta name="description" content="Wie Atlassian Forge „Runs on Atlassian“ ohne externen Datentransfer (Zero Egress) die Freigabe durch Datenschutzbeauftragte, IT-Security und Betriebsrat für Jira-Rechnungsprüfung beschleunigt." />
+  <link rel="canonical" href="https://belegsight.com/runs-on-atlassian-gobd-dsgvo-rechnungspruefung-jira.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Runs on Atlassian für die Rechnungsprüfung: DSGVO, GoBD &amp; EU Data Residency in Jira Cloud" />
+  <meta property="og:description" content="Wie Atlassian Forge „Runs on Atlassian“ ohne externen Datentransfer (Zero Egress) die Freigabe durch Datenschutzbeauftragte, IT-Security und Betriebsrat für Jira-Rechnungsprüfung beschleunigt." />
+  <meta property="og:url" content="https://belegsight.com/runs-on-atlassian-gobd-dsgvo-rechnungspruefung-jira.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Runs on Atlassian für die Rechnungsprüfung: DSGVO, GoBD & EU Data Residency in Jira Cloud","description":"Wie Atlassian Forge „Runs on Atlassian“ ohne externen Datentransfer (Zero Egress) die Freigabe durch Datenschutzbeauftragte, IT-Security und Betriebsrat für Jira-Rechnungsprüfung beschleunigt.","inLanguage":"de","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/runs-on-atlassian-gobd-dsgvo-rechnungspruefung-jira.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Benötigen wir mit BelegSight einen separaten Drittland-Datentransfer-Nachweis (TIA / SCC)?","acceptedAnswer":{"@type":"Answer","text":"Da BelegSight null externe Datenübermittlungen durchführt und alle Rechnungsdaten ausschließlich innerhalb Ihres bestehenden Atlassian-Cloud-Tenants verarbeitet werden, entstehen keine neuen externen Datenflüsse außerhalb Ihres Atlassian-DPA."}},{"@type":"Question","name":"Schützt BelegSight auch gegen bösartige XML- oder PDF-Rechnungsanhänge?","acceptedAnswer":{"@type":"Answer","text":"Ja. DTD-/XXE-Entitäten werden vor dem Parsing blockiert, Dateigrößen (15 MB) und entpackte PDF-Streams (20 MB) sind hart begrenzt, und DATEV-CSV-Felder neutralisieren führende Formelzeichen (=, +, -, @)."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>Runs on Atlassian, DSGVO &amp; GoBD: Warum Zero-Egress die Security-Freigabe in 10 Minuten löst</h1>
+        <p>Bei der Einführung von Finanz-Apps in <strong>Jira Cloud</strong> scheitern klassische Drittanbieter-Apps (Connect / externe SaaS-Backends) häufig an der Prüfung durch <strong>Datenschutzbeauftragte (DSB), Informationssicherheit (CISO) und Betriebsrat</strong>: Lieferantenrechnungen enthalten personenbezogene Daten (Ansprechpartner, Einzelunternehmer-IBANs) sowie streng vertrauliche Einkaufskonditionen.</p>
+
+        <h2>1. Was das offizielle „Runs on Atlassian“-Siegel technisch garantiert</h2>
+        <p><strong>BelegSight</strong> ist vollständig auf <strong>Atlassian Forge</strong> entwickelt und trägt das offizielle <strong><code>Runs on Atlassian</code></strong>-Badge im Atlassian Marketplace. Technisch prüfbar in <code>manifest.yml</code>:</p>
+        <ul>
+          <li><strong>Null <code>permissions.external</code>-Endpunkte:</strong> Atlassians Laufzeitumgebung blockiert ausgehende HTTP-Verbindungen technisch auf Plattformebene. Rechnungen können Atlassian Cloud gar nicht verlassen.</li>
+          <li><strong>Keine externen Anbieter-Server oder Datenbanken:</strong> Es existiert kein externes BelegSight-Rechenzentrum, kein Drittland-Transfer (USA/Non-EU) und kein KI-/LLM-API-Aufruf.</li>
+          <li><strong>Volle EU-Data-Residency-Vererbung:</strong> Alle Mandanten-Einstellungen liegen in Atlassians verschlüsseltem Forge App Storage; Prüfergebnisse verbleiben als Jira Issue Properties strikt in der gewählten Atlassian-Region (z. B. <strong>EU / Frankfurt</strong>).</li>
+          <li><strong>Minimalprinzip (Least Privilege):</strong> Nur die 4 strikt notwendigen Jira-Scopes (<code>read:jira-work</code>, <code>write:jira-work</code>, <code>manage:jira-configuration</code>, <code>storage:app</code>); interaktive Aktionen laufen über <code>api.asUser()</code> mit Jira-Berechtigungsprüfung.</li>
+        </ul>
+
+        <h2>2. Direkt verwertbare Nachweise für Ihre DSB-Prüfung</h2>
+        <p>Alle technischen Details (XXE-/Zip-Bomb-Schutz, CSV-Formel-Injection-Schutz, Schwachstellenmeldung an <code>security@belegsight.com</code>) finden Ihre Prüfer transparent dokumentiert in unserem <a href="/security.html">Security &amp; Zero-Egress Architecture Overview</a> sowie der <a href="/privacy.html">DSGVO-Datenschutzerklärung</a>.</p>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Eigene XRechnung / ZUGFeRD-PDF lokal prüfen oder direkt in Jira &amp; JSM automatisieren</strong>
+            <p>0 Byte Upload im kostenlosen Browser-Validator — oder 100 % Runs on Atlassian in Jira Cloud (30 Tage kostenlos testen).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=xrechnung">Jetzt lokal im Browser prüfen →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Im Atlassian Marketplace testen ↗</a>
+          </div>
+        </div>
+
+        <h2>Häufige Fragen (FAQ)</h2>
+        
+        <details class="faq-item" open>
+          <summary>Benötigen wir mit BelegSight einen separaten Drittland-Datentransfer-Nachweis (TIA / SCC)?</summary>
+          <p>Da BelegSight null externe Datenübermittlungen durchführt und alle Rechnungsdaten ausschließlich innerhalb Ihres bestehenden Atlassian-Cloud-Tenants verarbeitet werden, entstehen keine neuen externen Datenflüsse außerhalb Ihres Atlassian-DPA.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Schützt BelegSight auch gegen bösartige XML- oder PDF-Rechnungsanhänge?</summary>
+          <p>Ja. DTD-/XXE-Entitäten werden vor dem Parsing blockiert, Dateigrößen (15 MB) und entpackte PDF-Streams (20 MB) sind hart begrenzt, und DATEV-CSV-Felder neutralisieren führende Formelzeichen (=, +, -, @).</p>
+        </details>
+
+        <h2>Weiterführende Leitfäden &amp; Referenzen</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 Freigabe in Jira &amp; JSM</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD PDF ≠ XML &amp; 19 % Vorsteuerabzug</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">Alle 34+ EN 16931 &amp; KoSIT Fehlercodes</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Atlassian Solution Partner Kit (DACH / FR)</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

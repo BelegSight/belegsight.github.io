@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>XRechnung Fehler BR-S-05 &amp; BR-S-08 beheben: Steuerkategorie S (BT-118 / BT-119 / BT-152)</title>
+  <meta name="description" content="KoSIT &amp; EN 16931 Validierungsfehler BR-S-05 (Steuersatz &gt; 0 bei Kategorie S) und BR-S-08 (Steuerbemessungsgrundlage BG-23) in XRechnung 3.0 &amp; ZUGFeRD 2.3 mit XML-Beispielen beheben." />
+  <link rel="canonical" href="https://belegsight.com/fehlercode-br-s-05-br-s-08-umsatzsteuer-satz-kategorie-s-xrechnung.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="XRechnung Fehler BR-S-05 &amp; BR-S-08 beheben: Steuerkategorie S (BT-118 / BT-119 / BT-152)" />
+  <meta property="og:description" content="KoSIT &amp; EN 16931 Validierungsfehler BR-S-05 (Steuersatz &gt; 0 bei Kategorie S) und BR-S-08 (Steuerbemessungsgrundlage BG-23) in XRechnung 3.0 &amp; ZUGFeRD 2.3 mit XML-Beispielen beheben." />
+  <meta property="og:url" content="https://belegsight.com/fehlercode-br-s-05-br-s-08-umsatzsteuer-satz-kategorie-s-xrechnung.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"XRechnung Fehler BR-S-05 & BR-S-08 beheben: Steuerkategorie S (BT-118 / BT-119 / BT-152)","description":"KoSIT & EN 16931 Validierungsfehler BR-S-05 (Steuersatz > 0 bei Kategorie S) und BR-S-08 (Steuerbemessungsgrundlage BG-23) in XRechnung 3.0 & ZUGFeRD 2.3 mit XML-Beispielen beheben.","inLanguage":"de","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/fehlercode-br-s-05-br-s-08-umsatzsteuer-satz-kategorie-s-xrechnung.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welchen Code verwende ich statt S, wenn eine Position 0 % Umsatzsteuer hat (z. B. Kleinunternehmer § 19 UStG)?","acceptedAnswer":{"@type":"Answer","text":"Für steuerbefreite Umsätze (inkl. Kleinunternehmerregelung nach § 19 UStG) wird die Steuerkategorie E (Exempt from tax) mit 0 % sowie ein entsprechender Befreiungsgrund (BT-120) verwendet — niemals Kategorie S."}},{"@type":"Question","name":"Prüft BelegSight BR-S-05 und BR-S-08 automatisch?","acceptedAnswer":{"@type":"Answer","text":"Ja. Sowohl der kostenlose lokale Browser-Validator als auch die Jira-/JSM-App prüfen BR-S-05, BR-AE, BR-IC und die Steuer-Arithmetik BR-CO-14/17 deterministisch."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>EN 16931 / XRechnung Fehler <code>BR-S-05</code> &amp; <code>BR-S-08</code> beheben (Steuerkategorie <code>S</code>)</h1>
+        <p>Die EN-16931-Regeln <strong><code>BR-S-05</code></strong> und <strong><code>BR-S-08</code></strong> gehören zu den häufigsten Validierungsfehlern bei falsch konfigurierten Steuerkennzeichen in ERP-Exporten (SAP, DATEV, Navision, Lexware):</p>
+        <ul>
+          <li><strong><code>BR-S-05</code>:</strong> Jede Rechnungsposition (<code>BG-25</code>) mit Umsatzsteuer-Kategoriecode <strong><code>S</code></strong> (<em>Standard rate</em>, <code>BT-151</code>) muss zwingend einen Steuersatz <code>BT-152</code> <strong>größer als <code>0</code></strong> enthalten (in Deutschland z. B. <code>19.00</code> oder <code>7.00</code>). Wer bei steuerfreien oder Reverse-Charge-Leistungen <code>S</code> mit <code>0 %</code> ausgibt, triggert sofort <code>BR-S-05</code>!</li>
+          <li><strong><code>BR-S-08</code>:</strong> In jeder Umsatzsteuer-Aufschlüsselung (<code>BG-23</code>) mit Kategorie <code>S</code> muss die Steuerbemessungsgrundlage (<code>BT-116</code>) exakt der Summe aller Positions-Nettobeträge (<code>BT-131</code>) mit derselben Kategorie <code>S</code> und demselben Steuersatz (<code>BT-119</code>) plus Zuschläge minus Nachlässe auf Dokumentebene entsprechen.</li>
+        </ul>
+
+        <h2>Korrektes XML-Beispiel (UBL 2.1 — Position &amp; TaxSubtotal)</h2>
+        <pre><code>&lt;!-- Position (BG-25): Kategorie S erfordert Steuersatz &gt; 0 --&gt;
+&lt;cac:ClassifiedTaxCategory&gt;
+  &lt;cbc:ID&gt;S&lt;/cbc:ID&gt;
+  &lt;cbc:Percent&gt;19.00&lt;/cbc:Percent&gt;
+  &lt;cac:TaxScheme&gt;&lt;cbc:ID&gt;VAT&lt;/cbc:ID&gt;&lt;/cac:TaxScheme&gt;
+&lt;/cac:ClassifiedTaxCategory&gt;
+
+&lt;!-- Bei 0 % Steuer NIEMALS Kategorie S nutzen, sondern: --&gt;
+&lt;!-- AE = Reverse Charge (§ 13b) | K = igL | E = Steuerbefreit | Z = Nullsatz --&gt;</code></pre>
+
+        <h2>Schnelle Fehlerbehebung nach Steuerfall</h2>
+        <ul>
+          <li><strong>§ 13b UStG (Reverse Charge):</strong> Code <code>AE</code> mit <code>0</code> % statt <code>S</code> (<a href="/fehlercode-br-ae-reverse-charge-13b-ustg-xrechnung-zugferd.html">BR-AE Anleitung</a>).</li>
+          <li><strong>Innergemeinschaftliche Lieferung (EU-B2B):</strong> Code <code>K</code> mit <code>0</code> % statt <code>S</code> (<a href="/fehlercode-br-ic-innergemeinschaftliche-lieferung-steuerkategorie-k.html">BR-IC Anleitung</a>).</li>
+          <li><strong>Rundungs- oder Summenabweichung in <code>BG-23</code>:</strong> Prüfen Sie zusätzlich <a href="/fehlercode-br-co-14-br-co-17-umsatzsteuer-bt-110-bt-117-rundung.html"><code>BR-CO-14</code> &amp; <code>BR-CO-17</code></a>.</li>
+        </ul>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Eigene XRechnung / ZUGFeRD-PDF lokal prüfen oder direkt in Jira &amp; JSM automatisieren</strong>
+            <p>0 Byte Upload im kostenlosen Browser-Validator — oder 100 % Runs on Atlassian in Jira Cloud (30 Tage kostenlos testen).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Im Atlassian Marketplace testen ↗</a>
+          </div>
+        </div>
+
+        <h2>Häufige Fragen (FAQ)</h2>
+        
+        <details class="faq-item" open>
+          <summary>Welchen Code verwende ich statt S, wenn eine Position 0 % Umsatzsteuer hat (z. B. Kleinunternehmer § 19 UStG)?</summary>
+          <p>Für steuerbefreite Umsätze (inkl. Kleinunternehmerregelung nach § 19 UStG) wird die Steuerkategorie E (Exempt from tax) mit 0 % sowie ein entsprechender Befreiungsgrund (BT-120) verwendet — niemals Kategorie S.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Prüft BelegSight BR-S-05 und BR-S-08 automatisch?</summary>
+          <p>Ja. Sowohl der kostenlose lokale Browser-Validator als auch die Jira-/JSM-App prüfen BR-S-05, BR-AE, BR-IC und die Steuer-Arithmetik BR-CO-14/17 deterministisch.</p>
+        </details>
+
+        <h2>Weiterführende Leitfäden &amp; Referenzen</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 Freigabe in Jira &amp; JSM</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD PDF ≠ XML &amp; 19 % Vorsteuerabzug</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">Alle 34+ EN 16931 &amp; KoSIT Fehlercodes</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Atlassian Solution Partner Kit (DACH / FR)</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

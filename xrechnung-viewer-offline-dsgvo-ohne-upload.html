@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>XRechnung &amp; ZUGFeRD Viewer offline ohne Upload — 100 % DSGVO-konform direkt im Browser</title>
+  <meta name="description" content="XRechnung (.xml) und ZUGFeRD/Factur-X (.pdf) lokal anzeigen und nach EN 16931 prüfen — komplett ohne Server-Upload, 100 % DSGVO- und GoBD-konform im Browser-RAM." />
+  <link rel="canonical" href="https://belegsight.com/xrechnung-viewer-offline-dsgvo-ohne-upload.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="XRechnung &amp; ZUGFeRD Viewer offline ohne Upload — 100 % DSGVO-konform direkt im Browser" />
+  <meta property="og:description" content="XRechnung (.xml) und ZUGFeRD/Factur-X (.pdf) lokal anzeigen und nach EN 16931 prüfen — komplett ohne Server-Upload, 100 % DSGVO- und GoBD-konform im Browser-RAM." />
+  <meta property="og:url" content="https://belegsight.com/xrechnung-viewer-offline-dsgvo-ohne-upload.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"XRechnung & ZUGFeRD Viewer offline ohne Upload — 100 % DSGVO-konform direkt im Browser","description":"XRechnung (.xml) und ZUGFeRD/Factur-X (.pdf) lokal anzeigen und nach EN 16931 prüfen — komplett ohne Server-Upload, 100 % DSGVO- und GoBD-konform im Browser-RAM.","inLanguage":"de","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/xrechnung-viewer-offline-dsgvo-ohne-upload.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Werden meine hochgeladenen Rechnungen im BelegSight Browser-Viewer gespeichert?","acceptedAnswer":{"@type":"Answer","text":"Es findet überhaupt kein Upload statt. Die Datei wird ausschließlich über die lokale Browser-File-API im Arbeitsspeicher Ihres Rechners gelesen und beim Schließen des Tabs vollständig verworfen."}},{"@type":"Question","name":"Kann ich damit auch hybride ZUGFeRD- und Factur-X-PDFs prüfen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Der lokale Viewer extrahiert die eingebettete XML-Datei direkt aus dem PDF/A-3 und vergleicht zusätzlich IBAN, Brutto- und Steuerbetrag gegen den sichtbaren PDF-Text."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>XRechnung &amp; ZUGFeRD Viewer offline (0 Byte Upload): Rechnungen DSGVO-konform prüfen</h1>
+        <p>Wer in der Buchhaltung eine <code>.xml</code>-XRechnung öffnen möchte, sucht oft nach einem kostenlosen „XRechnung Online-Viewer“. Doch bei herkömmlichen Web-Tools wird die gesamte Lieferantenrechnung — inklusive <strong>Kundenname, Einkaufspreisen, Steuernummern, Ansprechpartnern und IBANs</strong> — per HTTP-POST an einen fremden Webserver hochgeladen.</p>
+
+        <div class="callout callout-warn">
+          <strong>Datenschutz- &amp; NDA-Risiko:</strong> Ohne abgeschlossenen Auftragsverarbeitungsvertrag (AVV nach Art. 28 DSGVO) ist der Upload realer Eingangsrechnungen an externe Web-Viewer in fast allen Unternehmen untersagt.
+        </div>
+
+        <h2>So arbeitet der kostenlose BelegSight Browser-Viewer (100 % Client-Side)</h2>
+        <ul>
+          <li><strong>Null Server-Upload (0 Byte):</strong> Die gesamte EN-16931-Parser-, PDF/A-3-Entpackungs- und Validierungs-Engine läuft als statisches JavaScript-Bundle ausschließlich im Arbeitsspeicher Ihres lokalen Browsers.</li>
+          <li><strong>Selbst ohne Internetverbindung lauffähig:</strong> Öffnen Sie den <a href="/xrechnung-zugferd-factur-x-validator.html?lang=de">lokalen BelegSight Validator</a>, trennen Sie testweise WLAN/Netzwerk — und ziehen Sie dennoch Ihre <code>.xml</code>- oder <code>.pdf</code>-Rechnung hinein. Sie sehen im Netzwerk-Tab der Browser-DevTools exakt <code>0</code> ausgehende Anfragen.</li>
+          <li><strong>Volle Prüftiefe inklusive Betrugsschutz:</strong> Zeigt nicht nur Positionen und Summen übersichtlich an, sondern prüft centgenau <code>BR-CO-10..17</code>, <code>BR-DE-*</code>, <code>Leitweg-ID MOD 97-10</code>, <code>IBAN MOD-97</code> und PDF-vs.-XML-Abweichungen.</li>
+        </ul>
+
+        <h2>Vom Einzelplatz-Viewer zum Team-Workflow in Jira &amp; JSM</h2>
+        <p>Sobald mehrere Freigeber und Buchhalter regelmäßig Rechnungen prüfen, lohnt sich der Schritt von manuellen Browser-Checks zur automatisierten Prüfung direkt am Ticket: Die Atlassian-Forge-App <strong>BelegSight</strong> nutzt exakt dieselbe deterministische Engine — zu 100 % isoliert in Ihrer Atlassian Cloud (<code>Runs on Atlassian</code>).</p>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Eigene XRechnung / ZUGFeRD-PDF lokal prüfen oder direkt in Jira &amp; JSM automatisieren</strong>
+            <p>0 Byte Upload im kostenlosen Browser-Validator — oder 100 % Runs on Atlassian in Jira Cloud (30 Tage kostenlos testen).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=xrechnung">Jetzt lokal im Browser prüfen →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Im Atlassian Marketplace testen ↗</a>
+          </div>
+        </div>
+
+        <h2>Häufige Fragen (FAQ)</h2>
+        
+        <details class="faq-item" open>
+          <summary>Werden meine hochgeladenen Rechnungen im BelegSight Browser-Viewer gespeichert?</summary>
+          <p>Es findet überhaupt kein Upload statt. Die Datei wird ausschließlich über die lokale Browser-File-API im Arbeitsspeicher Ihres Rechners gelesen und beim Schließen des Tabs vollständig verworfen.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Kann ich damit auch hybride ZUGFeRD- und Factur-X-PDFs prüfen?</summary>
+          <p>Ja. Der lokale Viewer extrahiert die eingebettete XML-Datei direkt aus dem PDF/A-3 und vergleicht zusätzlich IBAN, Brutto- und Steuerbetrag gegen den sichtbaren PDF-Text.</p>
+        </details>
+
+        <h2>Weiterführende Leitfäden &amp; Referenzen</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 Freigabe in Jira &amp; JSM</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD PDF ≠ XML &amp; 19 % Vorsteuerabzug</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">Alle 34+ EN 16931 &amp; KoSIT Fehlercodes</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Atlassian Solution Partner Kit (DACH / FR)</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

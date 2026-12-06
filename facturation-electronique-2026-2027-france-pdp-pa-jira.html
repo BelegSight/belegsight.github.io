@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Réforme Facturation Électronique 2026–2027 en France (PDP / PA, Factur-X) : Circuit « Bon à Payer » dans Jira</title>
+  <meta name="description" content="Calendrier légal DGFIP 2026/2027 (réception obligatoire 1er sept. 2026, émission PME 2027), articulation PDP/PA avec Jira Service Management, contrôle Factur-X 1.07, SIREN et virements SEPA pain.001." />
+  <link rel="canonical" href="https://belegsight.com/facturation-electronique-2026-2027-france-pdp-pa-jira.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Réforme Facturation Électronique 2026–2027 en France (PDP / PA, Factur-X) : Circuit « Bon à Payer » dans Jira" />
+  <meta property="og:description" content="Calendrier légal DGFIP 2026/2027 (réception obligatoire 1er sept. 2026, émission PME 2027), articulation PDP/PA avec Jira Service Management, contrôle Factur-X 1.07, SIREN et virements SEPA pain.001." />
+  <meta property="og:url" content="https://belegsight.com/facturation-electronique-2026-2027-france-pdp-pa-jira.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Réforme Facturation Électronique 2026–2027 en France (PDP / PA, Factur-X) : Circuit « Bon à Payer » dans Jira","description":"Calendrier légal DGFIP 2026/2027 (réception obligatoire 1er sept. 2026, émission PME 2027), articulation PDP/PA avec Jira Service Management, contrôle Factur-X 1.07, SIREN et virements SEPA pain.001.","inLanguage":"fr","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/facturation-electronique-2026-2027-france-pdp-pa-jira.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"BelegSight est-il conforme au RGPD pour les factures fournisseurs françaises ?","acceptedAnswer":{"@type":"Answer","text":"Oui. BelegSight est 100 % hébergé sur Atlassian Forge (Runs on Atlassian) avec zéro transfert vers des serveurs tiers. Les données comptables restent exclusivement dans votre instance Jira Cloud (résidence UE)."}},{"@type":"Question","name":"Puis-je tester un fichier Factur-X 1.07 avant d’installer l’app dans Jira ?","acceptedAnswer":{"@type":"Answer","text":"Oui, utilisez notre validateur navigateur 100 % local (zéro octet envoyé sur un serveur) pour analyser vos fichiers Factur-X ou lancer la démo de fraude IBAN en un clic."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>Réforme Facturation Électronique 2026–2027 en France : Articuler votre PDP / PA avec Jira Service Management</h1>
+        <p>Depuis le <strong>1er septembre 2026</strong>, toutes les entreprises françaises assujetties à la TVA doivent être en mesure de <strong>recevoir des factures électroniques structurées</strong> (socle <strong>EN 16931</strong> : <code>Factur-X 1.07</code>, <code>UBL 2.1</code>, <code>UN/CEFACT CII</code>) via une <strong>Plateforme de Dématérialisation Partenaire / Plateforme Agréée (PDP / PA)</strong>. Au <strong>1er septembre 2027</strong>, l'obligation d'émission s'étend à l'ensemble des PME et TPE.</p>
+
+        <h2>1. Pourquoi une PDP / PA ne remplace pas votre circuit « Bon à Payer » dans Jira</h2>
+        <p>Une PDP assure le transport fiscal et le e-reporting vers l'administration, mais elle ne connaît pas vos <strong>centres de coûts, chefs de projet, seuils d'approbation ni tickets d'achat internes</strong>. Lorsque vos équipes Finance ou Achats valident les factures fournisseurs dans <strong>Jira Service Management (JSM)</strong> :</p>
+        <ul>
+          <li>Jira affiche uniquement la couche visuelle PDF d'une facture hybride <code>Factur-X 1.07</code> — masquant d'éventuelles anomalies dans le fichier <code>factur-x.xml</code> intégré.</li>
+          <li>Une fraude au RIB / FOVI (changement d'IBAN caché dans le XML) ou un profil non conforme (<code>MINIMUM</code> sans lignes <a href="/erreur-factur-x-profil-minimum-basic-en16931-lignes-bg-25.html"><code>BG-25</code></a>) passe inaperçu lors d'une lecture visuelle classique.</li>
+        </ul>
+
+        <h2>2. Contrôles automatiques BelegSight dans Jira &amp; JSM (100 % Runs on Atlassian)</h2>
+        <ul>
+          <li><strong>Extraction PDF/A-3 &amp; lecture trilingue FR/DE/EN :</strong> Décompresse et affiche le XML <code>factur-x.xml</code> (profils EN 16931, EXTENDED, BASIC) directement dans le ticket JSM.</li>
+          <li><strong>Vérification fiscale &amp; identifiants français :</strong> Contrôle la cohérence mathématique <code>BR-CO-10..17</code>, le <a href="/erreur-factur-x-siret-siren-tva-intracommunautaire-bt-29-bt-30-bt-31.html">SIREN (<code>0002</code>) / SIRET (<code>0009</code>) et TVA intracommunautaire (<code>BT-31</code>)</a>, ainsi que les mentions d'<a href="/erreur-factur-x-autoliquidation-tva-ae-intracommunautaire-k.html">autoliquidation (<code>AE</code>)</a>.</li>
+          <li><strong>Garde-fou anti-fraude PDF ≠ XML :</strong> Compare l'<a href="/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html">IBAN bénéficiaire (<code>BT-84</code>)</a>, la TVA (<code>BT-110</code>) et le TTC (<code>BT-112</code>) du XML contre le texte visible du PDF. En cas d'écart, le statut passe immédiatement à <code>DISCREPANCY_BLOCKED</code>.</li>
+          <li><strong>Export virement SEPA ISO 20022 :</strong> Génère en un clic votre fichier <a href="/erreur-sepa-pain-001-001-09-virement-xml-accents-iban-bicfi.html"><code>pain.001.001.09</code></a> pour votre banque (BNP Paribas, Société Générale, Crédit Agricole, Qonto, EBICS) tout en excluant automatiquement les factures bloquées ou les avoirs (<code>381</code>).</li>
+        </ul>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Testez vos factures Factur-X / XML localement ou automatisez dans Jira &amp; JSM</strong>
+            <p>Zéro octet envoyé dans le validateur navigateur — ou 100 % Runs on Atlassian dans Jira Cloud (essai gratuit 30 jours).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=fr&sample=facturx-fraud">Ouvrir le validateur local (0 octet) →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Installer sur Atlassian Marketplace ↗</a>
+          </div>
+        </div>
+
+        <h2>Questions fréquentes (FAQ)</h2>
+        
+        <details class="faq-item" open>
+          <summary>BelegSight est-il conforme au RGPD pour les factures fournisseurs françaises ?</summary>
+          <p>Oui. BelegSight est 100 % hébergé sur Atlassian Forge (Runs on Atlassian) avec zéro transfert vers des serveurs tiers. Les données comptables restent exclusivement dans votre instance Jira Cloud (résidence UE).</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Puis-je tester un fichier Factur-X 1.07 avant d’installer l’app dans Jira ?</summary>
+          <p>Oui, utilisez notre validateur navigateur 100 % local (zéro octet envoyé sur un serveur) pour analyser vos fichiers Factur-X ou lancer la démo de fraude IBAN en un clic.</p>
+        </details>
+
+        <h2>Guides techniques associés</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/factur-x-jira-service-management.html">Factur-X 1.07 dans Jira Service Management</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/erreur-factur-x-iban-mod97-bt-84-fraude-fournisseur-pdf-xml.html">Anti-fraude IBAN PDF ≠ XML (BT-84)</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">Catalogue complet des codes d’erreur EN 16931</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Kit Partenaires Atlassian (FR / BE / DACH)</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

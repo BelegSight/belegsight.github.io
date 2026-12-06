@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>XRechnung &amp; EN 16931 Fehler BR-CO-25 beheben: Fälligkeitsdatum (BT-9) oder Zahlungsbedingungen (BT-20)</title>
+  <meta name="description" content="EN 16931 Fehler BR-CO-25 in XRechnung 3.0, ZUGFeRD 2.3 und Factur-X beheben: Bei einem offenen Zahlbetrag (BT-115 &gt; 0) muss BT-9 (DueDate) oder BT-20 (PaymentTerms) vorhanden sein." />
+  <link rel="canonical" href="https://belegsight.com/fehlercode-br-co-25-faelligkeitsdatum-bt-9-zahlungsbedingungen-bt-20.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="XRechnung &amp; EN 16931 Fehler BR-CO-25 beheben: Fälligkeitsdatum (BT-9) oder Zahlungsbedingungen (BT-20)" />
+  <meta property="og:description" content="EN 16931 Fehler BR-CO-25 in XRechnung 3.0, ZUGFeRD 2.3 und Factur-X beheben: Bei einem offenen Zahlbetrag (BT-115 &gt; 0) muss BT-9 (DueDate) oder BT-20 (PaymentTerms) vorhanden sein." />
+  <meta property="og:url" content="https://belegsight.com/fehlercode-br-co-25-faelligkeitsdatum-bt-9-zahlungsbedingungen-bt-20.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"XRechnung & EN 16931 Fehler BR-CO-25 beheben: Fälligkeitsdatum (BT-9) oder Zahlungsbedingungen (BT-20)","description":"EN 16931 Fehler BR-CO-25 in XRechnung 3.0, ZUGFeRD 2.3 und Factur-X beheben: Bei einem offenen Zahlbetrag (BT-115 > 0) muss BT-9 (DueDate) oder BT-20 (PaymentTerms) vorhanden sein.","inLanguage":"de","dateModified":"2026-12-06","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/fehlercode-br-co-25-faelligkeitsdatum-bt-9-zahlungsbedingungen-bt-20.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Gilt BR-CO-25 auch für Gutschriften oder bereits vollständig bezahlte Rechnungen (BT-115 = 0)?","acceptedAnswer":{"@type":"Answer","text":"Nein. BR-CO-25 greift nur, wenn der fällige Zahlbetrag BT-115 echt größer als 0 ist. Bei Gutschriften oder komplett vorausgezahlten Rechnungen (BT-115 = 0.00) darf das Fälligkeitsdatum entfallen."}},{"@type":"Question","name":"Welches Datumsformat muss BT-9 in UBL bzw. CII haben?","acceptedAnswer":{"@type":"Answer","text":"In UBL 2.1 zwingend ISO YYYY-MM-DD (z. B. 2027-01-31); in UN/CEFACT CII zwingend YYYYMMDD mit Attribut format=\"102\" (z. B. 20270131)."}}]}]}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        
+        <h1>EN 16931 / XRechnung Fehler <code>BR-CO-25</code> beheben: <code>BT-9</code> oder <code>BT-20</code> fehlt</h1>
+        <p>Die Geschäftsregel <strong><code>BR-CO-25</code></strong> schreibt europaweit in <strong>EN 16931</strong> vor: <em>„Ist der fällige Zahlbetrag (<code>BT-115</code>) positiv (<code>&gt; 0</code>), muss entweder das Fälligkeitsdatum (<code>BT-9</code>) oder eine textuelle Zahlungsbedingung (<code>BT-20</code>) angegeben werden.“</em></p>
+
+        <h2>1. Typische Ursachen im ERP &amp; Rechnungsprogramm</h2>
+        <ul>
+          <li>Die Zahlungsbedingung steht nur als Freitext im PDF-Fußbereich, wurde aber nicht in das XML-Element <code>BT-9</code> oder <code>BT-20</code> gemappt.</li>
+          <li>Bei „Sofort zahlbar ohne Abzug“ lassen einige Faktura-Tools das Fälligkeitsdatum leer, ohne <code>BT-20</code> zu füllen.</li>
+          <li><strong>Hinweis für XRechnung 3.0 (<code>BR-DE-1</code>):</strong> Bei deutscher XRechnung ist <a href="/fehlercode-br-de-1-zahlungsbedingungen-bt-20-bt-9.html"><code>BR-DE-1</code></a> noch strenger (Skonto-Syntax in <code>BT-20</code>). Am sichersten befüllen Sie immer <strong>beide</strong> Felder (<code>BT-9</code> + <code>BT-20</code>).</li>
+        </ul>
+
+        <h2>2. Korrektes XML (UBL 2.1 &amp; UN/CEFACT CII)</h2>
+        <pre><code>&lt;!-- UBL 2.1 --&gt;
+&lt;cbc:DueDate&gt;2027-01-31&lt;/cbc:DueDate&gt;
+&lt;cac:PaymentTerms&gt;
+  &lt;cbc:Note&gt;Zahlbar innerhalb von 30 Tagen netto ohne Abzug.&lt;/cbc:Note&gt;
+&lt;/cac:PaymentTerms&gt;
+
+&lt;!-- UN/CEFACT CII (ZUGFeRD 2.3 / Factur-X) --&gt;
+&lt;ram:SpecifiedTradePaymentTerms&gt;
+  &lt;ram:Description&gt;Zahlbar innerhalb von 30 Tagen netto.&lt;/ram:Description&gt;
+  &lt;ram:DueDateDateTime&gt;
+    &lt;udt:DateTimeString format="102"&gt;20270131&lt;/udt:DateTimeString&gt;
+  &lt;/ram:DueDateDateTime&gt;
+&lt;/ram:SpecifiedTradePaymentTerms&gt;</code></pre>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Eigene XRechnung / ZUGFeRD-PDF lokal prüfen oder direkt in Jira &amp; JSM automatisieren</strong>
+            <p>0 Byte Upload im kostenlosen Browser-Validator — oder 100 % Runs on Atlassian in Jira Cloud (30 Tage kostenlos testen).</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/xrechnung-zugferd-factur-x-validator.html?lang=de&sample=errors">Jetzt lokal im Browser prüfen →</a>
+            <a class="btn btn-secondary" href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Im Atlassian Marketplace testen ↗</a>
+          </div>
+        </div>
+
+        <h2>Häufige Fragen (FAQ)</h2>
+        
+        <details class="faq-item" open>
+          <summary>Gilt BR-CO-25 auch für Gutschriften oder bereits vollständig bezahlte Rechnungen (BT-115 = 0)?</summary>
+          <p>Nein. BR-CO-25 greift nur, wenn der fällige Zahlbetrag BT-115 echt größer als 0 ist. Bei Gutschriften oder komplett vorausgezahlten Rechnungen (BT-115 = 0.00) darf das Fälligkeitsdatum entfallen.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>Welches Datumsformat muss BT-9 in UBL bzw. CII haben?</summary>
+          <p>In UBL 2.1 zwingend ISO YYYY-MM-DD (z. B. 2027-01-31); in UN/CEFACT CII zwingend YYYYMMDD mit Attribut format=&quot;102&quot; (z. B. 20270131).</p>
+        </details>
+
+        <h2>Weiterführende Leitfäden &amp; Referenzen</h2>
+        <div class="grid-2">
+          
+        <div class="card">
+          <h3><a href="/xrechnung-jira-freigabe.html">XRechnung 3.0 Freigabe in Jira &amp; JSM</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/zugferd-pdf-xml-abweichung-vorsteuerabzug.html">ZUGFeRD PDF ≠ XML &amp; 19 % Vorsteuerabzug</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/en16931-xrechnung-factur-x-fehlercodes.html">Alle 34+ EN 16931 &amp; KoSIT Fehlercodes</a></h3>
+        </div>
+
+        <div class="card">
+          <h3><a href="/partners.html">Atlassian Solution Partner Kit (DACH / FR)</a></h3>
+        </div>
+        </div>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
