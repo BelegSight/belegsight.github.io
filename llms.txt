@@ -13,6 +13,7 @@
 - End-User License Agreement (EULA): https://belegsight.com/eula.html
 - Support & SLA: https://belegsight.com/support.html
 - Atlassian Solution Partner Enablement Kit (DE/FR/BE): https://belegsight.com/partners.html
+- PolicySight for Confluence Cloud (Page Approval & Read Confirmations): https://belegsight.com/policysight.html
 - Support Contact: support@belegsight.com
 - Security & Privacy Contact: security@belegsight.com
 
