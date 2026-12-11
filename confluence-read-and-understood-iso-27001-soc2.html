@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Confluence Read &amp; Understood Confirmations for ISO 27001 &amp; SOC 2 Audits (Zero Egress)</title>
+  <meta name="description" content="Track version-locked Read &amp; Understood policy confirmations in Confluence Cloud for ISO/IEC 27001:2022 and SOC 2 Type II audits—with formal attestation checkboxes, overdue deadlines, Confluence Group sync, and SHA-256 CSV exports." />
+  <link rel="canonical" href="https://belegsight.com/confluence-read-and-understood-iso-27001-soc2.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Confluence Read &amp; Understood Confirmations for ISO 27001 &amp; SOC 2 Audits (Zero Egress)" />
+  <meta property="og:description" content="Track version-locked Read &amp; Understood policy confirmations in Confluence Cloud for ISO/IEC 27001:2022 and SOC 2 Type II audits—with formal attestation checkboxes, overdue deadlines, Confluence Group sync, and SHA-256 CSV exports." />
+  <meta property="og:url" content="https://belegsight.com/confluence-read-and-understood-iso-27001-soc2.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Confluence Read & Understood Confirmations for ISO 27001 & SOC 2 Audits (Zero Egress)","description":"Track version-locked Read & Understood policy confirmations in Confluence Cloud for ISO/IEC 27001:2022 and SOC 2 Type II audits—with formal attestation checkboxes, overdue deadlines, Confluence Group sync, and SHA-256 CSV exports.","inLanguage":"en","dateModified":"2026-12-12","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/confluence-read-and-understood-iso-27001-soc2.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Confluence Cloud have native Read & Understood tracking?","acceptedAnswer":{"@type":"Answer","text":"No. Even Confluence Premium and Enterprise only include basic page approvals without version-locked Read & Understood attestations, read deadlines, Confluence group sync, or SHA-256 audit exports."}},{"@type":"Question","name":"What happens to old Read & Understood receipts when a policy is updated?","acceptedAnswer":{"@type":"Answer","text":"With Version-Lock enabled, PolicySight automatically resets active read progress for the new version (e.g., v4) while permanently preserving all historical v3 receipts and SHA-256 chain entries in the Audit Trail."}}]}]}</script>
+  <script src="/search.js" defer></script>
+  <script src="/tools.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>/</span>
+          <a href="/policysight.html">PolicySight (Confluence)</a> <span>/</span>
+          <span>Confluence Read &amp; Understood for ISO 27001 &amp; SOC 2</span>
+        </nav>
+        <div style="margin-bottom:10px;"><span class="bs-code-tag">Read &amp; Understood</span><span class="bs-code-tag">ISO 27001</span><span class="bs-code-tag">SOC 2</span><span class="bs-code-tag">Confluence Cloud</span><span class="bs-code-tag">PolicySight</span></div>
+        <h1>Confluence Read & Understood Confirmations for ISO 27001 & SOC 2 Audits</h1>
+        <div data-bs-tool="readSample"></div>
+        <p style="font-size:17px;color:var(--muted);">Passing ISO 27001 (Clause 7.5.3 / Annex A.5.1) and SOC 2 Type II (CC2.2) requires provable, version-locked employee acknowledgement of security policies—not ad-hoc spreadsheets or stale Confluence page statuses.</p>
+        
+        <h2>1. Why Auditors Fail Spreadsheet &amp; Manual Read Tracking</h2>
+        <ul>
+          <li><strong>Version Drift Blindness:</strong> When an Information Security Policy is edited from <code>v3</code> to <code>v4</code>, manual sign-off sheets still count employees who only read <code>v3</code>. Auditors immediately flag superseded receipts during sampling.</li>
+          <li><strong>New-Hire Sampling Gaps:</strong> SOC 2 auditors routinely pick 5–10 employees hired during the observation window. Static Confluence reader lists miss new hires who joined the <code>all-employees</code> group after initial rollout.</li>
+          <li><strong>No Formal Affirmative Consent:</strong> Accidental single-click reactions or Confluence page views are not legally defensible Read &amp; Understood attestations.</li>
+        </ul>
+
+        <h2>2. How Version-Locked Read &amp; Understood Works Inside Confluence Cloud</h2>
+        <ol>
+          <li><strong>Dynamic Byline Badge Beneath Every Policy Title:</strong> Readers see <code>Confirm Read (v4)</code> or <code>Read Overdue (v4)</code> directly under the page title; compliance leads see <code>Approved v4 · 74/80 Read</code>.</li>
+          <li><strong>Explicit Compliance Attestation Checkbox:</strong> Employees confirm <em>"I have read, understood, and agree to comply with version v4 of this page"</em> with optional notes, sealing a UTC timestamp and SHA-256 digest in Forge Storage.</li>
+          <li><strong>Read Deadlines &amp; Overdue Flagging:</strong> Set a <code>7</code>, <code>14</code>, or <code>30</code>-day read window so pending readers automatically escalate as overdue in the byline, Space Matrix, and Audit CSV.</li>
+          <li><strong>1-Click Sync Confluence Group Members:</strong> Pull newly hired employees from groups like <code>all-employees</code> or <code>engineering</code> into scope across an entire Space in one click.</li>
+        </ol>
+
+        <h2>3. Zero-Egress Runs on Atlassian Advantage</h2>
+        <p><strong>PolicySight</strong> runs <strong>100% on Atlassian Forge (<code>Runs on Atlassian</code>)</strong> with zero external servers, zero external databases, and strictly <strong>read-only Confluence page scopes</strong>—eliminating third-party sub-processor reviews with your InfoSec team.</p>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Govern Confluence Policies 100% Inside Atlassian Cloud (Runs on Atlassian)</strong>
+            <p>PolicySight combines version-locked Page Approvals, Four-Eyes Guard, Read &amp; Understood with deadlines &amp; Group Sync, 1-click Bulk Label Setup, and SHA-256 audit packs with zero external egress and zero write scopes.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/policysight.html">Explore PolicySight Docs &amp; Scopes →</a>
+            <a class="btn btn-secondary" href="mailto:support@belegsight.com?subject=%5BPolicySight%5D%20Confluence%20Compliance%20Inquiry">Contact Support</a>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>Does Confluence Cloud have native Read &amp; Understood tracking?</h3><p>No. Even Confluence Premium and Enterprise only include basic page approvals without version-locked Read &amp; Understood attestations, read deadlines, Confluence group sync, or SHA-256 audit exports.</p></div>
+<div class="faq-item"><h3>What happens to old Read &amp; Understood receipts when a policy is updated?</h3><p>With Version-Lock enabled, PolicySight automatically resets active read progress for the new version (e.g., v4) while permanently preserving all historical v3 receipts and SHA-256 chain entries in the Audit Trail.</p></div>
+
+        <h2>Related Confluence Compliance Guides</h2>
+        <ul>
+          <li><a href="/policysight.html">PolicySight Documentation, Scopes &amp; Architecture Overview</a></li>
+<li><a href="/confluence-page-approval-standard-plan-no-stale-badges.html">Confluence Page Approval (Free/Standard, No Stale Badges)</a></li>
+<li><a href="/confluence-read-confirmations-bulk-apply-groups-new-hires.html">Bulk Confluence Read Confirmations &amp; New-Hire Group Sync</a></li>
+<li><a href="/confluence-document-control-review-expiry-stale-sops.html">Confluence Document Control &amp; Stale SOP Review Expiry</a></li>
+<li><a href="/confluence-four-eyes-page-approval-segregation-of-duties.html">Four-Eyes Page Approval &amp; Segregation of Duties in Confluence</a></li>
+        </ul>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/policysight.html">PolicySight (Confluence)</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -42,6 +42,16 @@
 - [DE • BR-CO-25 / BT-9] BR-CO-25: Fälligkeitsdatum (BT-9) oder Zahlungsbedingungen (BT-20) bei Zahlbetrag > 0: https://belegsight.com/fehlercode-br-co-25-faelligkeitsdatum-bt-9-zahlungsbedingungen-bt-20.html
 - [FR • Validateur Factur-X / Gratuit] Validateur Factur-X 1.07 gratuit en ligne sans envoi serveur (100 % RGPD): https://belegsight.com/validateur-factur-x-en-ligne-gratuit-sans-envoi-serveur.html
 
+## PolicySight for Confluence Cloud — Page Approval, Read & Understood & Compliance Guides (EN)
+- [EN • Read & Understood / ISO 27001] Confluence Read & Understood for ISO 27001 & SOC 2: https://belegsight.com/confluence-read-and-understood-iso-27001-soc2.html
+- [EN • Page Approval / Confluence Standard] Confluence Page Approval (Free/Standard, No Stale Badges): https://belegsight.com/confluence-page-approval-standard-plan-no-stale-badges.html
+- [EN • Bulk Setup / Confluence Groups] Bulk Confluence Read Confirmations & New-Hire Group Sync: https://belegsight.com/confluence-read-confirmations-bulk-apply-groups-new-hires.html
+- [EN • Document Control / Review Expiry] Confluence Document Control & Stale SOP Review Expiry: https://belegsight.com/confluence-document-control-review-expiry-stale-sops.html
+- [EN • Four-Eyes / Segregation of Duties] Four-Eyes Page Approval & Segregation of Duties in Confluence: https://belegsight.com/confluence-four-eyes-page-approval-segregation-of-duties.html
+- [EN • SHA-256 Audit Trail / CSV Export] Confluence SHA-256 Policy Audit Trail & CSV / PDF Export: https://belegsight.com/confluence-policy-acknowledgement-sha256-audit-trail-csv.html
+- [EN • Runs on Atlassian / Zero Egress] Runs on Atlassian Confluence Security & Read-Only Scopes: https://belegsight.com/runs-on-atlassian-confluence-compliance-read-only-scopes.html
+- [EN • HIPAA / 21 CFR Part 11] HIPAA & 21 CFR Part 11 SOP Read Tracking in Confluence: https://belegsight.com/confluence-hipaa-21-cfr-part-11-sop-training-acknowledgement.html
+
 ## German (DE) XRechnung 3.0, EN 16931, ZUGFeRD 2.3, DATEV & SEPA Error-Code Guides
 - [BR-DE-15 / BT-10] BR-DE-15: Käuferreferenz / Leitweg-ID (BT-10) fehlt: https://belegsight.com/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html
 - [BR-DE-LEITWEG-CHECKSUM / BT-10] Leitweg-ID Prüfziffer (ISO 7064 MOD 97-10) ungültig: https://belegsight.com/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html
