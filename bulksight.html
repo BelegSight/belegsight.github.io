@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>BulkSight: Copy Page Tree, Space &amp; Bulk Find/Replace for Confluence Cloud — Documentation &amp; Security</title>
+  <meta name="description" content="Documentation, Runs on Atlassian zero-egress security architecture, Forge scopes, and admin quickstart for BulkSight: Copy Page Tree, Copy Space, Template Variables, XML-Safe Bulk Find &amp; Replace &amp; 1-Click Rollback." />
+  <link rel="canonical" href="https://belegsight.com/bulksight.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="BulkSight: Copy Page Tree, Space &amp; Bulk Find/Replace for Confluence Cloud — Documentation &amp; Security" />
+  <meta property="og:description" content="Documentation, Runs on Atlassian zero-egress security architecture, Forge scopes, and admin quickstart for BulkSight: Copy Page Tree, Copy Space, Template Variables, XML-Safe Bulk Find &amp; Replace &amp; 1-Click Rollback." />
+  <meta property="og:url" content="https://belegsight.com/bulksight.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"BulkSight: Copy Page Tree, Space & Bulk Find/Replace for Confluence Cloud — Documentation & Security","description":"Documentation, Runs on Atlassian zero-egress security architecture, Forge scopes, and admin quickstart for BulkSight: Copy Page Tree, Copy Space, Template Variables, XML-Safe Bulk Find & Replace & 1-Click Rollback.","inLanguage":"en","dateModified":"2026-12-14","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/bulksight.html"}</script>
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        <div style="margin-bottom:10px;"><span class="bs-code-tag">Confluence Cloud</span><span class="bs-code-tag">Runs on Atlassian</span><span class="bs-code-tag">Zero External Egress</span><span class="bs-code-tag">Copy Page Tree &amp; Space</span><span class="bs-code-tag">XML-Safe Find &amp; Replace</span></div>
+        <h1>BulkSight: Copy Page Tree, Copy Space &amp; XML-Safe Bulk Find/Replace for Confluence Cloud</h1>
+        <p style="font-size:17px;color:var(--muted);"><strong>BulkSight</strong> (by BelegSight) replaces four fragmented, external-server Confluence admin apps with a single, deterministic <strong>100% <code>Runs on Atlassian</code> (zero external egress)</strong> toolkit: <strong>Copy Page Tree</strong>, <strong>Copy Space Content</strong>, <strong><code>{{Variable}}</code> Templates with Pass-2 Internal Link Healing</strong>, <strong>XML-Safe Bulk Find &amp; Replace</strong>, <strong>Bulk Labels / Rename / Recoverable Trash</strong>, and <strong>1-Click Rollback</strong>.</p>
+
+        <div class="callout">
+          <strong>Zero External Egress &amp; Strict <code>asUser()</code> Isolation:</strong> BulkSight declares <strong>zero</strong> <code>permissions.external</code> entries in <code>manifest.yml</code>. Zero page content, attachments, titles, or user records ever leave Atlassian Cloud. Every copy, rename, and replace operation executes strictly with the signed-in user's Confluence permissions (<code>asUser()</code>), and all job audit records and rollback snapshots live exclusively in Atlassian Forge Storage (<code>storage:app</code>).
+        </div>
+
+        <h2>1. Key Capabilities</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Copy Page Tree &amp; Entire Space Content</h3>
+            <p>Clone entire Confluence page hierarchies or complete Spaces with topological parent-before-child ordering, <code>{{CLIENT}}</code> / unlimited template variable substitution across titles, bodies &amp; hyperlinks, prefix/suffix/strip rules, collision handling (auto-suffix or skip), label copying, and binary attachment copying.</p>
+          </div>
+          <div class="card">
+            <h3>Pass-2 Internal Link Rewriter</h3>
+            <p>After Pass 1 creates the cloned hierarchy, Pass 2 automatically rewrites internal <code>&lt;ri:page ri:content-title="..."/&gt;</code> macros, <code>ri:space-key</code> attributes, and direct <code>/wiki/spaces/.../pages/&lt;id&gt;</code> links so cloned spaces stay 100% self-contained with zero broken cross-page links.</p>
+          </div>
+          <div class="card">
+            <h3>XML-Safe Bulk Find &amp; Replace (Text + Hyperlinks)</h3>
+            <p>Tokenizes Confluence Storage Format XHTML to protect <code>&lt;ac:structured-macro&gt;</code>, tables, HTML tag names, and named entities (<code>&amp;mdash;</code>, <code>&amp;nbsp;</code>, <code>&amp;euro;</code>) so replacements never blank or corrupt pages. Includes literal &amp; regex modes, hyperlink URL (<code>href</code> / <code>ri:url</code>) replacement, and interactive Dry-Run Diff Preview.</p>
+          </div>
+          <div class="card">
+            <h3>1-Click Rollback, Bulk Labels &amp; SHA-256 Audit CSV</h3>
+            <p>Every Find &amp; Replace, Bulk Rename, and Bulk Label run saves a rollback snapshot in Forge Storage so admins can undo changes in 1 click while preserving native Confluence page history. Export Excel-safe (formula-injection-neutralized) SHA-256 Audit CSVs at any time.</p>
+          </div>
+        </div>
+
+        <h2>2. Five-Minute Admin Quickstart</h2>
+        <ol>
+          <li><strong>Copy a Page Tree From Any Page:</strong> Open any Confluence parent page and click <strong>BulkSight</strong> directly beneath the page title. Select pages in the subtree, pick a destination Space &amp; optional parent page, enter <code>{{VARIABLE}}</code> replacements, click <strong>Preview Target Hierarchy (Dry Run)</strong>, and click <strong>Copy</strong>.</li>
+          <li><strong>Copy Entire Space or Run Space-Wide Find &amp; Replace:</strong> Open Left Sidebar → <strong>Space apps → BulkSight Tools</strong>. Run whole-space cloning, 1-click XML-Safe Bulk Find &amp; Replace with Dry-Run Diff Preview, or Bulk Labels &amp; Rename.</li>
+          <li><strong>Cross-Space Organization Operations:</strong> Open Confluence top navigation → <strong>Apps → BulkSight Console</strong> for cross-space cloning, organization-wide Find &amp; Replace, and the global SHA-256 Job Ledger &amp; Rollback console.</li>
+        </ol>
+
+        <h2>3. Least-Privilege Forge Scopes (Zero External Domains)</h2>
+        <table class="matrix">
+          <thead><tr><th>Forge Scope</th><th>Exact Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>storage:app</code></td><td>Stores SHA-256 job audit logs and 1-click rollback snapshots exclusively inside Atlassian-hosted Forge Storage.</td></tr>
+            <tr><td><code>read:page:confluence</code>, <code>write:page:confluence</code>, <code>delete:page:confluence</code>, <code>read:content-details:confluence</code>, <code>read:content.metadata:confluence</code>, <code>read:confluence-content.summary</code>, <code>write:confluence-content</code></td><td>Reads page trees and storage bodies for dry-run diff preview; creates cloned pages; applies versioned Find &amp; Replace, Pass-2 internal link rewrites, rollbacks, and explicit user-confirmed tree moves to Confluence Trash (all strictly via <code>asUser()</code>).</td></tr>
+            <tr><td><code>read:space:confluence</code>, <code>read:label:confluence</code>, <code>write:label:confluence</code></td><td>Lists accessible source/destination Spaces and copies or bulk-updates Confluence page labels.</td></tr>
+            <tr><td><code>read:attachment:confluence</code>, <code>write:attachment:confluence</code></td><td>Optional binary attachment copying when cloning Confluence page trees or spaces.</td></tr>
+            <tr><td><code>read:user:confluence</code>, <code>read:confluence-user</code></td><td>Displays the active actor's name in the SHA-256 Job Audit Ledger.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. Support, Privacy &amp; Security</h2>
+        <ul>
+          <li><strong>Privacy Policy:</strong> <a href="/privacy.html">https://belegsight.com/privacy.html</a></li>
+          <li><strong>Security &amp; Zero-Egress Architecture:</strong> <a href="/security.html">https://belegsight.com/security.html</a></li>
+          <li><strong>End-User License Agreement (EULA):</strong> <a href="/eula.html">https://belegsight.com/eula.html</a></li>
+          <li><strong>Support &amp; SLA:</strong> <a href="/support.html">https://belegsight.com/support.html</a> · <a href="mailto:support@belegsight.com">support@belegsight.com</a> · Security: <a href="mailto:security@belegsight.com">security@belegsight.com</a></li>
+        </ul>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/policysight.html">PolicySight (Confluence)</a>
+        <a href="/bulksight.html">BulkSight (Confluence)</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
