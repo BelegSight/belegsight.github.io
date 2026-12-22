@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Confluence Bulk Find &amp; Replace Across Entire Spaces (XML-Safe, Hyperlinks &amp; Dry-Run Diff)</title>
+  <meta name="description" content="Run 1-click whole-space Find &amp; Replace in Confluence Cloud without blanking pages or clicking page by page — Storage-format XML guard protects macros, tables &amp; named entities while updating titles, body text &amp; hyperlink URLs." />
+  <link rel="canonical" href="https://belegsight.com/confluence-bulk-find-and-replace-space-xml-safe-hyperlinks.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Confluence Bulk Find &amp; Replace Across Entire Spaces (XML-Safe, Hyperlinks &amp; Dry-Run Diff)" />
+  <meta property="og:description" content="Run 1-click whole-space Find &amp; Replace in Confluence Cloud without blanking pages or clicking page by page — Storage-format XML guard protects macros, tables &amp; named entities while updating titles, body text &amp; hyperlink URLs." />
+  <meta property="og:url" content="https://belegsight.com/confluence-bulk-find-and-replace-space-xml-safe-hyperlinks.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Confluence Bulk Find & Replace Across Entire Spaces (XML-Safe, Hyperlinks & Dry-Run Diff)","description":"Run 1-click whole-space Find & Replace in Confluence Cloud without blanking pages or clicking page by page — Storage-format XML guard protects macros, tables & named entities while updating titles, body text & hyperlink URLs.","inLanguage":"en","dateModified":"2026-12-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/confluence-bulk-find-and-replace-space-xml-safe-hyperlinks.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I have to click through every page one by one during a space-wide Find & Replace?","acceptedAnswer":{"@type":"Answer","text":"No. BulkSight scans the entire Space or selected page tree in one batch, displays a single Dry-Run Diff Preview table with checkboxes per page, and applies all selected updates automatically."}},{"@type":"Question","name":"Can BulkSight update old domain URLs inside Confluence hyperlinks?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enabling \"Hyperlink URLs (href / ri:url)\" updates matching URLs inside \u003ca href=\"...\"> and \u003cri:url ri:value=\"...\"/> tags safely without breaking other tag attributes."}}]}]}</script>
+  <script src="/search.js" defer></script>
+  <script src="/tools.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>/</span>
+          <a href="/bulksight.html">BulkSight (Confluence)</a> <span>/</span>
+          <span>XML-Safe Bulk Find &amp; Replace Across Confluence Spaces &amp; Links</span>
+        </nav>
+        <div style="margin-bottom:10px;"><span class="bs-code-tag">Bulk Find &amp; Replace</span><span class="bs-code-tag">XML-Safe</span><span class="bs-code-tag">Hyperlinks</span><span class="bs-code-tag">Regex</span><span class="bs-code-tag">BulkSight</span></div>
+        <h1>Confluence Bulk Find &amp; Replace Across Entire Spaces (XML-Safe, Hyperlinks &amp; Dry-Run Diff)</h1>
+        <div data-bs-tool="bulkReplace"></div>
+        <p style="font-size:17px;color:var(--muted);">Naive Confluence Find & Replace tools either force admins to click through 400 pages manually, ignore hyperlinks, or blindly string-replace HTML tags—corrupting macros and leaving blank pages behind.</p>
+        
+        <h2>1. Why Naive String Replace Blanks Confluence Pages</h2>
+        <p>Confluence Cloud stores pages as strict XHTML Storage Format (containing <code>&lt;table&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;ac:structured-macro&gt;</code>, and named entities like <code>&amp;mdash;</code>, <code>&amp;nbsp;</code>, and <code>&amp;euro;</code>). A naive <code>body.replaceAll()</code> creates three immediate disasters:</p>
+        <ul>
+          <li><strong>Broken HTML &amp; Macro Tags:</strong> Replacing common words like <code>table</code>, <code>code</code>, <code>panel</code>, or <code>info</code> mutates opening/closing tags and renders blank or corrupt pages.</li>
+          <li><strong>Unescaped <code>&amp;</code> and <code>&lt;</code> Characters:</strong> Replacing <code>ACME</code> with <code>R&amp;D</code> produces invalid XML unless text entities are encoded cleanly—while blindly re-escaping <code>&amp;mdash;</code> turns em-dashes into literal <code>&amp;mdash;</code> text.</li>
+          <li><strong>Missed Hyperlink URLs:</strong> Rebranding a company domain (<code>old.corp.local</code> → <code>new.cloud.example</code>) fails when Find &amp; Replace skips <code>&lt;a href="..."&gt;</code> and <code>&lt;ri:url ri:value="..."/&gt;</code> attributes.</li>
+        </ul>
+
+        <h2>2. How BulkSight's Storage-Format Tokenizer Protects Every Page</h2>
+        <ol>
+          <li><strong>Typed XHTML Tokenization:</strong> Splits Storage Format into <code>TAG</code>, <code>TEXT</code>, <code>CDATA</code>, and <code>COMMENT</code> tokens—never mutating XML tag names or macro parameters.</li>
+          <li><strong>Entity-Preserving Encoding:</strong> Escapes newly introduced <code>&amp;</code>, <code>&lt;</code>, and <code>&gt;</code> while preserving existing Confluence named entities (<code>&amp;mdash;</code>, <code>&amp;nbsp;</code>, <code>&amp;euro;</code>, numeric entities).</li>
+          <li><strong>Opt-In Hyperlink Replacement:</strong> Toggle <strong>Hyperlink URLs</strong> to update <code>href</code> and <code>ri:value</code> attributes alongside Page Titles and Body Text—with Literal, Regex, Case-Sensitive, and Whole-Word modes.</li>
+          <li><strong>Dry-Run Diff Preview + 1-Click Rollback:</strong> Inspect exact red/green match snippets per page, uncheck any excluded pages, export a Preview CSV, and keep a 1-Click Rollback Snapshot in Forge Storage.</li>
+        </ol>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Copy Page Trees, Clone Spaces &amp; Run XML-Safe Bulk Find/Replace 100% Inside Atlassian Cloud</strong>
+            <p>BulkSight combines Copy Page Tree, Copy Space, {{Variable}} Templates, Pass-2 Internal Link Rewriting, XML-Safe Find &amp; Replace, Bulk Labels/Rename, and 1-Click Rollback with zero external egress.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/bulksight.html">Explore BulkSight Docs &amp; Scopes →</a>
+            <a class="btn btn-secondary" href="mailto:support@belegsight.com?subject=%5BBulkSight%5D%20Confluence%20Bulk%20Tools%20Inquiry">Contact Support</a>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>Do I have to click through every page one by one during a space-wide Find &amp; Replace?</h3><p>No. BulkSight scans the entire Space or selected page tree in one batch, displays a single Dry-Run Diff Preview table with checkboxes per page, and applies all selected updates automatically.</p></div>
+<div class="faq-item"><h3>Can BulkSight update old domain URLs inside Confluence hyperlinks?</h3><p>Yes. Enabling &quot;Hyperlink URLs (href / ri:url)&quot; updates matching URLs inside &lt;a href=&quot;...&quot;&gt; and &lt;ri:url ri:value=&quot;...&quot;/&gt; tags safely without breaking other tag attributes.</p></div>
+
+        <h2>Related Confluence Bulk Operations Guides</h2>
+        <ul>
+          <li><a href="/bulksight.html">BulkSight Documentation, Forge Scopes &amp; Architecture Overview</a></li>
+<li><a href="/confluence-copy-page-tree-variables-link-rewriting.html">Copy Page Tree in Confluence With {{Variables}} &amp; Link Healing</a></li>
+<li><a href="/confluence-copy-space-content-preserve-hierarchy-attachments.html">Copy Confluence Space Content (Hierarchy, Labels &amp; Attachments)</a></li>
+<li><a href="/confluence-page-tree-templates-client-onboarding-placeholders.html">Confluence Page Tree Templates &amp; Client Onboarding Placeholders</a></li>
+<li><a href="/confluence-bulk-labels-rename-titles-move-tree-to-trash.html">Confluence Bulk Labels, Bulk Rename &amp; Recoverable Tree Trash</a></li>
+        </ul>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/policysight.html">PolicySight (Confluence)</a>
+        <a href="/bulksight.html">BulkSight (Confluence)</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Copy Page Tree in Confluence Cloud With {{Variables}}, Labels, Attachments &amp; Link Rewriting</title>
+  <meta name="description" content="Clone entire Confluence Cloud page hierarchies with unlimited {{VARIABLE}} substitutions across titles, bodies &amp; hyperlinks, prefix/suffix rules, attachment copying, and Pass-2 internal link rewriting — 100% Runs on Atlassian." />
+  <link rel="canonical" href="https://belegsight.com/confluence-copy-page-tree-variables-link-rewriting.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Copy Page Tree in Confluence Cloud With {{Variables}}, Labels, Attachments &amp; Link Rewriting" />
+  <meta property="og:description" content="Clone entire Confluence Cloud page hierarchies with unlimited {{VARIABLE}} substitutions across titles, bodies &amp; hyperlinks, prefix/suffix rules, attachment copying, and Pass-2 internal link rewriting — 100% Runs on Atlassian." />
+  <meta property="og:url" content="https://belegsight.com/confluence-copy-page-tree-variables-link-rewriting.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Copy Page Tree in Confluence Cloud With {{Variables}}, Labels, Attachments & Link Rewriting","description":"Clone entire Confluence Cloud page hierarchies with unlimited {{VARIABLE}} substitutions across titles, bodies & hyperlinks, prefix/suffix rules, attachment copying, and Pass-2 internal link rewriting — 100% Runs on Atlassian.","inLanguage":"en","dateModified":"2026-12-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/confluence-copy-page-tree-variables-link-rewriting.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does BulkSight rewrite both Confluence internal page links and pasted page URLs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass 2 rewrites both \u003cri:page ri:content-title=\"...\" ri:space-key=\"...\"/> references and direct /wiki/spaces/.../pages/\u003cid> or viewpage.action?pageId=\u003cid> URLs in href attributes and pasted link text."}},{"@type":"Question","name":"Does Copy Page Tree work on Confluence Cloud Free and Standard plans?","acceptedAnswer":{"@type":"Answer","text":"Yes. BulkSight works identically across Confluence Cloud Free, Standard, Premium, and Enterprise plans with zero external server dependencies."}}]}]}</script>
+  <script src="/search.js" defer></script>
+  <script src="/tools.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>/</span>
+          <a href="/bulksight.html">BulkSight (Confluence)</a> <span>/</span>
+          <span>Copy Page Tree in Confluence With {{Variables}} &amp; Link Healing</span>
+        </nav>
+        <div style="margin-bottom:10px;"><span class="bs-code-tag">Copy Page Tree</span><span class="bs-code-tag">{{Variables}}</span><span class="bs-code-tag">Link Rewriting</span><span class="bs-code-tag">Confluence Cloud</span><span class="bs-code-tag">BulkSight</span></div>
+        <h1>Copy Page Tree in Confluence Cloud With {{Variables}} &amp; Pass-2 Internal Link Rewriting</h1>
+        <div data-bs-tool="treeCopy"></div>
+        <p style="font-size:17px;color:var(--muted);">Native Confluence Copy Page Tree cannot substitute client variables like {{CLIENT}} or {{YEAR}}, strip [TPL] prefixes, or heal internal page links across cloned spaces. Here is how deterministic two-pass cloning eliminates manual cleanup.</p>
+        
+        <h2>1. Why Standard Confluence Page Tree Copies Break Real Client Playbooks</h2>
+        <ul>
+          <li><strong>Broken Cross-Page References:</strong> When you clone a 25-page client onboarding template tree into a new Space, internal <code>&lt;ri:page&gt;</code> links and direct <code>/wiki/spaces/.../pages/&lt;id&gt;</code> URLs still point back to the original template pages.</li>
+          <li><strong>Manual Title &amp; Placeholder Cleanup:</strong> Stripping <code>[TPL]</code> prefixes and manually replacing <code>{{CLIENT_NAME}}</code> across 25 page titles and bodies takes an hour per new customer.</li>
+          <li><strong>Title Collision Crashes:</strong> Confluence rejects duplicate page titles within the same Space — causing brittle copy tools to fail mid-tree and leave orphaned child pages behind.</li>
+        </ul>
+
+        <h2>2. How Deterministic Two-Pass Tree Cloning Works in BulkSight</h2>
+        <ol>
+          <li><strong>Topological Parent-Before-Child Order:</strong> BulkSight plans the entire hierarchy top-down before creating a single page, applying <code>Strip Prefix</code>, unlimited <code>{{VARIABLE}}</code> rules, and <code>Prefix / Suffix</code> with automatic collision resolution (<code>Auto-append " (Copy)"</code> or <code>Skip</code>).</li>
+          <li><strong>Pass 1 — Chunked Cloning (<code>asUser()</code>):</strong> Creates pages in safe batches with live progress, copying Confluence labels, adding extra rollout labels, and cloning binary page attachments without hitting Forge timeouts.</li>
+          <li><strong>Pass 2 — Automatic Internal Link Healing:</strong> Walks every newly created page and rewrites <code>&lt;ri:page ri:content-title="..." ri:space-key="..."/&gt;</code> macros plus direct <code>/spaces/.../pages/&lt;oldId&gt;</code> and <code>pageId=&lt;oldId&gt;</code> links to the brand-new cloned page IDs and titles.</li>
+        </ol>
+
+        <h2>3. 100% Runs on Atlassian (Zero External Egress)</h2>
+        <p>Unlike legacy Connect copy apps that relay your Confluence pages through third-party vendor servers, <strong>BulkSight</strong> declares <strong>zero</strong> <code>permissions.external</code> entries in <code>manifest.yml</code> — every byte stays inside Atlassian Cloud.</p>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Copy Page Trees, Clone Spaces &amp; Run XML-Safe Bulk Find/Replace 100% Inside Atlassian Cloud</strong>
+            <p>BulkSight combines Copy Page Tree, Copy Space, {{Variable}} Templates, Pass-2 Internal Link Rewriting, XML-Safe Find &amp; Replace, Bulk Labels/Rename, and 1-Click Rollback with zero external egress.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/bulksight.html">Explore BulkSight Docs &amp; Scopes →</a>
+            <a class="btn btn-secondary" href="mailto:support@belegsight.com?subject=%5BBulkSight%5D%20Confluence%20Bulk%20Tools%20Inquiry">Contact Support</a>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>Does BulkSight rewrite both Confluence internal page links and pasted page URLs?</h3><p>Yes. Pass 2 rewrites both &lt;ri:page ri:content-title=&quot;...&quot; ri:space-key=&quot;...&quot;/&gt; references and direct /wiki/spaces/.../pages/&lt;id&gt; or viewpage.action?pageId=&lt;id&gt; URLs in href attributes and pasted link text.</p></div>
+<div class="faq-item"><h3>Does Copy Page Tree work on Confluence Cloud Free and Standard plans?</h3><p>Yes. BulkSight works identically across Confluence Cloud Free, Standard, Premium, and Enterprise plans with zero external server dependencies.</p></div>
+
+        <h2>Related Confluence Bulk Operations Guides</h2>
+        <ul>
+          <li><a href="/bulksight.html">BulkSight Documentation, Forge Scopes &amp; Architecture Overview</a></li>
+<li><a href="/confluence-copy-space-content-preserve-hierarchy-attachments.html">Copy Confluence Space Content (Hierarchy, Labels &amp; Attachments)</a></li>
+<li><a href="/confluence-bulk-find-and-replace-space-xml-safe-hyperlinks.html">XML-Safe Bulk Find &amp; Replace Across Confluence Spaces &amp; Links</a></li>
+<li><a href="/confluence-page-tree-templates-client-onboarding-placeholders.html">Confluence Page Tree Templates &amp; Client Onboarding Placeholders</a></li>
+<li><a href="/confluence-bulk-labels-rename-titles-move-tree-to-trash.html">Confluence Bulk Labels, Bulk Rename &amp; Recoverable Tree Trash</a></li>
+        </ul>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/policysight.html">PolicySight (Confluence)</a>
+        <a href="/bulksight.html">BulkSight (Confluence)</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

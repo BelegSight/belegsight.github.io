@@ -53,6 +53,14 @@
 - [EN • Runs on Atlassian / Zero Egress] Runs on Atlassian Confluence Security & Read-Only Scopes: https://belegsight.com/runs-on-atlassian-confluence-compliance-read-only-scopes.html
 - [EN • HIPAA / 21 CFR Part 11] HIPAA & 21 CFR Part 11 SOP Read Tracking in Confluence: https://belegsight.com/confluence-hipaa-21-cfr-part-11-sop-training-acknowledgement.html
 
+## BulkSight for Confluence Cloud — Copy Page Tree, Copy Space & XML-Safe Bulk Find/Replace Guides (EN)
+- [EN • Copy Page Tree / {{Variables}}] Copy Page Tree in Confluence With {{Variables}} & Link Healing: https://belegsight.com/confluence-copy-page-tree-variables-link-rewriting.html
+- [EN • Copy Space / Cross-Space] Copy Confluence Space Content (Hierarchy, Labels & Attachments): https://belegsight.com/confluence-copy-space-content-preserve-hierarchy-attachments.html
+- [EN • Bulk Find & Replace / XML-Safe] XML-Safe Bulk Find & Replace Across Confluence Spaces & Links: https://belegsight.com/confluence-bulk-find-and-replace-space-xml-safe-hyperlinks.html
+- [EN • Page Tree Templates / Client Onboarding] Confluence Page Tree Templates & Client Onboarding Placeholders: https://belegsight.com/confluence-page-tree-templates-client-onboarding-placeholders.html
+- [EN • Bulk Labels / Bulk Rename] Confluence Bulk Labels, Bulk Rename & Recoverable Tree Trash: https://belegsight.com/confluence-bulk-labels-rename-titles-move-tree-to-trash.html
+- [EN • Runs on Atlassian / Zero Egress] Runs on Atlassian Confluence Bulk Operations & 1-Click Rollback: https://belegsight.com/confluence-find-and-replace-rollback-runs-on-atlassian-zero-egress.html
+
 ## German (DE) XRechnung 3.0, EN 16931, ZUGFeRD 2.3, DATEV & SEPA Error-Code Guides
 - [BR-DE-15 / BT-10] BR-DE-15: Käuferreferenz / Leitweg-ID (BT-10) fehlt: https://belegsight.com/fehlercode-br-de-15-leitweg-id-bt-10-xrechnung.html
 - [BR-DE-LEITWEG-CHECKSUM / BT-10] Leitweg-ID Prüfziffer (ISO 7064 MOD 97-10) ungültig: https://belegsight.com/leitweg-id-pruefziffer-mod-97-10-berechnen-xrechnung.html

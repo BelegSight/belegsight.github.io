@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="AIhsL3D2AL3_kgZiOVPFVnIm_pAacApDfjcz4kQtkIQ" />
+  <title>Zero-Egress Confluence Bulk Copy &amp; Find/Replace (Runs on Atlassian + 1-Click Rollback)</title>
+  <meta name="description" content="Why InfoSec teams reject Confluence Find &amp; Replace apps that send wiki content to external domains — and how BulkSight runs 100% on Atlassian Forge with zero external egress, asUser() isolation, and 1-Click Rollback." />
+  <link rel="canonical" href="https://belegsight.com/confluence-find-and-replace-rollback-runs-on-atlassian-zero-egress.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Zero-Egress Confluence Bulk Copy &amp; Find/Replace (Runs on Atlassian + 1-Click Rollback)" />
+  <meta property="og:description" content="Why InfoSec teams reject Confluence Find &amp; Replace apps that send wiki content to external domains — and how BulkSight runs 100% on Atlassian Forge with zero external egress, asUser() isolation, and 1-Click Rollback." />
+  <meta property="og:url" content="https://belegsight.com/confluence-find-and-replace-rollback-runs-on-atlassian-zero-egress.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Zero-Egress Confluence Bulk Copy & Find/Replace (Runs on Atlassian + 1-Click Rollback)","description":"Why InfoSec teams reject Confluence Find & Replace apps that send wiki content to external domains — and how BulkSight runs 100% on Atlassian Forge with zero external egress, asUser() isolation, and 1-Click Rollback.","inLanguage":"en","dateModified":"2026-12-22","author":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"publisher":{"@type":"Organization","name":"BelegSight","url":"https://belegsight.com"},"mainEntityOfPage":"https://belegsight.com/confluence-find-and-replace-rollback-runs-on-atlassian-zero-egress.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does BulkSight send Confluence page bodies or attachments to any external server?","acceptedAnswer":{"@type":"Answer","text":"Never. BulkSight declares zero external egress domains in manifest.yml and runs 100% on Atlassian Forge (Runs on Atlassian)."}},{"@type":"Question","name":"How does 1-Click Rollback work alongside native Confluence page history?","acceptedAnswer":{"@type":"Answer","text":"BulkSight saves pre-edit snapshots in Forge Storage before applying Find & Replace, Bulk Rename, or Bulk Label updates. Clicking Rollback publishes a clean new Confluence version restoring the exact prior title and storage XHTML while keeping full version history intact."}}]}]}</script>
+  <script src="/search.js" defer></script>
+  <script src="/tools.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="BelegSight" width="28" height="28" />
+        <span>BelegSight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">Error Codes (DE/FR)</a>
+        <a href="/xrechnung-jira-freigabe.html">XRechnung (DE)</a>
+        <a href="/factur-x-jira-service-management.html">Factur-X (FR)</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security</a>
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer" style="color:#0052cc;font-weight:700;">Marketplace ↗</a>
+        <button type="button" class="nav-search-btn" data-open-search aria-label="Search documentation and error codes">
+          <span>Search</span>
+          <span class="nav-kbd">Ctrl K</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      
+      <article class="prose">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>/</span>
+          <a href="/bulksight.html">BulkSight (Confluence)</a> <span>/</span>
+          <span>Runs on Atlassian Confluence Bulk Operations &amp; 1-Click Rollback</span>
+        </nav>
+        <div style="margin-bottom:10px;"><span class="bs-code-tag">Runs on Atlassian</span><span class="bs-code-tag">Zero Egress</span><span class="bs-code-tag">1-Click Rollback</span><span class="bs-code-tag">InfoSec</span><span class="bs-code-tag">BulkSight</span></div>
+        <h1>Zero-Egress Confluence Bulk Copy &amp; Find/Replace (Runs on Atlassian + 1-Click Rollback)</h1>
+        <div data-bs-tool="bulkReplace"></div>
+        <p style="font-size:17px;color:var(--muted);">Enterprise security reviews regularly flag legacy Confluence Find & Replace and Copy Space plugins because they load third-party chat/analytics scripts or proxy full Confluence page bodies through vendor-hosted AWS servers.</p>
+        
+        <h2>1. Security Comparison: External-Server Apps vs. BulkSight</h2>
+        <table class="matrix">
+          <thead><tr><th>Security Dimension</th><th>Legacy External-Server Apps</th><th>BulkSight (<code>Runs on Atlassian</code>)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>External Network Egress</strong></td><td>Proxies page bodies &amp; attachments to vendor servers or loads external scripts</td><td><strong>Zero</strong> (zero <code>permissions.external</code> in <code>manifest.yml</code>)</td></tr>
+            <tr><td><strong>Permission Enforcement</strong></td><td>Often executes bulk writes under elevated app tokens</td><td><strong>Strict <code>asUser()</code></strong> on every read, copy, replace, and rollback</td></tr>
+            <tr><td><strong>Data Residency</strong></td><td>Separate vendor cloud region or US-only storage</td><td><strong>Inherits Atlassian Cloud Data Residency</strong> automatically</td></tr>
+            <tr><td><strong>Mistake Recovery</strong></td><td>Manual page-by-page Confluence history revert</td><td><strong>Built-in 1-Click Rollback</strong> + native Confluence version history</td></tr>
+            <tr><td><strong>Audit Evidence</strong></td><td>None or unescaped CSV</td><td><strong>SHA-256 Job Ledger</strong> + CSV Formula-Injection-Safe export</td></tr>
+          </tbody>
+        </table>
+
+        <h2>2. Inspect Our Exact Scopes Before Installing</h2>
+        <p>Review our complete least-privilege Forge scope table and quickstart documentation on <a href="/bulksight.html">BulkSight Documentation &amp; Scopes</a> and our <a href="/security.html">Zero-Egress Trust Center</a>.</p>
+      
+
+        <div class="callout-cta">
+          <div>
+            <strong>Copy Page Trees, Clone Spaces &amp; Run XML-Safe Bulk Find/Replace 100% Inside Atlassian Cloud</strong>
+            <p>BulkSight combines Copy Page Tree, Copy Space, {{Variable}} Templates, Pass-2 Internal Link Rewriting, XML-Safe Find &amp; Replace, Bulk Labels/Rename, and 1-Click Rollback with zero external egress.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/bulksight.html">Explore BulkSight Docs &amp; Scopes →</a>
+            <a class="btn btn-secondary" href="mailto:support@belegsight.com?subject=%5BBulkSight%5D%20Confluence%20Bulk%20Tools%20Inquiry">Contact Support</a>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>Does BulkSight send Confluence page bodies or attachments to any external server?</h3><p>Never. BulkSight declares zero external egress domains in manifest.yml and runs 100% on Atlassian Forge (Runs on Atlassian).</p></div>
+<div class="faq-item"><h3>How does 1-Click Rollback work alongside native Confluence page history?</h3><p>BulkSight saves pre-edit snapshots in Forge Storage before applying Find &amp; Replace, Bulk Rename, or Bulk Label updates. Clicking Rollback publishes a clean new Confluence version restoring the exact prior title and storage XHTML while keeping full version history intact.</p></div>
+
+        <h2>Related Confluence Bulk Operations Guides</h2>
+        <ul>
+          <li><a href="/bulksight.html">BulkSight Documentation, Forge Scopes &amp; Architecture Overview</a></li>
+<li><a href="/confluence-copy-page-tree-variables-link-rewriting.html">Copy Page Tree in Confluence With {{Variables}} &amp; Link Healing</a></li>
+<li><a href="/confluence-copy-space-content-preserve-hierarchy-attachments.html">Copy Confluence Space Content (Hierarchy, Labels &amp; Attachments)</a></li>
+<li><a href="/confluence-bulk-find-and-replace-space-xml-safe-hyperlinks.html">XML-Safe Bulk Find &amp; Replace Across Confluence Spaces &amp; Links</a></li>
+<li><a href="/confluence-page-tree-templates-client-onboarding-placeholders.html">Confluence Page Tree Templates &amp; Client Onboarding Placeholders</a></li>
+        </ul>
+      </article>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff;">BelegSight</strong> — Zero-Egress European E-Invoice Intake, EN 16931 Validator, DATEV EXTF &amp; SEPA Suite for Jira &amp; JSM.<br />
+        <span>Contact: <a href="mailto:support@belegsight.com" style="color:#7dd3fc;">support@belegsight.com</a> • 100% Hosted on Atlassian Forge (Zero External Egress)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2172690912/belegsight-xrechnung-zugferd-datev-sepa" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
+        <a href="/xrechnung-zugferd-factur-x-validator.html">Live Validator</a>
+        <a href="/en16931-xrechnung-factur-x-fehlercodes.html">EN 16931 Error Codes</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/security.html">Security &amp; Trust</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/eula.html">EULA / Terms</a>
+        <a href="/support.html">Support &amp; SLA</a>
+        <a href="/partners.html">Solution Partners</a>
+        <a href="/policysight.html">PolicySight (Confluence)</a>
+        <a href="/bulksight.html">BulkSight (Confluence)</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
