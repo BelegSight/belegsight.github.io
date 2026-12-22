@@ -56,6 +56,7 @@
         <p style="font-size:17px;color:var(--muted);">Enterprise security reviews regularly flag legacy Confluence Find & Replace and Copy Space plugins because they load third-party chat/analytics scripts or proxy full Confluence page bodies through vendor-hosted AWS servers.</p>
         
         <h2>1. Security Comparison: External-Server Apps vs. BulkSight</h2>
+        <div style="overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;">
         <table class="matrix">
           <thead><tr><th>Security Dimension</th><th>Legacy External-Server Apps</th><th>BulkSight (<code>Runs on Atlassian</code>)</th></tr></thead>
           <tbody>
@@ -66,6 +67,7 @@
             <tr><td><strong>Audit Evidence</strong></td><td>None or unescaped CSV</td><td><strong>SHA-256 Job Ledger</strong> + CSV Formula-Injection-Safe export</td></tr>
           </tbody>
         </table>
+        </div>
 
         <h2>2. Inspect Our Exact Scopes Before Installing</h2>
         <p>Review our complete least-privilege Forge scope table and quickstart documentation on <a href="/bulksight.html">BulkSight Documentation &amp; Scopes</a> and our <a href="/security.html">Zero-Egress Trust Center</a>.</p>
